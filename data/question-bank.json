@@ -1,0 +1,2423 @@
+{
+  "documents": [
+    {
+      "file_name": "simulare-PV-2023.pdf",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Fazele dezvoltării programelor sunt: 1) editare; 2) verificare sintaxă; 3) compilare; 4) editare legături; 5) lansare în execuţie; 6) testare.",
+          "options": {
+            "a": "toate;",
+            "b": "1,3,4,5 și 6;",
+            "c": "1,2,3,4 și 5;",
+            "d": "1,3,4 și 5;",
+            "e": "1,2,3 și 4;"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 2,
+          "question": "Dintre secvenţele următoare sunt corecte numai: 1) IF-THEN-ELSE(c, Φ, Φ); 2) IF-THEN(c, Φ); 3) BLOCK(Φ); 4) WHILE-DO(c, Φ); 5) DO-UNTIL(Φ, c); 6) DO-FOR(v, vi, vf, vr, Φ).",
+          "options": {
+            "a": "niciuna;",
+            "b": "toate;",
+            "c": "1,2,3,4 și 5;",
+            "d": "1,2 și 4;",
+            "e": "1,2 și 5;"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 3,
+          "question": "Numărul în zecimal a cărui reprezentare internă în VF algebrică este 10001111 este:",
+          "options": {
+            "a": "-143;",
+            "b": "143;",
+            "c": "113;",
+            "d": "-113;",
+            "e": "-15;"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 4,
+          "question": "Blocurile dintr-o subschemă logică sunt etichetate cu una din informaţiile: 1)START; 2)citire; 3)scriere; 4)expresie aritmetică; 5)expresie logică; 6)expresie relaţională; 7)sir de caractere; 8)atribuire; 9)salt necondiționat; 10)STOP.",
+          "options": {
+            "a": "1,2,3,4,8 sau 10;",
+            "b": "1,2,3,4,6,8,9 sau 10;",
+            "c": "1,2,3,5,6,7,8 sau 10;",
+            "d": "1,2,3,5,6,8 sau 10;",
+            "e": "oricare;"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 5,
+          "question": "Fie o matrice A_{mxm}. Să se stabilească ce calculează secvenţa următoare: p=a[0][1]; for(i=0; i<m; i=i+1) for (j=i; j<m; j=j+1) if (a[i][j]<p) p=a[i][j];",
+          "options": {
+            "a": "minimul din triunghiul de deasupra diagonalei principale (inclusiv diagonala);",
+            "b": "maximul din triunghiul inferior format de cele două diagonale (inclusiv diagonalele);",
+            "c": "minimul din triunghiul de deasupra diagonalei principale (exclusiv diagonala);",
+            "d": "maximul din triunghiul de sub diagonala principală (exclusiv diagonala);",
+            "e": "maximul din triunghiul de deasupra diagonalei principale (exclusiv diagonala);"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 6,
+          "question": "Funcţia rang a unui element a(i,j,k) dintr-un masiv tridimensional A_{m*n*p}, memorat lexicografic, este:",
+          "options": {
+            "a": "j+p(i-1+m(k-1));",
+            "b": "k+n(i-1+p(j-1));",
+            "c": "i+p(j-1+m(k-1));",
+            "d": "i+n(k-1+p(j-1));",
+            "e": "k+n(j-1+p(i-1));"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 7,
+          "question": "Secvenţa: i=0; while ((i<n) and (x[i]!=a)) i=i+1; calculează:",
+          "options": {
+            "a": "eliminarea primei apariţii a valorii date a într-un vector;",
+            "b": "ultima apariţie a valorii date a într-un vector;",
+            "c": "prima apariţie în vector a unei valori diferite de valoarea dată a;",
+            "d": "ultima apariţie a unei valori diferite de valoarea dată a;",
+            "e": "prima apariţie a valorii date a într-un vector;"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 8,
+          "question": "O dată este definită de următorii parametri: 1. identificator; 2. consistenţă; 3. valoare; 4. atribute; 5. semnificaţie; 6. paradigmă.",
+          "options": {
+            "a": "1,3,5 și 6;",
+            "b": "1,2,3,4 și 6;",
+            "c": "1,3 și 4;",
+            "d": "toţi",
+            "e": "1,3,4, și 5;"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 9,
+          "question": "Articolul este o structură:",
+          "options": {
+            "a": "eterogenă cu acces direct;",
+            "b": "eterogenă cu acces secvenţial;",
+            "c": "omogenă cu acces secvenţial;",
+            "d": "dinamică;",
+            "e": "omogenă cu acces direct;"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        }
+      ]
+    },
+    {
+      "file_name": "Examen 2023corectat.pdf",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Dintre următoarele secvențe de program C: 1) f=1; for(i=0;i<n;i++) f+=i; 2) i=0; for(f=1;i++;i<n) f=f+i; 3) i=f=0; while(i<n) f+=++i; 4) i=0; for(f=1;i<n;i++, f=f+i); 5) for(i=1, f=0;i<=n;f=f+i++); determină suma primelor n numere naturale doar:",
+          "options": {
+            "a": "3 şi 5",
+            "b": "2,3 şi 4",
+            "c": "3,4 şi 5",
+            "d": "1,2 și 3",
+            "e": "3 şi 4"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 2,
+          "question": "Fie următorul antet de subprogram cu 6 parametri: void subprogram(float a[][20], int m, int n, float max[20], float *maxim, int nr). Dintre parametrii subprogramului sunt transmişi prin valoare doar:",
+          "options": {
+            "a": "1, 2, 3 şi 4",
+            "b": "2 şi 3",
+            "c": "1 şi 4",
+            "d": "1, 4, 5 şi 6",
+            "e": "5 şi 6"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 3,
+          "question": "Funcţia rang pentru un element a(j,i) dintr-o matrice A(n,m) memorată lexicografic este dată de relaţia:",
+          "options": {
+            "a": "m*(j-1)+i",
+            "b": "n*(j-1)+i",
+            "c": "n*(i-1)+j",
+            "d": "n*m*(i-1)+j",
+            "e": "m*(i-1)+j"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 4,
+          "question": "Secvența de program C: {i=0; while (a==x[i] && i<n) i++;} este echivalentă cu: 1. {i=0; do i++; while (a==x[i] && i<n);} 2. {i=0; if (a==x[i] && i<n) do i++; while (a==x[i] && i<n);} 3. {i=0; do i++; while (a!=x[i] || i==n);} 4. {i=0; if (a==x[i] && i<n) do i++; while (a!=x[i] || i==n);} 5. for (i=0; a==x[i] && i<n;) i++;",
+          "options": {
+            "a": "1,3 şi 5",
+            "b": "1 şi 3",
+            "c": "2, 3 şi 4",
+            "d": "3 şi 4",
+            "e": "2 şi 5"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 5,
+          "question": "Fie funcţia float minim(float x[], int m) care determină minimul dintr-un vector. Dintre următoarele secvenţe: 1. float min = minim(x, n); 2. printf(\"\\n minimul din vector este:%f\", minim(x,m)); 3. scanf(\"%f\", &minim(x,m)); 4. minim(n,x); 5. float min=minim(); 6. float a=100-minim(x,n); sunt apeluri corecte ale funcţiei doar:",
+          "options": {
+            "a": "1,2,4 şi 6",
+            "b": "1,2 şi 5",
+            "c": "1,4 şi 6",
+            "d": "1,2 si 3",
+            "e": "1,2 si 6"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 6,
+          "question": "Dintre următoarele tipuri de date din limbajul C: 1. int; 2. float; 3. struct; 4. int *; 5. long; 6. signed char; 7. unsigned int; 8. typedef, pot fi tipul procedurii doar:",
+          "options": {
+            "a": "1,2,4,6 şi 7",
+            "b": "niciunul",
+            "c": "1,2,6 şi 7",
+            "d": "1,2,4 şi 6",
+            "e": "toate"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 7,
+          "question": "Fazele dezvoltării programelor sunt: 1) editare fişier sursă; 2) testare; 3) compilare; 4) editare fişier obiect; 5) editare de legături; 6) depanare; 7) lansare în execuţie; 8) proiectare",
+          "options": {
+            "a": "3,4,5,6",
+            "b": "1,3,5,7",
+            "c": "1,2,3,4,5",
+            "d": "1,3,4,6",
+            "e": "2,3,4,5,6,8"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 8,
+          "question": "Secvenţa: m=x[1]; p=1; for(i=0; i<n; i++) if (x[i]<m) {m=x[i]; p=i;} calculează:",
+          "options": {
+            "a": "maximul dintr-un vector şi prima sa apariţie",
+            "b": "minimul dintr-un vector şi ultima sa apariţie",
+            "c": "ultima valoare din vector şi poziţia acestei valori",
+            "d": "minimul dintr-un vector şi prima sa apariţie",
+            "e": "maximul dintr-un vector şi ultima sa apariţie"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 9,
+          "question": "Specificaţi care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=4, b=17, c; c=(a<b)?a:b;",
+          "options": {
+            "a": "21",
+            "b": "4",
+            "c": "-13",
+            "d": "17",
+            "e": "13"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 10,
+          "question": "Se numeşte schemă logică un graf orientat în care: 1. orice arc face parte din cel puţin un drum care începe cu blocul START şi se termină cu blocul STOP; 2. există un singur bloc START şi mai multe blocuri STOP; 3. orice arc este etichetat cu una din următoarele informaţii: START sau STOP; o citire sau o scriere; o atribuire; un predicat, în care caz extremitatea iniţială a arcului este extremitatea inițială a unui bloc de ramificaţie 4. există un singur bloc START; 5. există un singur bloc STOP.",
+          "options": {
+            "a": "toate",
+            "b": "2,3,5",
+            "c": "1,3,4,5",
+            "d": "1,2,3",
+            "e": "1,2,3,4"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 11,
+          "question": "Un algoritm recursiv este:",
+          "options": {
+            "a": "un proces repetitiv dinamic",
+            "b": "un proces alternativ prin care valoarea unei variabile se determină pe baza a cel puţin uneia dintre valorile ei anterioare",
+            "c": "un proces repetitiv static",
+            "d": "un algoritm care se autoapelează",
+            "e": "un proces repetitiv prin care valoarea unei variabile se determină pe baza a cel puţin uneia dintre valorile ei anterioare"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 12,
+          "question": "Secvenţa: for(i=0; i<n-1; i++) for(j=i+1; j<n; j++) if (x[i]==x[j]) {for(k=j; k<n-1; k++) x[k] = x[k+1]; n--; j--;} realizează:",
+          "options": {
+            "a": "eliminarea tuturor aparițiilor egale cu primul element din vector",
+            "b": "duplicarea elementelor consecvente dintr-un vector",
+            "c": "compactarea elementelor unui vector",
+            "d": "inversarea elementelor din vector",
+            "e": "sortarea elementelor unui vector"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 13,
+          "question": "Dintre următoarele proprietăți ale structurii while-do(c,s): 1. s se execută de un număr apriori cunoscut de ori; 2. s se execută cel puţin o dată; 3. in s trebuie negată condiția c; 4. s se repetă pentru condiţie adevărată; 5. s se repetă de 0, 1 sau mai multe ori; 6. in s condiția trebuie să devină adevărată; sunt adevărate doar:",
+          "options": {
+            "a": "toate",
+            "b": "2,3 şi 4",
+            "c": "1,2 și 3",
+            "d": "3,4 şi 5",
+            "e": "4,5 și 6"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 14,
+          "question": "Numărul de tip real, în octal, a cărui reprezentare internă în binar este 1110001,011 este:",
+          "options": {
+            "a": "-113,375",
+            "b": "-47,3",
+            "c": "47,3",
+            "d": "113,375",
+            "e": "161,3"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 15,
+          "question": "Secvenţa: for (i=n-1; i>0; i--) {vb=0; z=x[i]; p=i; for(j=i-1; j>=0; j--) if(x[j]>z) {z=x[j]; p=j; vb=1;} a=x[i]; x[i]=z; x[p]=a; } realizează:",
+          "options": {
+            "a": "căutarea unei valori date într-un vector",
+            "b": "minimul dintr-un vector cu reţinerea poziţiei primei apariţii",
+            "c": "minimul dintr-un vector cu reţinerea poziţiei ultimei apariţii",
+            "d": "sortarea unui vector prin metoda bulelor",
+            "e": "sortarea unui vector prin metoda selecţiei"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 16,
+          "question": "Fie soluțiile aproximative x=12,2 şi b=73,56 cu erorile absolute 0,05 respectiv 0,005. Eroarea relativă a produsului xy este cel mult:",
+          "options": {
+            "a": "2,75",
+            "b": "0,082",
+            "c": "0,0082",
+            "d": "3,77",
+            "e": "0,0042"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 17,
+          "question": "În operația de atribuire (v=E) în limbajul C, E poate fi: 1) variabilă simplă; 2) şir de caractere; 3) expresie aritmetică; 4) expresie relaţională; 5) expresie logică;",
+          "options": {
+            "a": "1,2 şi 4",
+            "b": "1,3,4 şi 5",
+            "c": "toate",
+            "d": "1,2,3 şi 4",
+            "e": "1,2,3 şi 5"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        }
+      ]
+    },
+    {
+      "file_name": "Grile examen BPC.pdf",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Codurile ASCII grafice sunt:",
+          "options": {
+            "a": "32-127",
+            "b": "128-255",
+            "c": "0-31",
+            "d": "32-128",
+            "e": "0-32"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 2,
+          "question": "În operaţia de atribuire (v=E) în limbajul C, E poate fi: 1) variabila simpla; 2) element de masiv; 3) expresie aritmetică; 4) expresie relaţională; 5) expresie logică.",
+          "options": {
+            "a": "1,2,3 şi 4",
+            "b": "toate",
+            "c": "1,2 şi 4",
+            "d": "1,3 şi 5",
+            "e": "1,2,3 şi 5"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 3,
+          "question": "Funcţia rang pentru un element a(i,j) dintr-o matrice A(m,n) memorată lexicografic este dată de relaţia:",
+          "options": {
+            "a": "n*(i - 1) + j",
+            "b": "n*m*(i - 1) + j",
+            "c": "m*(j - 1) + i",
+            "d": "n*(j - 1) + i",
+            "e": "m*(i - 1) + j"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 4,
+          "question": "Care din următoarele secvenţe realizează suma a n elemente ale unui vector: 1.) s=0; for(i=0; i<n; i++) s+=x[i]; 2.) s=0; for(i=n-1; i>=0; i--) s+=x[i]; 3.) s=0; i=0; while (i<n) {s+=x[i]; i++;}; 4.) s=0; i=n-1; while (i>0) {s+=x[i]; i--;}; 5.) s=0; i=0; do {s+=x[i]; i++;} while(i<n):",
+          "options": {
+            "a": "1,2,3,5",
+            "b": "2,3,4,5",
+            "c": "1,3,4,5",
+            "d": "1,2,4,5",
+            "e": "1,2,3,4"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 5,
+          "question": "Operaţia de scriere desemnează:",
+          "options": {
+            "a": "transferul datelor în buffer",
+            "b": "transferul datelor între zone de memorie principală",
+            "c": "transferul datelor din memoria principală pe suporţi externi",
+            "d": "afişarea datelor pe monitor",
+            "e": "scrierea datelor pe suporţi magnetici"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 6,
+          "question": "Un algoritm iterativ este:",
+          "options": {
+            "a": "un proces repetitiv static",
+            "b": "un proces alternativ prin care valoarea unei variabile nu depinde de valorile ei anterioare",
+            "c": "un algoritm care se autoapelează",
+            "d": "un proces repetitiv prin care valoarea unei variabile nu depinde de valorile ei anterioare",
+            "e": "un proces repetitiv dinamic"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 7,
+          "question": "Un cod ASCII este reprezentat:",
+          "options": {
+            "a": "cod complementar",
+            "b": "cod invers",
+            "c": "virgulă mobilă pe 1 octet",
+            "d": "virgulă fixă aritmetică pe 1 octet",
+            "e": "virgulă fixă algebrică pe 1 octet"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 8,
+          "question": "Numărul de iteraţii într-o structură DO-FOR(v,vi,vf,vr,s) se determină după relaţia:",
+          "options": {
+            "a": "[|vf-vi|/vr]+1",
+            "b": "[(vf-vi)/vr]+1",
+            "c": "|vf-vi|/vr+1",
+            "d": "|(vf-vi)/vr|+1",
+            "e": "[|vi-vf|/vr]+1"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 9,
+          "question": "Lista este o structură:",
+          "options": {
+            "a": "omogenă cu acces secvenţial",
+            "b": "complementară",
+            "c": "eterogenă cu acces direct",
+            "d": "omogenă cu acces direct",
+            "e": "eterogenă cu acces secvenţial"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 10,
+          "question": "Constantele simbolice sunt:",
+          "options": {
+            "a": "şiruri de zero sau mai multe caractere, delimitate prin ghilimele",
+            "b": "variabile iniţializate la declarare, pentru care se rezervă memorie, dar conţinutul lor nu poate fi modificat pe parcursul execuţiei programului",
+            "c": "literali cărora li se asociază identificatori",
+            "d": "secvenţe text care pot fi proiectate şi realizate independent",
+            "e": "mulţimi finite de elemente omogene"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 11,
+          "question": "Secvenţa: for(i=0; i<n-1; i++) {z=x[i]; p=i; for(j=i+1; j<n; j++) if(x[j]<z) {z=x[j]; p=j;} a=x[i]; x[i]=z; x[p]=a;} realizează:",
+          "options": {
+            "a": "minimul dintr-un vector cu reţinerea poziţiei primei apariţii",
+            "b": "căutarea unei valori date într-un vector",
+            "c": "sortarea unui vector prin metoda selecţiei",
+            "d": "sortarea unui vector prin metoda bulelor",
+            "e": "minimul dintr-un vector cu reţinerea poziţiei ultimei apariţii"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 12,
+          "question": "Codurile ASCII ale cifrelor de la 0 la 9 aparţin intervalului:",
+          "options": {
+            "a": "128-255",
+            "b": "0-31",
+            "c": "10-19",
+            "d": "0-9",
+            "e": "32-127"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 13,
+          "question": "Un algoritm structurat este echivalent cu un algoritm pus sub una din formele: 1) BLOCK(s1,s2); 2) IF-THEN-ELSE(c,s1,s2); 3) IF-THEN(c,s); 4) CASE-OF(i,s1,s2,...,sn,s); 5) WHILE-DO(c,s); 6) DO-UNTIL(s,c); 7) DO-FOR(v,vi,vf,vr,s).",
+          "options": {
+            "a": "1,2,5,6,7",
+            "b": "1,2,6",
+            "c": "1,2,3,4,5,6,7",
+            "d": "1,2,3,5,6",
+            "e": "1,2,5"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 14,
+          "question": "Specificaţi care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=4, b=17, c; c=(a>b)?a:b;",
+          "options": {
+            "a": "13",
+            "b": "21",
+            "c": "4",
+            "d": "17",
+            "e": "-13"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 15,
+          "question": "Stiva este o listă la care:",
+          "options": {
+            "a": "inserarea, ştergerea şi citirea se fac la baza listei",
+            "b": "inserarea şi ştergerea se fac la capul listei şi citirea se face la baza listei",
+            "c": "inserarea se face la capul listei, iar ştergerea şi citirea se fac la baza listei",
+            "d": "inserarea şi ştergerea se fac la baza listei şi citirea se face la capul listei",
+            "e": "inserarea, ştergerea şi citirea se fac la capul listei"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 16,
+          "question": "O dată reprezentată VF algebrică pe 2 octeţi are valoarea minimă:",
+          "options": {
+            "a": "-2^15+1",
+            "b": "0",
+            "c": "-2^16",
+            "d": "-2^16+1",
+            "e": "-2^15"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 17,
+          "question": "Teorema de structură stabileşte că:",
+          "options": {
+            "a": "orice schemă logică este echivalentă cu o schemă logică structurată",
+            "b": "o schema logică structurată este formată numai din structuri fundamentale.",
+            "c": "o schema logică structurată poate fi descompusă în structurile privilegiate BLOCK, IF-THEN-ELSE şi WHILE-DO",
+            "d": "corectitudinea unei scheme logice structurate se verifică prin examinarea fiecărui nod din arborescenţa sa",
+            "e": "orice schemă logică poate fi pusă sub una din formele: BLOCK(s1,s2); IF-THEN-ELSE(c,s1,s2); WHILE-DO(c,s);"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 18,
+          "question": "Structurile privilegiate sunt: 1)BLOCK(s1,s2); 2)IF-THEN-ELSE(c,s1,s2); 3)IF-THEN(c,s); 4)CASE-OF(i,s1,s2,...,sn,s); 5)WHILE-DO(c,s); 6)DO-UNTIL(s,c); 7)DO-FOR(v,vi,vf,vr,s).",
+          "options": {
+            "a": "1,2,6",
+            "b": "1,2,5,6,7",
+            "c": "1,2,3,5,6",
+            "d": "1,2,5",
+            "e": "1,2,3,4,5,6,7"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 19,
+          "question": "Numărul de tip real, în zecimal, a cărui reprezentare internă în binar este 1110001,011 este:",
+          "options": {
+            "a": "49,3",
+            "b": "-49,3",
+            "c": "113,3",
+            "d": "-113,375",
+            "e": "113,375"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 20,
+          "question": "Un operand poate fi una din următoarele construcţii: 1) o constantă simbolică; 2) un literal; 3) o variabilă simplă; 4) numele unui masiv; 5) numele unui tip de dată; 6) numele unei funcţii; 7) referirea unui element de masiv; 8) referirea unui câmp de articol; 9) apelul unei funcţii; 10) o expresie.",
+          "options": {
+            "a": "toate",
+            "b": "1, 2, 3, 4, 5, 6, 7, 8, 10",
+            "c": "3, 5, 7, 8, 10",
+            "d": "1, 2, 3, 4, 5, 7, 8, 9",
+            "e": "1, 2, 3, 5, 7, 8"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 21,
+          "question": "Funcţia rang pentru un element a(i,j) dintr-o matrice A(n,m) memorată invers lexicografic este dată de relaţia:",
+          "options": {
+            "a": "m*(i - 1) + j",
+            "b": "n*(i - 1) + j",
+            "c": "n*m*(i - 1) + j",
+            "d": "n*(j - 1) + i",
+            "e": "m*(j - 1) + i"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 22,
+          "question": "Secvenţa: p=0; for (q=0;q<m;q++) {r=0; while ((r<n) && (x[q] !=y[r])) r++; if (r==n) z[p++]=x[q];} realizează:",
+          "options": {
+            "a": "toate apariţiile unei valori date într-un vector",
+            "b": "operaţia de reuniune a două mulţimi",
+            "c": "diferenţa dintre mulţimea x şi mulţimea y (anume x-y)",
+            "d": "operaţia de intersecţie dintre două mulţimi",
+            "e": "diferenţa dintre mulţimea y şi mulţimea x (anume y-x)"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 23,
+          "question": "Structura DO-FOR(v,vi,vf,vr,s) este echivalentă cu:",
+          "options": {
+            "a": "BLOCK(v=vi, WHILE-DO(v<vf,BLOCK(s,v=v+vr)))",
+            "b": "BLOCK(v=vi, IF-THEN(v<=vf, DO-UNTIL(BLOCK(s,v=v+vr),v>vf)))",
+            "c": "BLOCK(v=vi, DO-UNTIL(BLOCK(v=v+vr,s),v>vf))",
+            "d": "BLOCK(v=vf, DO-UNTIL(BLOCK(s,v=v-vr),v<=vi))",
+            "e": "BLOCK(v=vf, WHILE-DO(v>vi,BLOCK(s,v=v-vr)))"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 24,
+          "question": "Reprezentarea prin pseudocod este permisă numai pentru structurile: 1)BLOCK; 2)IF-THEN-ELSE; 3)CASE-OF; 4)WHILE-DO; 5)DO-UNTIL; 6)DO-FOR",
+          "options": {
+            "a": "1,2,3,4 şi 5",
+            "b": "2,3,4,5 şi 6",
+            "c": "1,2 şi 5",
+            "d": "1,2,3,4,5 şi 6",
+            "e": "1,2 şi 4"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 25,
+          "question": "Fie o matrice A(m,n). Să se stabilească ce realizează secvenţa următoare: p=0; for (i=0; i<m; i++) {j=1; while (j<n && a[i][j] == a[i][0]) j++; if (j<n) x[p++]=i;}",
+          "options": {
+            "a": "determină elementele din matrice egale cu o valoare dată",
+            "b": "determină toate coloanele care au elemente diferite de primul element",
+            "c": "determină liniile dintr-o matrice care nu au elemente constante",
+            "d": "determină coloanele dintr-o matrice care au elementele constante",
+            "e": "determină liniile dintr-o matrice care au elementele constante"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        }
+      ]
+    },
+    {
+      "file_name": "PV-bpc.pdf",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Fie secvența de program C: for (i=0; i<n; i++) y[i]=x[i]; Dintre următoarele secvențe C: 1. for (i=0; i<n;) {y[i]=x[i]; i=i+1;} 2. for (i=0; i<n;) {i++; y[i]=x[i];} 3. for (i=n; i>0; i) {i--; y[i]=x[i];} 4. {i=0; while (i<n) {y[i]=x[i]; i=i+1;}} 5. {i=0; do {y[i]=x[i]; i=i+1;} while(i<n);} sunt echivalente cu secvența inițială doar:",
+          "options": {
+            "a": "1, 3, 4 şi 5",
+            "b": "1, 3 şi 4",
+            "c": "2, 3, 4 şi 5",
+            "d": "3, 4 şi 5",
+            "e": "1, 2 şi 3"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 2,
+          "question": "Fie o matrice A(n,m). Să se stabilească ce realizează secvenţa următoare: p=0; for (j=0; j<n; j++) {i=1; while (i<m && a[j][i] == a[j][0]) i++; if (i>m-1) x[p++]=j;}",
+          "options": {
+            "a": "determină liniile dintr-o matrice care nu au elemente constante",
+            "b": "determină elementele din matrice egale cu o valoare dată",
+            "c": "determină coloanele dintr-o matrice care au elementele constante",
+            "d": "determină liniile dintr-o matrice care au elementele constante",
+            "e": "determină toate coloanele care au elemente diferite de primul element"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 3,
+          "question": "Fie o matrice A(mxm). Să se stabilească ce calculează secvenţa următoare: p=a[0][1]; for(i=0; i<m/2; i++) for (j=i; j<m-i; j++) if (a[i][j]>p) p=a[i][j];",
+          "options": {
+            "a": "maximul din triunghiul de sub diagonala secundară (exclusiv diagonala)",
+            "b": "maximul din triunghiul superior format de cele două diagonale (exclusiv diagonalele)",
+            "c": "maximul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)",
+            "d": "maximul din triunghiul superior format de cele două diagonale (inclusiv diagonalele)",
+            "e": "maximul din triunghiul inferior format de cele două diagonale (inclusiv diagonalele)"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 4,
+          "question": "În operaţia de atribuire (v=E) în limbajul C, E poate fi: 1) variabilă simplă; 2) şir de caractere; 3) expresie aritmetică; 4) expresie relaţională; 5) expresie logică;",
+          "options": {
+            "a": "1,2,3 şi 4",
+            "b": "toate",
+            "c": "1,2,3 şi 5",
+            "d": "1,3,4 şi 5",
+            "e": "1,2 şi 4"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 5,
+          "question": "Numărul de iteraţii într-o structură WHILE-DO(vi>vf,s) este:",
+          "options": {
+            "a": "1",
+            "b": "[(vf-vi)/vr]+1",
+            "c": "[vi-vf]+1",
+            "d": "nedeterminat",
+            "e": "0"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 6,
+          "question": "Secvenţa: m=x[1]; p=1; for(i=0; i<n; i++) if (x[i]<m) {m=x[i]; p=i;} calculează:",
+          "options": {
+            "a": "minimul dintr-un vector şi ultima sa apariţie",
+            "b": "maximul dintr-un vector şi prima sa apariţie",
+            "c": "minimul dintr-un vector şi prima sa apariţie",
+            "d": "maximul dintr-un vector şi ultima sa apariţie",
+            "e": "ultima valoare din vector şi poziţia acestei valori"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 7,
+          "question": "Funcţia rang pentru un element a(j,i) dintr-o matrice A(n,m) memorată invers lexicografic este dată de relaţia:",
+          "options": {
+            "a": "m*(i-1)+j",
+            "b": "m*(j-1)+i",
+            "c": "n*m*(i-1)+j",
+            "d": "n*(i-1)+j",
+            "e": "n*(j-1)+i"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 8,
+          "question": "Care din următoarele secvenţe realizează suma a n elemente ale unui vector: 1.) s=0; i=n-1; while (i>0) {s+=x[i]; i--;}; 2.) s=0; for(i=n-1; i>=0; i--) s+=x[i]; 3.) s=0; i=0; while (i<n) {s+=x[i]; i++;}; 4.) s=0; for(i=0; i<=n; i++) s+=x[i]; 5.) s=0; i=0; do {s+=x[i]; i++;} while(i<n);",
+          "options": {
+            "a": "1,2,5",
+            "b": "1,2,3,5",
+            "c": "2,3,5",
+            "d": "1,2,3,4",
+            "e": "1,3,4"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 9,
+          "question": "În general, o structură de date se defineşte ca fiind:",
+          "options": {
+            "a": "o colecţie de date la care o componentă este independentă de celelalte",
+            "b": "o colecţie recursivă de date",
+            "c": "o colecţie de date compusă din subcolecţii de acelaşi tip",
+            "d": "o colecţie de date compusă din subcolecţii de tipuri diferite",
+            "e": "o colecţie de date pe care este definit un mecanism de selectare a componentelor"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 10,
+          "question": "Un algoritm iterativ este:",
+          "options": {
+            "a": "un proces alternativ prin care valoarea unei variabile nu depinde de valorile ei anterioare",
+            "b": "un proces repetitiv prin care valoarea unei variabile nu depinde de valorile ei anterioare",
+            "c": "un proces repetitiv static",
+            "d": "un algoritm care se autoapelează",
+            "e": "un proces repetitiv dinamic"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 11,
+          "question": "Un algoritm structurat este echivalent cu un algoritm pus sub una din formele: 1) BLOCK(s1,s2); 2) IF-THEN-ELSE(c,s1,s2); 3) IF-THEN(c,s); 4) CASE-OF(i,s1,s2,...,sn,s); 5) WHILE-DO(c,s); 6) DO-UNTIL(s,c); 7) DO-FOR(v,vi,vf,vr,s).",
+          "options": {
+            "a": "1,2,3,5,6",
+            "b": "1,2,5,6,7",
+            "c": "1,2,5",
+            "d": "1,2,6",
+            "e": "1,2,3,4,5,6,7"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 12,
+          "question": "Numărul de iteraţii în structura DO-FOR(i,27,-5,-3,s) este:",
+          "options": {
+            "a": "0",
+            "b": "nedeterminat",
+            "c": "11",
+            "d": "7",
+            "e": "10"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 13,
+          "question": "Secvența de program C: {int s=0; for(v=vi;v<=vf;v=v+vr) s++;} este echivalentă cu:",
+          "options": {
+            "a": "{int s=0; v=vf; do {s++; v=v-vr;} while(v>vi);}",
+            "b": "{int s=0; v=vi; do {s++; v=v+vr;} while(v<vf);}",
+            "c": "{int s=0; v=vi; while(v<vf) {s++; v=v+vr;}}",
+            "d": "{int s=0; v=vi; if(v<=vf) do {s++; v=v+vr;} while(v<=vf);}",
+            "e": "{int s=0; v=vf; while(v>vi) {s++; v=v-vr;}}"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 14,
+          "question": "În structurile următoare: 1. do-for(i, -n, n, 2, s); 2. block(i=0, while-do(i<n, block(s, i=i+1))); 3. do-for(i, 0, n-1, 1, s); 4. block(i=0, do-until(block(i=i+1, s), i==n)); 5. block(i=0, if-then-else(i<n, do-until(block(s, i=i+1), i>=n))); 6. block(i=0, do-until(block(s, i=i+1), i>n)); secvenţa s se execută de n ori doar în:",
+          "options": {
+            "a": "2,4 şi 6",
+            "b": "1,2,3,4 şi 5",
+            "c": "toate",
+            "d": "2,3,4 şi 5",
+            "e": "2,3 şi 4"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 15,
+          "question": "La compilare, pentru constanta #define N -1 se rezervă în segmentul de date o zonă de memorie de lungime (în biţi):",
+          "options": {
+            "a": "8",
+            "b": "16",
+            "c": "0",
+            "d": "2",
+            "e": "1"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 16,
+          "question": "Se numeşte schemă logică un graf orientat în care: 1. orice arc face parte din cel puţin un drum care începe cu blocul START şi se termină cu blocul STOP; 2. există un singur bloc START şi mai multe blocuri STOP; 3. orice arc este etichetat cu una din următoarele informaţii: START sau STOP; o citire sau o scriere; o atribuire; un predicat, în care caz extremitatea iniţială a arcului este extremitatea iniţială a unui bloc de ramificaţie; 4. există un singur bloc START; 5. există un singur bloc STOP.",
+          "options": {
+            "a": "1, 3, 4, 5",
+            "b": "2, 3, 5",
+            "c": "1, 2, 3, 4",
+            "d": "1, 2, 3",
+            "e": "toate"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 17,
+          "question": "În limbajul C, data alfanumerică char sir[22] = \"Bazele programarii\" ocupă în memorie:",
+          "options": {
+            "a": "19 octeţi",
+            "b": "18 octeţi",
+            "c": "20 octeţi",
+            "d": "22 octeţi",
+            "e": "21 octeţi"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 18,
+          "question": "Metoda dublării codurilor: 1) se foloseşte numai pentru structurarea alternativelor; 2) se introduce o variabilă booleană; 3) se foloseşte la structurarea alternativelor sau repetitivelor; 4) se foloseşte numai pentru structurarea repetitivelor; 5) constă în dublarea, ori de câte ori este nevoie, a unui cod (a unei acţiuni sau condiţii), astfel încât să se obţină numai structuri fundamentale.",
+          "options": {
+            "a": "1, 2, 4",
+            "b": "2, 4, 5",
+            "c": "3, 5",
+            "d": "1, 2",
+            "e": "2, 3, 4"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 19,
+          "question": "Secvenţa: for(i=n-1; i>0; i--) {vb=0; z=x[i]; p=i; for(j=i-1; j>=0; j--) if(x[j]>z) {z=x[j]; p=j; vb=1;} a=x[i]; x[i]=z; x[p]=a;} realizează:",
+          "options": {
+            "a": "sortarea unui vector prin metoda selecţiei",
+            "b": "minimul dintr-un vector cu reţinerea poziţiei ultimei apariţii",
+            "c": "căutarea unei valori date într-un vector",
+            "d": "sortarea unui vector prin metoda bulelor",
+            "e": "minimul dintr-un vector cu reţinerea poziţiei primei apariţii"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 20,
+          "question": "Care dintre următoarele secvenţe de program C descriu algoritmi recursivi: 1. s=0; for (i=0; i<n; i++) s+=x[i]*y[i]; 2. s=0; for (i=0; i<n; i++) {s=x[i]*y[i]; z[i]=s;} 3. s=0; for (i=n-1; i>=0; i--) y[i]=s+x[i]; 4. a=x[1]; for (i=0; i<n; i++) if (x[i]>a) a=x[i]; 5. a=x[0]; for (i=1; i<n-1; i++) if (x[i+1]>x[i]) a=x[i+1]; 6. i=0; for (i=1; i<n; i++) x[i]+=i;",
+          "options": {
+            "a": "4 şi 6",
+            "b": "1 şi 4",
+            "c": "1, 4, 5 şi 6",
+            "d": "toate",
+            "e": "1, 2, 3 şi 5"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 21,
+          "question": "Secvenţa: for(i=0; i<n-1; i++) for(j=i+1; j<n; j++) if (x[i]==x[j]) {for(k=j; k<n-1; k++) x[k]=x[k+1]; n--; j--;} realizează:",
+          "options": {
+            "a": "inversarea elementelor din vector",
+            "b": "eliminarea tuturor apariţiilor egale cu primul element din vector",
+            "c": "compactarea elementelor unui vector",
+            "d": "sortarea elementelor unui vector",
+            "e": "duplicarea elementelor consecvente dintr-un vector"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 22,
+          "question": "Codurile ASCII (în octal) pentru caracterele grafice sunt:",
+          "options": {
+            "a": "40-177",
+            "b": "177-277",
+            "c": "200-377",
+            "d": "32-127",
+            "e": "0-31"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 23,
+          "question": "Numărul de tip real, în octal, a cărui reprezentare internă în binar este 1110001,011 este:",
+          "options": {
+            "a": "113,375",
+            "b": "47,3",
+            "c": "161,3",
+            "d": "-113,375",
+            "e": "-47,3"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 24,
+          "question": "O dată reprezentată VF algebrică pe 2 octeţi are valoarea maximă:",
+          "options": {
+            "a": "65535",
+            "b": "32767",
+            "c": "65536",
+            "d": "128",
+            "e": "127"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 25,
+          "question": "Codurile ASCII (în octal) de control sunt:",
+          "options": {
+            "a": "0-39",
+            "b": "0-37",
+            "c": "0-32",
+            "d": "0-31",
+            "e": "0-40"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 26,
+          "question": "Fie următorul antet de subprogram cu 6 parametri: void subprogram(float a[][20], int m, int n, float max[20], float *maxim, int nr). Dintre parametrii subprogramului sunt transmişi prin valoare doar:",
+          "options": {
+            "a": "1,2,3 şi 4",
+            "b": "1 şi 4",
+            "c": "5 şi 6",
+            "d": "1,4,5 şi 6",
+            "e": "2 şi 3"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 27,
+          "question": "Dintre construcţiile C: 1. void sortare(float x[], int n); 2. int aparitii(float x[], int n, int k); 3. void meniu(); 4. void subprogram(int n); 5. void** subprogram2(int m, int n); 6. void afisare(int cod); 7. void minim(float x[], int n, float *min); sunt antete de funcţie doar:",
+          "options": {
+            "a": "1,3,6 şi 7",
+            "b": "2,4 şi 5",
+            "c": "1,3 şi 6",
+            "d": "2",
+            "e": "1,3,4,5,6 şi 7"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 28,
+          "question": "Fie int a=23<<3. Rezultatul expresiei în hexazecimal este:",
+          "options": {
+            "a": "66",
+            "b": "EF",
+            "c": "B8",
+            "d": "148",
+            "e": "184"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 29,
+          "question": "Într-un subprogram parametrii de ieşire se transmit:",
+          "options": {
+            "a": "prin variabile locale",
+            "b": "prin variabile globale",
+            "c": "prin adresă sau valoare",
+            "d": "obligatoriu prin adresă",
+            "e": "obligatoriu prin valoare"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 30,
+          "question": "Fie char a=5. Rezultatul expresiei ~a este, în zecimal:",
+          "options": {
+            "a": "-5",
+            "b": "-6",
+            "c": "-15",
+            "d": "1",
+            "e": "-4"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        }
+      ]
+    },
+    {
+      "file_name": "Grile de exersat.pdf",
+      "questions": [
+        {
+          "number": 1,
+          "question": "Reprezentarea prin pseudocod este permisa numai pentru structurile: 1. BLOCK; 2. IF-THEN-ELSE; 3. CASE-OF; 4. WHILE-DO; 5. DO-UNTIL; 6. DO-FOR.",
+          "options": {
+            "a": "1,2,3,4,5 si 6",
+            "b": "1,2,3,4 si 5",
+            "c": "2,3,4,5 si 6",
+            "d": "1,2 si 4",
+            "e": "1,2 si 5"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 2,
+          "question": "Fie o matrice Anxm. Sa se stabileasca ce realizeaza secventa urmatoare: g=0; for(i=0; i<n-1; i++) for(j=i+1; j<n; j++) if (a[i][j]!=0) g=1",
+          "options": {
+            "a": "Verifica daca matricea e nula",
+            "b": "Verifica daca matricea este triunghiulara superior",
+            "c": "Verifica daca matricea are numai elemente diferite de zero",
+            "d": "Verifica daca matricea este triunghiulara inferior",
+            "e": "Verifica daca triunghiul superior format de cele doua diagonale sunt elemente diferite de zero"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 3,
+          "question": "Functia rang pentru un element A(i,j) dintr-o matrice Am,n memorata invers lexicografic este data de relatia:",
+          "options": {
+            "a": "m*(i-1)+j",
+            "b": "n*(i-1)+j",
+            "c": "m*(j-1)+i",
+            "d": "n*(j-1)+i",
+            "e": "n*m(i-1)+j"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 4,
+          "question": "Functia rang pentru un element A(i,j) dintr-o matrice An,m memorata lexicografic este data de relatia:",
+          "options": {
+            "a": "m*(i-1)+j",
+            "b": "n*(i-1)+j",
+            "c": "m*(j-1)+i",
+            "d": "n*(j-1)+i",
+            "e": "n*m(i-1)+j"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 5,
+          "question": "Functia rang al unui element a(i,j,k) dintr-un masiv tridimensional Am*n*p, memorat invers lexicografic este:",
+          "options": {
+            "a": "i+m(j-1+n(k-1))",
+            "b": "j+m(k-1+n(i-1))",
+            "c": "k+n(i-1+p(j-1))",
+            "d": "i+n(k-1+p(j-1))",
+            "e": "j+p(i-1+m(k-1))"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 6,
+          "question": "Functia rang al unui element a(i,j,k) dintr-un masiv tridimensional Am*n*p, memorat lexicografic, este:",
+          "options": {
+            "a": "i+p(j-1+m(k-1))",
+            "b": "k+n(j-1+p(i-1))",
+            "c": "k+n(i-1+p(j-1))",
+            "d": "i+n(k-1+p(j-1))",
+            "e": "j+p(i-1+m(k-1))"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 7,
+          "question": "Metoda dublarii codurilor: 1) se foloseste la structurarea alternativelor sau repetitivelor; 2) consta in dublarea, ori de cate ori este nevoie, a unui cod (a unei actiuni sau conditii), astfel incat sa se obtina numai structuri fundamentale; 3) se foloseste numai pentru structurarea alternativelor; 4) se introduce o variabila booleana; 5) se foloseste numai pentru structurarea repetitivelor",
+          "options": {
+            "a": "2,3",
+            "b": "2,4,5",
+            "c": "2,3,4",
+            "d": "1,2,4",
+            "e": "1,2"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 8,
+          "question": "Metoda introducerii unei variabile boolene: 1) se foloseste la structurarea alternativelor sau repetitivelor; 2) consta in dublarea, ori de cate ori este nevoie, a unui cod; 3) se foloseste numai pentru structurarea alternativelor; 4) se introduce o variabila booleana; 5) se foloseste numai pentru structurarea repetitivelor",
+          "options": null,
+          "marked_answer": null,
+          "open_answer": "4 si 5"
+        },
+        {
+          "number": 9,
+          "question": "Un operand poate fi una din urmatoarele constructii: 1) o constanta simbolica; 2) un literal; 3) o variabila simpla; 4) numele unui masiv; 5) numele unui tip de data; 6) numele unei functii; 7) referire a unui element de masiv; 8) referirea unui camp de articol; 9) apelul unei functii; 10) o expresie",
+          "options": {
+            "a": "3,5,7,8,10",
+            "b": "1,2,3,5,7,8",
+            "c": "1,2,3,4,5,6,7,8,10",
+            "d": "Toate",
+            "e": "1,2,3,4,5,7,8,9"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 10,
+          "question": "In operatia de atribuire (v=e), e poate fi: 1. variabila simpla, 2. Element de masiv, 3. expresie aritmetica, 4. Expresie relationala, 5. Expresie logica.",
+          "options": {
+            "a": "Toate",
+            "b": "1,2,3 si 4",
+            "c": "1,2 si 4",
+            "d": "1,3 si 5",
+            "e": "1,2,3 si 5"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 11,
+          "question": "Operatia de citire desemneaza:",
+          "options": {
+            "a": "Preluarea datelor de la tastatura",
+            "b": "Preluarea datelor de pe suporti magnetici",
+            "c": "Transferul datelor intre zone de memorie principala",
+            "d": "Transferul datelor de pe suporti externi in memoria principala",
+            "e": "Transferul datelor in buffer"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 12,
+          "question": "Operatia de scriere desemneaza:",
+          "options": {
+            "a": "afisarea datelor pe monitor",
+            "b": "scrierea datelor pe suporti magnetici",
+            "c": "transferul datelor intre zone de memorie principala",
+            "d": "Transferul datelor din memoria principala pe suporti externi",
+            "e": "transferul datelor in buffer"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 13,
+          "question": "Un algoritm iterativ este:",
+          "options": {
+            "a": "Un algoritm care se autoapeleaza",
+            "b": "Un proces repetitiv static",
+            "c": "Un proces repetitiv dinamic",
+            "d": "Un proces repetitiv prin care valoarea unei variabile nu depinde de valorile ei anterioare",
+            "e": "Un proces alternativ prin care valoarea unei variabile nu depinde de valorile ei anterioare"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 14,
+          "question": "Un algoritm recursiv este:",
+          "options": {
+            "a": "Un algoritm care se autoapeleaza",
+            "b": "Un proces repetitiv static",
+            "c": "Un proces repetitiv dinamic",
+            "d": "Un proces repetitiv prin care valoarea unei variabile se determina pe baza a cel putin uneia dintre valorile ei anterioare",
+            "e": "Un proces alternativ prin care valoarea unei variabile se determina pe baza a cel putin uneia dintre valorile ei anterioare"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 15,
+          "question": "Iterativitatea este:",
+          "options": {
+            "a": "un proces prin care rezultatul este obţinut ca urmare a execuţiei repetate a unui set de operaţii, de fiecare dată cu aceleaşi valori de intrare;",
+            "b": "un proces repetitiv static;",
+            "c": "un proces repetitiv dinamic;",
+            "d": "un proces repetitiv prin care valoarea unei variabile se determină pe baza unei valori anterioare;",
+            "e": "un proces prin care rezultatul este obținut ca urmare a execuţiei repetate a unui set de operaţii, de fiecare dată cu alte valori de intrare."
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 16,
+          "question": "Recursivitatea este:",
+          "options": {
+            "a": "un algoritm care apelează un alt algoritm;",
+            "b": "un proces repetitiv static;",
+            "c": "un proces repetitiv dinamic;",
+            "d": "un proces iterativ prin care valoarea unei variabile se determină pe baza a cel puţin uneia dintre valorile ei anterioare;",
+            "e": "un proces alternativ prin care valoarea unei variabile se determină pe baza a cel puţin uneia dintre valorile ei anterioare."
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 17,
+          "question": "Codurile ASCII grafice sunt:",
+          "options": {
+            "a": "0-31",
+            "b": "0-32",
+            "c": "32-127",
+            "d": "32-128",
+            "e": "128-255"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 18,
+          "question": "Codurile ASCII ale caracterelor direct afisabile apartin intervalului:",
+          "options": {
+            "a": "0-31",
+            "b": "0-32",
+            "c": "32-127",
+            "d": "32-128",
+            "e": "128-255"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 19,
+          "question": "Codurile ASCII ale cifrelor de la 0 la 9 apartin intervalului:",
+          "options": {
+            "a": "0-31",
+            "b": "0-32",
+            "c": "32-127",
+            "d": "32-128",
+            "e": "128-255"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 20,
+          "question": "Codurile ASCII de control apartin intervalului:",
+          "options": {
+            "a": "0-31",
+            "b": "0-32",
+            "c": "32-127",
+            "d": "32-128",
+            "e": "128-255"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 21,
+          "question": "Lista este o structura:",
+          "options": {
+            "a": "complementara",
+            "b": "omogena cu acces secvential",
+            "c": "omogena cu acces direct",
+            "d": "eterogena cu acces secvential",
+            "e": "eterogena cu acces direct"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 22,
+          "question": "Coada este o lista la care:",
+          "options": {
+            "a": "Inserarea si stergerea se fac in capul listei si citirea se face la baza listei",
+            "b": "Inserarea, stergerea si citirea se fac in capul listei",
+            "c": "Inserarea, stergerea si citirea se fac la baza listei",
+            "d": "Inserarea se face la baza listei, iar stergerea si citirea se fac la capul listei",
+            "e": "Inserarea si stergerea se fac la baza listei si citirea se face in capul listei"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 23,
+          "question": "Stiva este o lista la care:",
+          "options": {
+            "a": "Inserarea si stergerea se fac in capul listei si citirea se face la baza listei",
+            "b": "Inserarea, stergerea si citirea se fac in capul listei",
+            "c": "Inserarea, stergerea si citirea se fac la baza listei",
+            "d": "Inserarea se face la baza listei, iar stergerea si citirea se fac la capul listei",
+            "e": "Inserarea si stergerea se fac la baza listei si citirea se face in capul listei"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 24,
+          "question": "Masivul este o structura:",
+          "options": {
+            "a": "complementara",
+            "b": "omogena cu acces secvential",
+            "c": "omogena cu acces direct",
+            "d": "eterogena cu acces secvential",
+            "e": "eterogena cu acces direct"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 25,
+          "question": "Articolul este o structura:",
+          "options": {
+            "a": "complementara",
+            "b": "omogena cu acces secvential",
+            "c": "omogena cu acces direct",
+            "d": "eterogena cu acces secvential",
+            "e": "eterogena cu acces direct"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 26,
+          "question": "Structurile privilegiate sunt: 1.BLOCK(s1,s2), 2.IF-THEN-ELSE(c,s1,s2), 3.IF-THEN(c,s), 4.CASE-OF(i,s1,s2,...,sn,s), 5.WHILE-DO(c,s), 6.DO-UNTIL(s,c), 7.DO-FOR(v,vi,vf,vr,s)",
+          "options": {
+            "a": "1,2,3,4,5,6,7",
+            "b": "1,2,3,5,6",
+            "c": "1,2,5,6,7",
+            "d": "1,2,5",
+            "e": "1,2,6"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 27,
+          "question": "O data este definita de urmatorii parametrii: 1. Identificator, 2. Consistenta, 3. Valoare, 4. Atribute, 5. Semnificatie, 6. Paradigma",
+          "options": {
+            "a": "Toti",
+            "b": "1,3,4 si 5",
+            "c": "1,2,3,4 si 6",
+            "d": "1,3,5 si 6",
+            "e": "1,3 si 4"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 28,
+          "question": "O data reprezentata VF algebrica pe 2o are valoarea minima:",
+          "options": {
+            "a": "-2^16",
+            "b": "-2^15",
+            "c": "-2^16+1",
+            "d": "-2^15+1",
+            "e": "0"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 29,
+          "question": "O data reprezentata VF aritmetica pe 2o are valoarea maxima:",
+          "options": {
+            "a": "2^16",
+            "b": "2^15",
+            "c": "2^16-1",
+            "d": "2^15-1",
+            "e": "0"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 30,
+          "question": "Numarul de iteratii intr-o structura DO-FOR(v,vi,vf,vr,s) se determina dupa relatia:",
+          "options": {
+            "a": "|vf-vi|/vr+1",
+            "b": "|(vf-vi)/vr|+1",
+            "c": "[vf-vi/vr]+1",
+            "d": "[|vf-vi|/vr]+1",
+            "e": "[|vi-vf|/vr]+1"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 31,
+          "question": "Numarul de iteratii intr-o structura WHILE-DO(vi<=vf,s) este:",
+          "options": {
+            "a": "[(vf-vi)/vr]+1",
+            "b": "0",
+            "c": "Nedeterminat",
+            "d": "[vi-vf]+1",
+            "e": "1"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 32,
+          "question": "Deplasarea campului ck, de lungime lk, dintr-un articol este data de relatia:",
+          "options": {
+            "a": "D(ck)=D(ck-1)+lk-1",
+            "b": "ΣD(ck)=D(ck)",
+            "c": "D(ck)=D(c1)+(k-1)*lk",
+            "d": "D(ck)=(k-1)*lk",
+            "e": "Σlk"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 33,
+          "question": "Constantele simbolice sunt:",
+          "options": {
+            "a": "Secventele text care pot fi proiectate si realizate independent",
+            "b": "Siruri de zero sau mai multe caractere, delimitate prin ghilimele",
+            "c": "Variabile initializate la declarare, pentru care se rezerva memorie, dar continutul lor nu poate fi modificat pe parcursul executiei programului",
+            "d": "Multimi finite de elemente omogene",
+            "e": "Literali carora li se asociaza identificatori"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 34,
+          "question": "Constantele obiect sunt:",
+          "options": {
+            "a": "Secventele text care pot fi proiectate si realizate independent",
+            "b": "Siruri de zero sau mai multe caractere, delimitate prin ghilimele",
+            "c": "Variabile initializate la declarare, pentru care se rezerva memorie, dar continutul lor nu poate fi modificat pe parcursul executiei programului",
+            "d": "Multimi finite de elemente omogene",
+            "e": "Literali carora li se asociaza identificatori"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 35,
+          "question": "Un cod ASCII este reprezentat:",
+          "options": {
+            "a": "Virgula fixa aritmetica pe 1 octet",
+            "b": "Virgula fixa algebrica pe 1 octet",
+            "c": "Virgula mobila pe 1 octet",
+            "d": "Cod invers",
+            "e": "Cod complementar"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 36,
+          "question": "Conceptele principale cristalizate in domeniul programarii structurate sunt: 1) proiectarea top-down; 2) proiectarea modulara; 3) proiectarea structurata; 4) proiectarea distribuita; 5) proiectarea orientata obiect",
+          "options": {
+            "a": "1,3",
+            "b": "2,3",
+            "c": "toate",
+            "d": "1,2,3",
+            "e": "1,3,4,5"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 37,
+          "question": "Structura de date se defineste ca:",
+          "options": {
+            "a": "O colectie de date pe care s-a definit un mecanism de selectare a componentelor",
+            "b": "O colectie de date la care o componenta este independenta de celelalte",
+            "c": "O colectie de date compusa din subcolectii de acelasi tip",
+            "d": "O colectie de date compusa din subcolectii de tipuri diferite",
+            "e": "O colectie recursiva de date"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 38,
+          "question": "Se numeste schema logica un graf orientat in care: 1) Exista un singur bloc START; 2) orice arc este etichetat cu una din urmatoarele informatii: START sau STOP; o citire sau o scriere; o atribuire; un predicat, in care caz extremitatea initiala a arcului este extremitatea initiala a unui bloc de ramificatie; 3) orice arc face parte din cel putin un drum care incepe in blocul START si se termina in blocul STOP; 4) exista un singur bloc STOP; 5) exista un singur bloc START si mai multe blocuri STOP",
+          "options": {
+            "a": "Toate",
+            "b": "1,2,4",
+            "c": "2,3",
+            "d": "2,3,5",
+            "e": "1,2,3,4"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 39,
+          "question": "Numarul real, in zecimal, a carui reprezentare interna in binar este 1110001,011 este:",
+          "options": {
+            "a": "-49,2",
+            "b": "49,3",
+            "c": "113,3",
+            "d": "113,375",
+            "e": "-113,375"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 40,
+          "question": "Numarul in zecimal al carui reprezentare interna in VF aritmetica este 10001111 este:",
+          "options": {
+            "a": "143",
+            "b": "-15",
+            "c": "103",
+            "d": "-103",
+            "e": "25"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 41,
+          "question": "Numărul în zecimal a cărui reprezentare internă în VF algebrică este 10001111 este:",
+          "options": {
+            "a": "-113",
+            "b": "143",
+            "c": "-143",
+            "d": "-15",
+            "e": "113"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 42,
+          "question": "Blocurile dintr-o subschemă logică sunt etichetate cu una din informaţiile: 1)START; 2)citire; 3)scriere; 4)expresie aritmetică; 5)expresie logică; 6)expresie relațională; 7)sir de caractere; 8)atribuire; 9)salt necondiționat; 10)STOP.",
+          "options": {
+            "a": "1,2,3,5,6,7,8 sau 10",
+            "b": "1,2,3,5,6,8 sau 10",
+            "c": "1,2,3,4,8 sau 10",
+            "d": "1,2,3,4,6,8,9 sau 10",
+            "e": "oricare"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 43,
+          "question": "Dintre secvențele următoare sunt corecte numai: 1)IF-THEN-ELSE(c,F,F); 2)IF-THEN(c,F); 3)BLOCK(F); 4)WHILE-DO(c,F); 5)DO-UNTIL(F,c); 6)DO-FOR(v,vi,vf,vr,F).",
+          "options": {
+            "a": "1,2,3,4 şi 5",
+            "b": "1,2 şi 4",
+            "c": "1,2 şi 5",
+            "d": "niciuna",
+            "e": "toate"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 44,
+          "question": "Fazele dezvoltării programelor sunt: 1) editare; 2) verificare sintaxă; 3) compilare; 4) editare legături; 5) lansare în execuţie; 6) testare.",
+          "options": {
+            "a": "1,3,4 şi 5",
+            "b": "1,2,3,4 şi 5",
+            "c": "1,3,4,5 şi 6",
+            "d": "1,2,3 şi 4",
+            "e": "toate"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 45,
+          "question": "Secvenţa: i=0; while ((i<n) && (x[i]!=a)) i++; calculează:",
+          "options": {
+            "a": "ultima apariţie a valorii date a într-un vector",
+            "b": "eliminarea primei apariții a valorii date a într-un vector",
+            "c": "ultima apariţie a unei valori diferite de valoarea dată a",
+            "d": "prima apariţie a valorii date a într-un vector",
+            "e": "prima apariţie în vector a unei valori diferite de valoarea dată a"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 46,
+          "question": "Fie o matrice Amxm. Să se stabilească ce calculează secvenţa următoare: p=a[0][1]; for(i=0; i<m; i++) for (j=i; j<m; j++) if (a[i][j]<p) p=a[i][j];",
+          "options": {
+            "a": "maximul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)",
+            "b": "maximul din triunghiul de sub diagonala principală (exclusiv diagonala)",
+            "c": "maximul din triunghiul inferior format de cele două diagonale (inclusiv diagonalele)",
+            "d": "minimul din triunghiul de deasupra diagonalei principale (inclusiv diagonala)",
+            "e": "minimul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 47,
+          "question": "Asociaţi fiecărui punct una dintre caracteristicile principale ale unui algoritm: a) algoritmul trebuie să prevadă modul de soluționare a tuturor situaţiilor care pot apărea în rezolvarea problemei respective, într-o manieră fără ambiguități sau neclarități; b) un algoritm nu trebuie conceput pentru o problemă particulară, ci pentru o clasă generală de probleme; c) operaţiile trebuie astfel concepute încât algoritmul să se termine într-un număr finit de paşi, cunoscut sau necunoscut.",
+          "options": null,
+          "marked_answer": null,
+          "open_answer": "a) claritate; b) generalitate; c) finitudine"
+        },
+        {
+          "number": 48,
+          "question": "Caracteristicile oricărui algoritm sunt: 1. Generalitate; 2. Complementaritate; 3. Claritate; 4. Finitudine; 5. Recursivitate; 6. Iterativitate.",
+          "options": {
+            "a": "toate",
+            "b": "1,3,4,5 şi 6",
+            "c": "1,2,3 şi 4",
+            "d": "1,3 și 4",
+            "e": "1,2,5 şi 6"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 49,
+          "question": "Reprezentarea prin arbori este permisa numai prin structurile: 1. BLOCK; 2. IF-THEN-ELSE; 3. CASE-OF; 4. WHILE-DO; 5. DO-UNTIL; 6. DO-FOR",
+          "options": {
+            "a": "TOATE",
+            "b": "1,2,3,4 si 5",
+            "c": "2,3,4,5 si 6",
+            "d": "1,2 si 4",
+            "e": "1,2 si 5"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 50,
+          "question": "Care dintre urmatoarele secvente nu realizeaza suma a n elemente ale unui vector:",
+          "options": {
+            "a": "s=0; for(i=0; i<n; i++) s+=x[i];",
+            "b": "s=0; for(i=n-1; i>=0; i--) s+=x[i];",
+            "c": "s=0; i=0; while(i<n) {s+=x[i]; i++;}",
+            "d": "s=0; i=n-1; while(i>0) {s+=x[i]; i--;}",
+            "e": "s=0; i=0; do{s+=x[i]; i++;} while (i<n)"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 51,
+          "question": "Care din următoarele secvenţe realizează suma a n elemente ale unui vector: 1. s=0; for(i=0; i<n; i++) s+=x[i]; 2. s=0; for(i=n-1; i>=0; i--) s+=x[i]; 3. s=0; i=0; while (i<n) {s+=x[i]; i++;}; 4. s=0; i=n-1; while (i>0) {s+=x[i]; i--;}; 5. s=0; i=0; do {s+=x[i]; i++;} while(i<n);",
+          "options": {
+            "a": "1,2,4,5",
+            "b": "1,3,4,5",
+            "c": "1,2,3,5",
+            "d": "2,3,4,5",
+            "e": "niciun răspuns din cele prezentate"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 52,
+          "question": "Secventa: for (i=0; i<n-1; i++) {z=x[i]; p=i; for (j=i+1; j<n; j++) if(x[j]<z) {z=x[j]; p=j;} a=x[i]; x[i]=z; x[p]=a;} realizează:",
+          "options": {
+            "a": "Minimul dintr-un vector cu retinerea pozitiei primei aparitii",
+            "b": "Minimul dintr-un vector cu retinerea pozitiei ultimei aparitii",
+            "c": "Sortarea unui vector prin metoda bulelor",
+            "d": "Sortarea unui vector prin metoda selectiei",
+            "e": "Cautarea unei valori date dintr-un vector"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 53,
+          "question": "Schema logică structurată (s.l.s.) se defineşte astfel:",
+          "options": {
+            "a": "Blocurile START, STOP, de intrare/ieşire şi de atribuire sunt scheme logice structurate;",
+            "b": "Subscheme: structură secvenţială, structura alternativă IF-THEN-ELSE, structura repetitivă WHILE-DO – sunt subscheme logice structurate",
+            "c": "Numai subschemele: structură secvenţială, structura alternativă IF-THEN-ELSE - sunt subscheme logice structurate",
+            "d": "Orice s.l.s. se obţine plecând de la (a) şi aplicând de un număr finit de ori regulile (b)",
+            "e": "Orice s.l.s. se obţine plecând de la (a) şi aplicând de un număr finit de ori regulile (c)"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 54,
+          "question": "Urmatoarele secvente realizeaza suma elementelor de rang impar dintr-un vector: 1. s=0; i=0; while (i<n) {s+=x[i]; i+=2;} 2. s=0; i=n-1; while(i>=0) {s+=x[i]; i-=2;} 3. int n; s=0; for(i=0; i<(n/2); i++) s=s+x[2*i]; 4. int n; s=0; for(i=0; i<((n/2)+1); i++) s=s+x[2*i]",
+          "options": {
+            "a": "1",
+            "b": "1 si 3",
+            "c": "1 si 4",
+            "d": "1, 2 si 3",
+            "e": "Toate"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 55,
+          "question": "Urmatoarele secvente descriu algoritmi recursivi: 1. s=0; for(i=n-1; i>=0; i--) s+=x[i]; 2. for(i=0; i<n; i++) y[i]=x[i]; 3. nr=0; i=0; while(i<n) {if(x[i]>0) nr+=1; i++;} 4. for(i=0; i<n; i++) z[i]=x[i]*y[i]; 5. i=0; z=0; do {z+=x[i]*y[i]; i++;} while(i<n); 6. s=1; for(i=0; i<n; i++) s*=i;",
+          "options": {
+            "a": "toate",
+            "b": "1,3,5,6",
+            "c": "2,4,6",
+            "d": "3, 5",
+            "e": "niciunul"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 56,
+          "question": "Secventa p=0; for(i=0; i<m; i++) {j=0; while((j<n)&&(x[i]!=y[j])) j++; if(j==n) z[p++]=x[i];} realizeaza:",
+          "options": {
+            "a": "Operatia de intersectie dintre doua multimi",
+            "b": "Toate aparitiile unei valori date intr-un vector",
+            "c": "Operatia de reuniune a doua multimi",
+            "d": "Diferenta dintre multimea y si multimea x (anume y-x)",
+            "e": "Diferenta dintre multimea x si multimea y (anume x-y)"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 57,
+          "question": "Secventa: for(i=0; i<n-1; i++) for(j=i+1; j<n; j++) if(x[i]==x[j]) {for(k=j; k<n-1; k++) x[k]=x[k+1]; n--; j--;} realizeaza:",
+          "options": {
+            "a": "Sortarea elementelor unui vector",
+            "b": "Duplicarea elementelor consecvente dintr-un vector",
+            "c": "Eliminarea tuturor aparitiilor egale cu primul element din vector",
+            "d": "Compactarea elementelor unui vector",
+            "e": "Inversarea elementelor din vector"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 58,
+          "question": "Secventa: a=x[0]; p=0; for(i=1; i<n; i++) if (x[i]>=a) {a=x[i]; p=i;}",
+          "options": {
+            "a": "maximul dintr-un vector si prima sa aparitie;",
+            "b": "ultima aparitie a unei valori mai mare decat prima valoare din vector;",
+            "c": "maximul dintr-un vector si ultima sa aparitie;",
+            "d": "ultima valoare din vector si pozitia acestei valori;",
+            "e": "minimul dintr-un vector si ultima sa aparitie."
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 59,
+          "question": "Teorema de structura stabileste ca:",
+          "options": {
+            "a": "orice schema logica este echivalenta cu o schema logica structurata",
+            "b": "orice schema logica poate fi pusa sub una din formele: BLOCK(s1,s2); IF-THEN-ELSE(c,s1,s2); WHILE-DO(c,s)",
+            "c": "corectitudinea unei scheme logice structurate se verifica prin examinarea fiecarui nod din arborescenta sa",
+            "d": "o schema logica structurata poate fi descompusa in structurile privilegiate"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 60,
+          "question": "Specificati care va fi valoarea variabilei c dupa realizarea urmatoarei secvente: int a=8, b=10, c; c=(a>b)?a:b;",
+          "options": {
+            "a": "8",
+            "b": "1",
+            "c": "0",
+            "d": "Niciuna din valorile mentionate",
+            "e": "10"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 61,
+          "question": "Structura DO-FOR(v,vi,vf,vr,s) este echivalenta cu:",
+          "options": {
+            "a": "BLOCK(v=vf, DO-UNTIL(BLOCK(s,v=v-vr), v<=vi))",
+            "b": "BLOCK(v=vi, IF-THEN(v<=vf, DO-UNTIL(BLOCK(s,v=v+vr),v>vf)))",
+            "c": "BLOCK(v=vf, WHILE-DO(v>vi,BLOCK(s,v=v-vr)))",
+            "d": "BLOCK(v=vi, WHILE-DO(v<vf, BLOCK(s, v=v+vr)))",
+            "e": "BLOCK(v=vi, DO-UNTIL(BLOCK(v=v+vr,s), v>vf))"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 62,
+          "question": "Un algoritm structurat este echivalent cu un algoritm pus sub una din formele: 1) BLOCK(s1,s2); 2) IF-THEN-ELSE(c,s1,s2); 3) IF-THEN(c,s); 4) CASE-OF(i,s1,s2,...,sn,s); 5) WHILE-DO(c,s); 6) DO-UNTIL(s,c); 7) DO-FOR(v,vi,vf,vr,s).",
+          "options": {
+            "a": "1,2,3,4,5,6,7",
+            "b": "1,2,3,5,6",
+            "c": "1,2,5,6,7",
+            "d": "1,2,5",
+            "e": "1,2,6"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 63,
+          "question": "Specificaţi care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=25, b=3, c; c=(a<b)?a:b;",
+          "options": {
+            "a": "3",
+            "b": "1",
+            "c": "0",
+            "d": "nici una din valorile menţionate",
+            "e": "25"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 64,
+          "question": "Specificați care va fi valoarea variabilei d, după realizarea următoarei secvențe: int a=10, b=3, c, d; d=(b+=a, c=b*a, a/2);",
+          "options": {
+            "a": "nici una din valorile menţionate",
+            "b": "5",
+            "c": "130",
+            "d": "13",
+            "e": "10"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 65,
+          "question": "Specificați care va fi valoarea variabilei c, după realizarea următoarei secvențe: char a, b, c; a = 9; b = 10; c = a ^ b;",
+          "options": {
+            "a": "8",
+            "b": "11",
+            "c": "3",
+            "d": "10",
+            "e": "nici una din valorile menţionate"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 66,
+          "question": "Ce realizează secvența următoare, unde a este o variabilă de tip char: for (i = 0; i <= 7; i++){printf(\"%d\", a & 1);a = a >> 1;}",
+          "options": {
+            "a": "nici una din variantele menționate",
+            "b": "afișează în ordine inversă, biţii unui octet",
+            "c": "afişează, în ordine, biţii unui octet",
+            "d": "afișează întotdeauna un șir de 8 valori de 1",
+            "e": "afișează întotdeauna un șir de 8 valori de 0"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 67,
+          "question": "Specificați care va fi valoarea variabilei dim, după realizarea următoarei secvențe: char sir2[]=\"mama\"; dim=sizeof(sir2);",
+          "options": {
+            "a": "5",
+            "b": "4",
+            "c": "nici una din valorile menţionate",
+            "d": "8",
+            "e": "10"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 68,
+          "question": "Fie o matrice A mxn. Să se stabilească ce realizează secvenţa următoare: p=0; for (i=0; i<m; i++) {j=1; while (j<n && a[i][j] == a[i][0]) j++; if (j<n) x[p++]=i;}",
+          "options": {
+            "a": "determină elementele din matrice egale cu o valoare dată",
+            "b": "determină coloanele dintr-o matrice care au elementele constante",
+            "c": "determină liniile dintr-o matrice care au elementele constante",
+            "d": "determină liniile dintr-o matrice care nu au elemente constante",
+            "e": "determină toate coloanele care au elemente diferite de primul element"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 69,
+          "question": "Numărul în zecimal a cărui reprezentare internă în VF aritmetică este 10001010 este:",
+          "options": {
+            "a": "-118",
+            "b": "138",
+            "c": "-138",
+            "d": "-10",
+            "e": "118"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 70,
+          "question": "Numărul în zecimal a cărui reprezentare internă în VF algebrică este 10001010 este:",
+          "options": {
+            "a": "-118",
+            "b": "138",
+            "c": "-138",
+            "d": "-10",
+            "e": "118"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 71,
+          "question": "Structura WHILE-DO(c,s) este echivalenta cu:",
+          "options": {
+            "a": "DO-UNTIL(c,s)",
+            "b": "BLOCK(s, DO-UNTIL(s,c))",
+            "c": "IF-THEN(c, DO-UNTIL(s,c))",
+            "d": "BLOCK(s, IF-THEN(c,s))",
+            "e": "DO-UNTIL(IF-THEN(c,s), c)"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 72,
+          "question": "Structura DO-UNTIL(s,c) este echivalenta cu:",
+          "options": {
+            "a": "WHILE-DO(c,s)",
+            "b": "BLOCK(s, WHILE-DO(c,s))",
+            "c": "IF-THEN(c, WHILE-DO(c,s))",
+            "d": "BLOCK(s, IF-THEN(c, WHILE-DO(c,s)))",
+            "e": "IF-THEN(c, WHILE-DO(c,s))"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 73,
+          "question": "Intr-o abordare schematica, enumerati etapele de realizare a sistemelor informatice.",
+          "options": null,
+          "marked_answer": null,
+          "open_answer": "1) Studiul si analiza sistemului informational actual; 2) Proiectarea de ansamblu; 3) Proiectarea de detaliu; 4) Elaborarea programelor; 5) Implementarea si exploatarea sistemului"
+        },
+        {
+          "number": 74,
+          "question": "Specificați care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=7, b=9, c; c=(a>b)?a:b;",
+          "options": null,
+          "marked_answer": null,
+          "open_answer": "9"
+        },
+        {
+          "number": 75,
+          "question": "Scrieti secventele echivalente pentru urmatoarele exemple: y=x++; y=--x;",
+          "options": null,
+          "marked_answer": null,
+          "open_answer": "y=x++ => y=x; x=x+1; | y=--x => x=x-1; y=x;"
+        },
+        {
+          "number": 76,
+          "question": "Triunghiul de sub diagonala secundara (inclusiv diagonala) unei matrice patrate se poate parcurge numai cu secventele: 1. for(i=0;i<n;i++) for(j=n-i-1;j<n;j++)...; 2. for(i=0;i<n;i++) for(j=n-1;j>=n-i-1;j--)...; 3. for(i=n-1;i>=0;i--) for(j=n-i-1;j<n;j++)...; 4. for(i=n-1;i>=0;i--) for(j=n-1;j>=n-i-1;j--)...; 5. for(j=0;j<n;j++) for(i=n-j-1;i<n;i++)...; 6. for(j=0;j<n;j++) for(i=n-1;i>=n-j-1;i--)...; 7. for(j=n-1;j>=0;j--) for(i=n-j-1;i<n;i++)...; 8. for(j=n-1;j>=0;j--) for(i=n-1;i>=n-j-1;i--)...",
+          "options": {
+            "a": "1,2,5 si 6",
+            "b": "3,4,7 si 8",
+            "c": "1,2,3 si 4",
+            "d": "5,6,7 si 8",
+            "e": "toate"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 77,
+          "question": "p=a[0][1]; for(i=0; i<(m-1)/2; i++) for(j=i+1; j<m-1-i; j++) if (a[i][j]>p) p=a[i][j];",
+          "options": {
+            "a": "maximul din triunghiul de sub diagonala secundara (exclusiv diagonala);",
+            "b": "maximul din triunghiul inferior format de cele două diagonale (inclusiv diagonalele);",
+            "c": "minimul din triunghiul superior format de cele două diagonale (exclusiv diagonala);",
+            "d": "maximul din triunghiul superior format de cele doua diagonale (exclusiv diagonala)",
+            "e": "maximul din triunghiul de deasupra diagonala principală (exclusiv diagonala)"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 78,
+          "question": "Specificati cum va arata secventa de cod urmatoare dupa preprocesare: #define N 10 #define M 10 #define MAX (M+N) #define DIM(a, b) (a)*(b) char v[N], v1[10+DIM(5+M,6)]; char v1[10*MAX]; char m[M][N];",
+          "options": null,
+          "marked_answer": null,
+          "open_answer": "char v[10], v1[10+(5+10)*(6)]; char v1[10*(10+10)]; char m[10][10];"
+        },
+        {
+          "number": 79,
+          "question": "Informatia de care un program are nevoie pentru a isi indeplini obiectivul se numeste:",
+          "options": {
+            "a": "Contributie",
+            "b": "Litera",
+            "c": "Date de Intrare",
+            "d": "Date de iesire",
+            "e": "efort"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 80,
+          "question": "Datele simple sunt: 1) vectorii 2) enumeratie 3) char 4) struct 5) int:",
+          "options": {
+            "a": "2,3,5",
+            "b": "2,3,4",
+            "c": "Toate",
+            "d": "1,3,5",
+            "e": "1,2,3"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 81,
+          "question": "Structura care necesita repetarea pana cand o secventa este intalnita se numeste:",
+          "options": {
+            "a": "Secventa",
+            "b": "Conditie",
+            "c": "Bucla",
+            "d": "Selectie",
+            "e": "Alternativa"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 82,
+          "question": "_______ul converteste limbajul procedural al programatorului intr-un limbaj masina:",
+          "options": {
+            "a": "compilator",
+            "b": "analizator",
+            "c": "designer",
+            "d": "editor",
+            "e": "convertor"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 83,
+          "question": "Structura de control folosita pentru a executa o serie de instructiuni una dupa alta se numeste:",
+          "options": {
+            "a": "Intamplatoare",
+            "b": "Bucla",
+            "c": "Selectiva",
+            "d": "Secventiala",
+            "e": "Repetitiva"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 84,
+          "question": "Unealta de programare care foloseste simboluri legate pentru a arata o secventa de pasi care trebuie sa rezolve un program se numeste:",
+          "options": {
+            "a": "Algoritmul",
+            "b": "Pseudocod",
+            "c": "Organigrama",
+            "d": "Tabel Grila",
+            "e": "efortul"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 85,
+          "question": "Care din următoare afirmaţii legate de tipul de dată articol sunt adevărate: 1) este o structură de date omogenă; 2) este o structură de date eterogenă; 3) este o structură cu acces direct; 4) este o structură cu acces secvenţial; 5) este o structură de date externă; 6) este o structură de date internă; 7) articolul poate fi reprezentat sub formă de arbore, ale cărui noduri sunt asociate componentelor structurii.",
+          "options": {
+            "a": "2,3,5,7",
+            "b": "2,3,6,7",
+            "c": "2,3,6",
+            "d": "nicio variantă dintre cele patru",
+            "e": "1,4,6,7"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 86,
+          "question": "Secvenţa în limbajul C următoare: k=0; for (i=0; i<m; i++) {j=0; while (j<n && x[j]!=y[i]) j++; if (j==n) z[k++]=y[i];} realizează:",
+          "options": {
+            "a": "diferenţa (Y-X) a două mulțimi",
+            "b": "interclasarea a două mulțimi",
+            "c": "intersecţia a două mulțimi",
+            "d": "diferenţa (X-Y) a două mulțimi",
+            "e": "reuniunea a două mulțimi"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 87,
+          "question": "Fie o matrice A(m,n). Să se stabilească ce realizează secvența următoare: k=0; for (j=0; j<n; j++) {i=1; while ((i<m) && (a[i][j]>a[i-1][j])) i++; if (i==m) poz[k++]=j;}",
+          "options": {
+            "a": "determină coloanele dintr-o matrice care au elementele în ordine strict descrescătoare",
+            "b": "determină liniile dintr-o matrice care au elementele în ordine strict descrescătoare",
+            "c": "determină coloanele dintr-o matrice care au elementele în ordine strict crescătoare",
+            "d": "determină liniile dintr-o matrice care au elementele în ordine strict crescătoare",
+            "e": "determină coloanele dintr-o matrice care au elementele în ordine aleatoare"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 88,
+          "question": "Structura DO-UNTIL(s,c) este echivalentă cu: 1) BLOCK(s, WHILE-DO(c,s)); 2) IF-THEN(!c, WHILE-DO(c,s)); 3) IF-THEN(c, WHILE-DO(!c,s)); 4) BLOCK(s, IF-THEN(!c, WHILE-DO(!c,s))); 5) WHILE-DO(!c,s); 6) BLOCK(s, WHILE-DO(!c,s))",
+          "options": {
+            "a": "4,6",
+            "b": "3",
+            "c": "1,6",
+            "d": "2",
+            "e": "1"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 89,
+          "question": "Care din următoarele afirmaţii legate de transferul prin parametri în limbajul C sunt adevărate: 1) transferul datelor se realizează nativ doar prin valoare; 2) transferul valorii este însoţit de eventuale conversii de tip (în funcţie de tipurile parametrilor); 3) transferul prin valoare permite transmiterea numai a parametrilor de intrare în subprogram; 4) pentru parametrii de ieşire se simulează transferul prin adresă; 5) pentru parametrii de tip masiv, simularea transferului prin adresă se face în mod implicit; 6) transmiterea parametrilor de ieşire implică utilizarea pointerilor.",
+          "options": {
+            "a": "2,4,5,6",
+            "b": "1,3,4",
+            "c": "nicio variantă dintre cele patru",
+            "d": "2,3,4,5,6",
+            "e": "toate"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 90,
+          "question": "Secvenţa în limbajul C următoare: a=x[0]; poz=0; for(i=1; i<n; i++) if (x[i]<a) {a=x[i]; poz=i;} calculează:",
+          "options": {
+            "a": "maximul dintr-un vector și ultima sa apariţie",
+            "b": "minimul dintr-un vector și ultima sa apariţie",
+            "c": "maximul dintr-un vector și prima sa apariţie",
+            "d": "ultima apariție a unei valori mai mare decât prima valoare din vector",
+            "e": "minimul dintr-un vector şi prima sa apariţie"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 91,
+          "question": "Secvenţa în limbajul C următoare: for (j=0; j<n; j++) {y[j]=0; for (i=0; i<m; i++) y[j]=y[j]+x[i]*a[i][j];} realizează:",
+          "options": {
+            "a": "înmulțirea la dreapta a unei matrice cu un vector",
+            "b": "suma elementelor pe fiecare coloană dintr-o matrice",
+            "c": "înmulţirea a două matrice",
+            "d": "înmulţirea la stânga a unei matrice cu un vector",
+            "e": "înmulţirea a doi vectori"
+          },
+          "marked_answer": "d",
+          "open_answer": null
+        },
+        {
+          "number": 92,
+          "question": "Secvenţa în limbajul C următoare: void secventa (float x[], int *n) {int i, j, k; for(i=0; i<*n-1; i++) {j=i+1; while(j<*n) if(x[i]==x[j]) {for(k=j; k<*n-1; k++) x[k]=x[k+1]; (*n)--; } else j++; }} este:",
+          "options": {
+            "a": "o procedură pentru compactarea unui vector prin eliminarea dublurilor",
+            "b": "o funcție pentru compactarea unui vector prin eliminarea dublurilor",
+            "c": "o funcție pentru numărarea dublurilor unui vector",
+            "d": "un program principal pentru numărarea dublurilor unui vector",
+            "e": "o procedură pentru numărarea dublurilor unui vector"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 93,
+          "question": "Care dintre următoarele afirmaţii legate de recursivitate sunt adevărate: 1) recursivitatea presupune definirea uneia sau mai multor formule de start; 2) recursivitatea presupune definirea unei singure formule de start; 3) recursivitatea este procesul prin care rezultatul este obținut ca urmare a execuției repetate a unui set de operaţii, de fiecare dată cu alte valori de intrare; 4) recursivitatea este procesul prin care rezultatul este obținut ca urmare a execuției repetate a unui set de operații, de fiecare dată cu aceleaşi valori de intrare; 5) recursivitatea este procesul iterativ prin care valoarea unei variabile se determină pe baza uneia sau mai multora dintre propriile ei valori anterioare; 6) recursivitatea presupune definirea unei formule recursive.",
+          "options": {
+            "a": "2,3,6",
+            "b": "2,5,6",
+            "c": "1,3,6",
+            "d": "2,4,6",
+            "e": "1,5,6"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 94,
+          "question": "Fie o matrice A(m,n). Să se stabilească ce calculează secvența următoare scrisă în limbajul C: p=0; for (i=0; i<m-1; i++) for (j=i+1; j<m; j++) {for (k=0; k<n; k++) x[p][k]=a[i][k]*a[j][k]; p++;}",
+          "options": {
+            "a": "înmulțirea la dreapta a unei matrice cu un vector",
+            "b": "produsul vectorial între fiecare două linii ale unei matrice",
+            "c": "înmulţirea a două matrice",
+            "d": "produsul scalar între fiecare două linii ale unei matrice",
+            "e": "înmulţirea la stânga a unei matrice cu un vector"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 95,
+          "question": "Secvenţa în limbajul C următoare: for (i=0; i<m; i++) z[i]=x[i]; k=m; for (j=0; j<n; j++) {i=0; while (i<m && y[j]!=x[i]) i++; if (i==m) z[k++]=y[j];} realizează:",
+          "options": {
+            "a": "diferenţa (Y-X) a două mulțimi",
+            "b": "interclasarea a două mulțimi",
+            "c": "intersecţia a două mulțimi",
+            "d": "diferenţa (X-Y) a două mulțimi",
+            "e": "reuniunea a două mulţimi"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 96,
+          "question": "Numărul real, în zecimal, a cărui reprezentare internă în binar este 1111011,01 este:",
+          "options": {
+            "a": "-123,25",
+            "b": "123,5",
+            "c": "123,25",
+            "d": "-59,2",
+            "e": "59,2"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 97,
+          "question": "Secvenţa în limbajul C următoare: for (i=0; i<m; i++) {y[i]=0; for (j=0; j<n; j++) y[i]=y[i]+a[i][j]*x[j];} realizează:",
+          "options": {
+            "a": "înmulţirea la dreapta a unei matrice cu un vector",
+            "b": "înmulţirea a doi vectori",
+            "c": "înmulțirea la stânga a unei matrice cu un vector",
+            "d": "înmulţirea a două matrice",
+            "e": "suma elementelor pe fiecare linie dintr-o matrice"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 98,
+          "question": "Fie o matrice A(m,m). Să se stabilească ce calculează secvența următoare: p=a[0][1]; for(i=0; i<m-1; i++) for (j=i+1; j<m; j++) if (a[i][j]>p) p=a[i][j];",
+          "options": {
+            "a": "maximul din triunghiul de deasupra diagonalei principale (inclusiv diagonala)",
+            "b": "maximul din triunghiul de sub diagonala principală (exclusiv diagonala)",
+            "c": "minimul din triunghiul de deasupra diagonalei principale (inclusiv diagonala)",
+            "d": "minimul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)",
+            "e": "maximul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 99,
+          "question": "Specificați care va fi valoarea variabilei c, după realizarea următoarei secvențe: char a,b,c; a=11; b=13; c=a|b;",
+          "options": {
+            "a": "9",
+            "b": "6",
+            "c": "15",
+            "d": "13",
+            "e": "Nici una dintre valorile mentionate"
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 100,
+          "question": "Numarul real a carei reprezentare in binar este 1100011,01011 are valoarea in octal:",
+          "options": {
+            "a": "nicio varianta din cele patru",
+            "b": "146,26",
+            "c": "144,25",
+            "d": "145,25",
+            "e": "143,26"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 101,
+          "question": "Care din urmatoarele afirmatii legate de lucrul cu siruri de caractere in limbajul C sunt adevarate: 1) se reprezinta conventional ca masive unidimensionale cu elemente de tipul char; 2) pentru memorarea unui sir de n caractere sunt necesari n+1 octeti; 3) marcatorul de sfarsit al sirului face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 4) marcatorul de sfarsit al sirului nu face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 5) pentru memorarea unui sir de n caractere sunt necesari n octeti; 6) lungimea unui sir de caractere (apelul functiei strlen(sir);) coincide intotdeauna cu dimensiunea sirului (apelul functiei sizeof(sir)).",
+          "options": {
+            "a": "1,2,4",
+            "b": null,
+            "c": null,
+            "d": null,
+            "e": null
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 102,
+          "question": "Reprezentarea in octal a nr real 124,25 este urmatoarea:",
+          "options": {
+            "a": null,
+            "b": "174,20",
+            "c": null,
+            "d": null,
+            "e": null
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 103,
+          "question": "Numarul care in hexazecimal este BAC,21 are urmatoarea reprezentare in binar:",
+          "options": {
+            "a": null,
+            "b": "101110101100,00100001",
+            "c": null,
+            "d": null,
+            "e": null
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 104,
+          "question": "Secventa in limbajul C urmatoarea: i=1; while((i<n-1)&&(x[i]==(x[i-1]+x[i+1])/2)) i++;",
+          "options": {
+            "a": null,
+            "b": "verifica daca elementele vectorului sunt in progresie aritmetica",
+            "c": null,
+            "d": null,
+            "e": null
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 105,
+          "question": "Care din urmatoarele afirmatii legate de subprograme in limbajul C sunt adevarate: 1) parametrii unui subprogram sunt separati prin virgula; 2) la limita, lista de parametri a unui subprogram poate fi vida; 3) pentru fiecare parametru trebuie specificat tipul, chiar daca mai multi parametri sunt de acelasi tip; 4) este posibila definirea de liste de parametri cu acelasi tip, listele fiind despartite prin caracterul punct si virgula; 5) este admisa imbricarea, adica definirea unui subprogram in cadrul altui subprogram; 6) prototipul unui subprogram este un antet de subprogram dupa care se scrie caracterul punct si virgula.",
+          "options": {
+            "a": null,
+            "b": null,
+            "c": "1,2,3,6",
+            "d": null,
+            "e": null
+          },
+          "marked_answer": "c",
+          "open_answer": null
+        },
+        {
+          "number": 106,
+          "question": "Secventa in limbajul C urmatoare: k=0; for(i=0;i<m;i++) {j=0; while(j<n && x[i]!=y[j]) j++; if(j<n) z[k++]=x[i];} realizeaza:",
+          "options": {
+            "a": "intersectia a 2 multimi",
+            "b": "interclasarea a doua multimi",
+            "c": "reuniunea a doua multimi",
+            "d": "diferenta (X-Y) a doua multimi",
+            "e": "diferenta (Y-X) a doua multimi"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        }
+      ]
+    }
+  ]
+}
