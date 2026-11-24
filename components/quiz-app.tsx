@@ -204,7 +204,7 @@ function Overview({ onStart, busy, timed, onTimedChange, feedbackTiming, onFeedb
   return (
     <>
       <div className="page-heading">
-        <div className="page-heading-copy"><span className="eyebrow home-tagline">Pauzele lungi si dese cheia marilor succese</span><h1>Bine ai venit, rău ai nimerit.</h1></div>
+        <div className="page-heading-copy"><span className="eyebrow home-tagline">Pauzele lungi și dese, cheia marilor succese</span><h1>Bine ai venit, rău ai nimerit.</h1></div>
         <aside className="gina-ai-badge">
           <span className="gina-ai-badge-icon"><Sparkles aria-hidden="true" /></span>
           <span className="gina-ai-badge-copy"><span>POWERED BY</span><strong>GinaAI</strong></span>
