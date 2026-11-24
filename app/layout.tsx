@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Grile BPC — Exersează și învață',
+  title: 'Grile BPC',
   description: 'Exersează cu teste Grile BPC: 10 întrebări și revizuirea răspunsurilor la final.',
   generator: 'v0.app',
   icons: {
