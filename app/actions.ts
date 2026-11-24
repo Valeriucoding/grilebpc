@@ -17,8 +17,25 @@ type QuizSource = {
 }
 
 const sources = questionBank.documents as QuizSource[]
+
+function isPlayableQuestion(question: BankQuestion) {
+  const options = question?.options
+  return Boolean(
+    question &&
+    typeof question.question === 'string' &&
+    question.question.trim() &&
+    options &&
+    typeof options === 'object' &&
+    !Array.isArray(options) &&
+    Object.keys(options).length >= 2 &&
+    Object.values(options).every((option) => typeof option === 'string') &&
+    typeof question.marked_answer === 'string' &&
+    Object.hasOwn(options, question.marked_answer),
+  )
+}
+
 const allQuestions = sources.flatMap((source) =>
-  source.questions.map((question) => ({
+  source.questions.filter(isPlayableQuestion).map((question) => ({
     ...question,
     sourceDocument: source.file_name,
     key: `${source.file_name}::${question.number}`,
@@ -62,6 +79,26 @@ export async function startQuiz() {
     startedAt: new Date().toISOString(),
     questions: questions.map(({ question, options }) => publicQuestion(question, options)),
     answers: {} as Record<string, string>,
+  }
+}
+
+export async function revealQuizAnswer(
+  questionKey: string,
+  options: Record<string, string>,
+  selectedAnswer: string,
+) {
+  const question = questionByKey.get(questionKey)
+  if (!question || !options || typeof options !== 'object' || !Object.hasOwn(options, selectedAnswer)) {
+    throw new Error('Invalid quiz answer')
+  }
+
+  const correctText = question.options[question.marked_answer]
+  const correctAnswer = Object.entries(options).find(([, text]) => text === correctText)?.[0]
+  if (!correctAnswer) throw new Error('Correct answer is unavailable')
+
+  return {
+    correctAnswer,
+    isCorrect: options[selectedAnswer] === correctText,
   }
 }
 

@@ -3,7 +3,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Grile BPC — Exersează și învață',
-  description: 'Exersează cu teste Grile BPC: 10 întrebări alese aleatoriu, cu revizuirea răspunsurilor la final.',
+  description: 'Exersează cu teste Grile BPC: 10 întrebări și revizuirea răspunsurilor la final.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#fff9ee',
+  themeColor: '#f4f6fc',
 }
 
 export default function RootLayout({

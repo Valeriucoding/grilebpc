@@ -1,8 +1,8 @@
 'use client'
 
-import { finishQuiz, startQuiz } from '@/app/actions'
+import { finishQuiz, revealQuizAnswer, startQuiz } from '@/app/actions'
 import type { ActiveQuiz, QuizQuestion } from '@/lib/quiz-types'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Clock3, FileQuestion, Menu, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clock3, FileQuestion, Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 const QUIZ_SECONDS = 15 * 60
@@ -23,6 +23,14 @@ type QuizResult = {
   review: ReviewItem[]
 }
 
+type FeedbackTiming = 'immediate' | 'end'
+
+type AnswerFeedback = {
+  selectedAnswer: string
+  correctAnswer: string
+  isCorrect: boolean
+}
+
 function formatSource(source: string) {
   return source.replace(/\.pdf$/i, '')
 }
@@ -35,26 +43,33 @@ export function QuizApp() {
   const [showReview, setShowReview] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [mobileMenu, setMobileMenu] = useState(false)
+  const [timed, setTimed] = useState(true)
+  const [feedbackTiming, setFeedbackTiming] = useState<FeedbackTiming>('end')
+  const [answerFeedback, setAnswerFeedback] = useState<Record<string, AnswerFeedback>>({})
+  const [checkingAnswers, setCheckingAnswers] = useState<Record<string, string>>({})
+  const answerCheckCounter = useRef(0)
+  const answerCheckIds = useRef<Record<string, number>>({})
   const finishing = useRef(false)
 
   useEffect(() => {
-    if (!quiz || result) return
+    if (!quiz || result || !timed) return
     const updateTimer = () => {
       setRemaining(Math.max(0, QUIZ_SECONDS - Math.floor((Date.now() - new Date(quiz.startedAt).getTime()) / 1000)))
     }
     updateTimer()
     const interval = window.setInterval(updateTimer, 1000)
     return () => window.clearInterval(interval)
-  }, [quiz, result])
+  }, [quiz, result, timed])
 
   useEffect(() => {
-    if (quiz && remaining === 0 && !finishing.current) void submitQuiz()
-  }, [quiz, remaining])
+    if (quiz && timed && remaining === 0 && !finishing.current) void submitQuiz()
+  }, [quiz, remaining, timed])
 
   async function submitQuiz() {
     if (!quiz || finishing.current) return
     finishing.current = true
+    answerCheckIds.current = {}
+    setCheckingAnswers({})
     setBusy(true)
     try {
       const finished = await finishQuiz(
@@ -62,7 +77,7 @@ export function QuizApp() {
         quiz.questions.map(({ key, options }) => ({ key, options })),
       )
       setResult(finished)
-      setShowReview(false)
+      setShowReview(true)
       setQuiz(null)
     } catch {
       setMessage('Nu am putut încheia testul. Încearcă din nou.')
@@ -82,6 +97,9 @@ export function QuizApp() {
       setRemaining(QUIZ_SECONDS)
       setResult(null)
       setShowReview(false)
+      setAnswerFeedback({})
+      setCheckingAnswers({})
+      answerCheckIds.current = {}
       finishing.current = false
     } catch {
       setMessage('Testul nu a putut fi pornit. Încearcă din nou.')
@@ -91,8 +109,38 @@ export function QuizApp() {
   }
 
   function chooseAnswer(question: QuizQuestion, option: string) {
-    if (!quiz || busy || remaining === 0) return
-    setQuiz({ ...quiz, answers: { ...quiz.answers, [question.key]: option } })
+    if (!quiz || busy || (timed && remaining === 0)) return
+    setQuiz((current) => current ? { ...current, answers: { ...current.answers, [question.key]: option } } : current)
+    setAnswerFeedback((current) => {
+      const next = { ...current }
+      delete next[question.key]
+      return next
+    })
+
+    if (feedbackTiming === 'end') return
+
+    const requestId = ++answerCheckCounter.current
+    answerCheckIds.current = { ...answerCheckIds.current, [question.key]: requestId }
+    setCheckingAnswers((current) => ({ ...current, [question.key]: option }))
+    void revealQuizAnswer(question.key, question.options, option)
+      .then((feedback) => {
+        if (answerCheckIds.current[question.key] !== requestId) return
+        setAnswerFeedback((current) => ({ ...current, [question.key]: { ...feedback, selectedAnswer: option } }))
+      })
+      .catch(() => {
+        if (answerCheckIds.current[question.key] === requestId) setMessage('Nu am putut verifica răspunsul. Încearcă din nou.')
+      })
+      .finally(() => {
+        if (answerCheckIds.current[question.key] !== requestId) return
+        const nextIds = { ...answerCheckIds.current }
+        delete nextIds[question.key]
+        answerCheckIds.current = nextIds
+        setCheckingAnswers((current) => {
+          const next = { ...current }
+          delete next[question.key]
+          return next
+        })
+      })
   }
 
   const question = quiz?.questions[questionIndex]
@@ -102,24 +150,12 @@ export function QuizApp() {
 
   return (
     <main className="app-shell">
-      <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}>
-        <a className="brand" href="/" aria-label="Grile BPC — pagina principală">
-          <span className="brand-mark">B</span>
-          <span>GRILE BPC</span>
-        </a>
-        <span className="sidebar-caption">SPAȚIUL TĂU DE STUDIU</span>
-        <nav className="main-nav" aria-label="Navigare principală">
-          <button className="nav-link nav-link-active" onClick={() => setMobileMenu(false)}>
-            <BookOpen aria-hidden="true" /> Pagina principală
-          </button>
-        </nav>
-
-      </aside>
-
-      {mobileMenu && <button aria-label="Închide meniul" className="mobile-scrim" onClick={() => setMobileMenu(false)} />}
       <section className="workspace">
         <header className="topbar">
-          <button className="mobile-menu-button" aria-label="Deschide meniul" onClick={() => setMobileMenu(true)}><Menu /></button>
+          <a className="brand" href="/" aria-label="Grile BPC — pagina principală">
+            <span className="brand-mark">B</span>
+            <span>GRILE BPC</span>
+          </a>
           <div className="breadcrumbs">Spațiul de studiu <span>/</span> {quiz ? 'Test în desfășurare' : result ? (showReview ? 'Răspunsuri' : 'Rezultatul testului') : 'Pagina principală'}</div>
         </header>
 
@@ -134,6 +170,10 @@ export function QuizApp() {
               minutes={minutes}
               seconds={seconds}
               answered={answered}
+              timed={timed}
+              feedbackTiming={feedbackTiming}
+              answerFeedback={answerFeedback}
+              checkingAnswers={checkingAnswers}
               busy={busy}
               onQuestion={setQuestionIndex}
               onAnswer={chooseAnswer}
@@ -141,10 +181,10 @@ export function QuizApp() {
             />
           ) : result ? (
             showReview
-              ? <ReviewPanel review={result.review} onBack={() => setShowReview(false)} />
+              ? <ReviewPanel review={result.review} result={result} onBack={() => setShowReview(false)} />
               : <ResultPanel result={result} onReview={() => setShowReview(true)} onHome={() => setResult(null)} />
           ) : (
-            <Overview onStart={beginQuiz} busy={busy} />
+            <Overview onStart={beginQuiz} busy={busy} timed={timed} onTimedChange={setTimed} feedbackTiming={feedbackTiming} onFeedbackTimingChange={setFeedbackTiming} />
           )}
         </div>
       </section>
@@ -152,7 +192,14 @@ export function QuizApp() {
   )
 }
 
-function Overview({ onStart, busy }: { onStart: () => void; busy: boolean }) {
+function Overview({ onStart, busy, timed, onTimedChange, feedbackTiming, onFeedbackTimingChange }: {
+  onStart: () => void
+  busy: boolean
+  timed: boolean
+  onTimedChange: (value: boolean) => void
+  feedbackTiming: FeedbackTiming
+  onFeedbackTimingChange: (value: FeedbackTiming) => void
+}) {
   return (
     <>
       <div className="page-heading">
@@ -163,12 +210,40 @@ function Overview({ onStart, busy }: { onStart: () => void; busy: boolean }) {
           <span className="start-icon"><Sparkles aria-hidden="true" /></span>
           <span className="eyebrow">URMĂTOAREA TA SESIUNE</span>
           <h2 id="start-title">Ești gata?</h2>
-          <p>10 întrebări. 15 minute.</p>
+          <p>10 întrebări. {timed ? '15 minute.' : 'Fără limită de timp.'}</p>
+          <div className="quiz-settings">
+            <fieldset className="setting-group">
+              <legend>Limită de timp</legend>
+              <div className="setting-choices setting-choices-two">
+                <label className={`setting-choice ${timed ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="time-limit" checked={timed} onChange={() => onTimedChange(true)} />
+                  <span>Contratimp · 15 min</span>
+                </label>
+                <label className={`setting-choice ${!timed ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="time-limit" checked={!timed} onChange={() => onTimedChange(false)} />
+                  <span>Fără limită</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset className="setting-group">
+              <legend>Arată răspunsurile</legend>
+              <div className="setting-choices setting-choices-two">
+                <label className={`setting-choice ${feedbackTiming === 'immediate' ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="feedback-timing" checked={feedbackTiming === 'immediate'} onChange={() => onFeedbackTimingChange('immediate')} />
+                  <span>Imediat</span>
+                </label>
+                <label className={`setting-choice ${feedbackTiming === 'end' ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="feedback-timing" checked={feedbackTiming === 'end'} onChange={() => onFeedbackTimingChange('end')} />
+                  <span>La final</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
           <div className="start-controls">
             <button className="button button-primary" onClick={onStart} disabled={busy}><FileQuestion aria-hidden="true" /> {busy ? 'Se pregătește…' : 'Începe testul'} <ArrowRight aria-hidden="true" /></button>
           </div>
         </div>
-        <div className="session-mark" aria-hidden="true"><span>10</span><span>ÎNTREBĂRI</span><i /><span>15</span><span>MINUTE</span></div>
+        <div className="session-mark" aria-hidden="true"><div className="session-stat"><span>10</span><small>ÎNTREBĂRI</small></div><i /><div className="session-stat"><span>{timed ? '15' : '∞'}</span><small>{timed ? 'MINUTE' : 'FĂRĂ TIMP'}</small></div></div>
       </section>
     </>
   )
@@ -182,6 +257,10 @@ function QuizSession({
   minutes,
   seconds,
   answered,
+  timed,
+  feedbackTiming,
+  answerFeedback,
+  checkingAnswers,
   busy,
   onQuestion,
   onAnswer,
@@ -194,15 +273,23 @@ function QuizSession({
   minutes: number
   seconds: number
   answered: number
+  timed: boolean
+  feedbackTiming: FeedbackTiming
+  answerFeedback: Record<string, AnswerFeedback>
+  checkingAnswers: Record<string, string>
   busy: boolean
   onQuestion: (index: number) => void
   onAnswer: (question: QuizQuestion, option: string) => void
   onSubmit: () => void
 }) {
+  const selectedAnswer = quiz.answers[question.key]
+  const currentFeedback = feedbackTiming === 'end' || answerFeedback[question.key]?.selectedAnswer !== selectedAnswer ? null : answerFeedback[question.key]
+  const isCheckingAnswer = Boolean(selectedAnswer && checkingAnswers[question.key] === selectedAnswer)
+
   return (
     <div className="quiz-page">
       <div className="quiz-heading"><div><span className="eyebrow">SESIUNE DE EXERSARE</span><h1>Răspunde în ritmul tău.</h1><p>{formatSource(question.sourceDocument)}</p></div>
-        <div className={`timer ${remaining < 60 ? 'timer-warning' : ''}`} aria-live="polite"><Clock3 aria-hidden="true" /><span>{String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}</span><small>rămase</small></div>
+        {timed ? <div className={`timer ${remaining < 60 ? 'timer-warning' : ''}`} aria-live="polite"><Clock3 aria-hidden="true" /><span>{String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}</span><small>rămase</small></div> : <div className="timer timer-unlimited" aria-label="Fără limită de timp"><Clock3 aria-hidden="true" /><span>∞</span><small>fără limită</small></div>}
       </div>
       <div className="quiz-progress"><div><span>Întrebarea {questionIndex + 1} <span className="of-total">din {quiz.questions.length}</span></span><span>{answered} cu răspuns</span></div><div className="progress-track"><i style={{ width: `${((questionIndex + 1) / quiz.questions.length) * 100}%` }} /></div></div>
       <div className="quiz-layout">
@@ -210,11 +297,18 @@ function QuizSession({
           <div className="question-card-top"><span className="question-number">ÎNTREBAREA {String(questionIndex + 1).padStart(2, '0')}</span></div>
           <h2>{question.question}</h2>
           <fieldset className="answer-options"><legend className="sr-only">Alege un răspuns</legend>
-            {Object.entries(question.options).map(([key, text]) => <label className={`answer-option ${quiz.answers[question.key] === key ? 'answer-selected' : ''}`} key={key}>
-              <input type="radio" name={question.key} value={key} checked={quiz.answers[question.key] === key} onChange={() => onAnswer(question, key)} disabled={busy || remaining === 0} />
-              <span className="option-letter">{key.toUpperCase()}</span><span className="option-text">{text}</span>
-            </label>)}
+            {Object.entries(question.options).map(([key, text]) => {
+              const feedbackClass = currentFeedback
+                ? key === currentFeedback.correctAnswer ? ' answer-feedback-correct-option' : key === currentFeedback.selectedAnswer ? ' answer-feedback-wrong-option' : ''
+                : ''
+              return <label className={`answer-option ${selectedAnswer === key ? 'answer-selected' : ''}${feedbackClass}`} key={key}>
+                <input type="radio" name={question.key} value={key} checked={selectedAnswer === key} onChange={() => onAnswer(question, key)} disabled={busy || (timed && remaining === 0)} />
+                <span className="option-letter">{key.toUpperCase()}</span><span className="option-text">{text}</span>
+              </label>
+            })}
           </fieldset>
+          {isCheckingAnswer && <p className="answer-feedback answer-feedback-pending" role="status">Se verifică răspunsul…</p>}
+          {currentFeedback && <p className={`answer-feedback ${currentFeedback.isCorrect ? 'answer-feedback-correct' : 'answer-feedback-wrong'}`} role="status">{currentFeedback.isCorrect ? 'Corect!' : `Nu chiar. Răspunsul corect este ${question.options[currentFeedback.correctAnswer]}`}</p>}
           <div className="question-controls"><button className="button button-quiet" onClick={() => onQuestion(Math.max(0, questionIndex - 1))} disabled={questionIndex === 0}><ArrowLeft aria-hidden="true" /> Înapoi</button>
             {questionIndex < quiz.questions.length - 1 ? <button className="button button-outline" onClick={() => onQuestion(questionIndex + 1)}>Întrebarea următoare <ArrowRight aria-hidden="true" /></button> : <button className="button button-primary" onClick={onSubmit} disabled={busy}>{busy ? 'Se verifică…' : 'Finalizează testul'} <Check aria-hidden="true" /></button>}
           </div>
@@ -232,6 +326,6 @@ function ResultPanel({ result, onReview, onHome }: { result: QuizResult; onRevie
   return <section className="result-wrap"><div className="result-card"><span className="result-check"><Check aria-hidden="true" /></span><span className="eyebrow">SESIUNE ÎNCHEIATĂ</span><h1>Bravo!</h1><p>Ai încheiat testul. Iată cum te-ai descurcat.</p><div className="result-score"><strong>{result.correctCount}<small>/{result.questionCount}</small></strong><span>răspunsuri corecte</span></div><div className="result-meter"><div className="progress-track"><i style={{ width: `${score}%` }} /></div><span>{score}%</span></div><div className="result-actions"><button className="button button-outline" onClick={onReview}>Vezi întrebările și răspunsurile</button><button className="button button-primary" onClick={onHome}>Înapoi la pagina principală <ArrowRight aria-hidden="true" /></button></div></div><p className="result-footnote">Un pas mic în plus spre stăpânirea materiei.</p></section>
 }
 
-function ReviewPanel({ review, onBack }: { review: ReviewItem[]; onBack: () => void }) {
-  return <section className="review-page"><button className="text-back" onClick={onBack}><ArrowLeft aria-hidden="true" /> Înapoi la rezultat</button><div className="page-heading"><div><span className="eyebrow">REVIZUIEȘTE RĂSPUNSURILE</span><h1>Întrebări și răspunsuri</h1><p>Răspunsul corect este evidențiat pentru fiecare întrebare.</p></div></div><div className="review-list">{review.map((item, index) => <article className="review-card" key={item.questionKey}><div className="review-card-head"><span className="question-number">ÎNTREBAREA {String(index + 1).padStart(2, '0')}</span><span className={`review-result ${item.isCorrect ? 'review-correct' : 'review-incorrect'}`}>{item.isCorrect ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}{item.isCorrect ? 'Corect' : item.selectedAnswer ? 'Incorect' : 'Fără răspuns'}</span></div><h2>{item.question}</h2><div className="review-options">{Object.entries(item.options).map(([key, text]) => <div className={`review-option ${key === item.correctAnswer ? 'review-answer-correct' : key === item.selectedAnswer ? 'review-answer-wrong' : ''}`} key={key}><span className="option-letter">{key.toUpperCase()}</span><span>{text}</span>{key === item.correctAnswer && <Check aria-label="Răspuns corect" />}{key === item.selectedAnswer && key !== item.correctAnswer && <X aria-label="Răspunsul tău" />}</div>)}</div><small className="review-source">{formatSource(item.sourceDocument)}</small></article>)}</div></section>
+function ReviewPanel({ review, result, onBack }: { review: ReviewItem[]; result: QuizResult; onBack: () => void }) {
+  return <section className="review-page"><button className="text-back" onClick={onBack}><ArrowLeft aria-hidden="true" /> Înapoi la rezultat</button><div className="review-score-banner"><strong>{result.correctCount}/{result.questionCount}</strong><span>răspunsuri corecte</span></div><div className="page-heading"><div><span className="eyebrow">REVIZUIEȘTE RĂSPUNSURILE</span><h1>Întrebări și răspunsuri</h1><p>Răspunsul corect este evidențiat pentru fiecare întrebare.</p></div></div><div className="review-list">{review.map((item, index) => <article className="review-card" key={item.questionKey}><div className="review-card-head"><span className="question-number">ÎNTREBAREA {String(index + 1).padStart(2, '0')}</span><span className={`review-result ${item.isCorrect ? 'review-correct' : 'review-incorrect'}`}>{item.isCorrect ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}{item.isCorrect ? 'Corect' : item.selectedAnswer ? 'Incorect' : 'Fără răspuns'}</span></div><h2>{item.question}</h2><div className="review-options">{Object.entries(item.options).map(([key, text]) => <div className={`review-option ${key === item.correctAnswer ? 'review-answer-correct' : key === item.selectedAnswer ? 'review-answer-wrong' : ''}`} key={key}><span className="option-letter">{key.toUpperCase()}</span><span>{text}</span>{key === item.correctAnswer && <Check aria-label="Răspuns corect" />}{key === item.selectedAnswer && key !== item.correctAnswer && <X aria-label="Răspunsul tău" />}</div>)}</div><small className="review-source">{formatSource(item.sourceDocument)}</small></article>)}</div></section>
 }
