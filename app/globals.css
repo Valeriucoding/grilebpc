@@ -66,7 +66,7 @@ button:disabled { cursor: not-allowed; opacity: .62; }
 .app-shell { min-height: 100vh; }
 .sidebar { width: 248px; min-height: 100vh; padding: 29px 18px 20px; background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 20; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .13em; font-weight: 750; color: #31493e; }
-.brand-mark { width: 29px; height: 29px; border-radius: 9px; display: grid; place-items: center; color: #fff; background: var(--green); font-size: 15px; font-weight: 650; letter-spacing: 0; }
+.brand-mark { width: 29px; height: 29px; display: block; flex: 0 0 auto; border-radius: 9px; object-fit: cover; }
 .sidebar-caption { margin: 47px 0 12px 11px; color: #929992; font-size: 9px; letter-spacing: .14em; font-weight: 700; }
 .main-nav { display: flex; flex-direction: column; gap: 5px; }
 .nav-link { min-height: 43px; display: flex; gap: 12px; align-items: center; width: 100%; border: 0; border-radius: 7px; background: transparent; color: #717a74; padding: 0 11px; text-align: left; font-size: 12px; font-weight: 550; transition: background .16s ease, color .16s ease; }
@@ -392,7 +392,7 @@ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", 
 ::selection { background: #d8e2ff; color: #27316e; }
 .sidebar { background: #fbfcff; border-right-color: #e3e8f5; }
 .brand { color: #343b78; letter-spacing: .08em; }
-.brand-mark { border-radius: 11px; background: linear-gradient(145deg, #80d9db, #8794f6); color: #25306b; }
+.brand-mark { border-radius: 11px; }
 .sidebar-caption, .eyebrow { letter-spacing: .12em; }
 .nav-link { min-height: 46px; border-radius: 11px; color: #68718d; }
 .nav-link-active { background: #ecefff; color: #4d57c6; }
@@ -512,7 +512,7 @@ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", 
 .workspace { width: min(100%, 1440px); min-height: 100vh; margin: 0 auto; }
 .topbar { height: 76px; justify-content: space-between; padding: 0 clamp(22px, 5vw, 64px); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; }
-.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; font-size: 16px; }
+.brand-mark { width: 42px; height: 42px; }
 .breadcrumbs { font-size: 14px; }
 .page-content { width: min(100%, 1120px); margin: 0 auto; padding: 56px clamp(24px, 5vw, 64px) 72px; }
 .page-heading { margin-bottom: 30px; }

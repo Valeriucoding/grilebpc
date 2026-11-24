@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { finishQuiz, revealQuizAnswer, startQuiz } from '@/app/actions'
 import type { ActiveQuiz, QuizQuestion } from '@/lib/quiz-types'
 import { ArrowLeft, ArrowRight, Check, Clock3, FileQuestion, Sparkles, X } from 'lucide-react'
@@ -153,7 +154,7 @@ export function QuizApp() {
       <section className="workspace">
         <header className="topbar">
           <a className="brand" href="/" aria-label="Grile BPC — pagina principală">
-            <span className="brand-mark">B</span>
+            <Image className="brand-mark" src="/ase-bucharest-fire.webp" alt="Sigla ASE București cu flăcări" width={512} height={512} preload />
             <span>GRILE BPC</span>
           </a>
           <div className="breadcrumbs">Spațiul de studiu <span>/</span> {quiz ? 'Test în desfășurare' : result ? (showReview ? 'Răspunsuri' : 'Rezultatul testului') : 'Pagina principală'}</div>
@@ -211,7 +212,6 @@ function Overview({ onStart, busy, timed, onTimedChange, feedbackTiming, onFeedb
       </div>
       <section className="start-card" aria-labelledby="start-title">
         <div className="start-card-copy">
-          <span className="start-icon"><Sparkles aria-hidden="true" /></span>
           <span className="eyebrow">URMĂTOAREA TA SESIUNE</span>
           <h2 id="start-title">Ești gata?</h2>
           <p>10 întrebări. {timed ? '15 minute.' : 'Fără limită de timp.'}</p>

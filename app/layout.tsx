@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'Exersează cu teste Grile BPC: 10 întrebări și revizuirea răspunsurilor la final.',
   generator: 'v0.app',
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/ase-bucharest-fire.webp', type: 'image/webp', sizes: '512x512' }],
     apple: '/apple-icon.png',
   },
 }
