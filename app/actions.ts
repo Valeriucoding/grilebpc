@@ -62,11 +62,17 @@ function publicQuestion(question: (typeof allQuestions)[number], options: Record
   }
 }
 
-export async function startQuiz() {
-  if (allQuestions.length < QUIZ_LENGTH) throw new Error('Not enough questions in the question bank')
+export async function getAvailableQuestionCount() {
+  return allQuestions.length
+}
+
+export async function startQuiz(questionCount: number = QUIZ_LENGTH) {
+  if (!Number.isSafeInteger(questionCount) || questionCount < 1 || questionCount > allQuestions.length) {
+    throw new Error('Invalid quiz question count')
+  }
 
   const questions = shuffle(allQuestions)
-    .slice(0, QUIZ_LENGTH)
+    .slice(0, questionCount)
     .map((question) => {
       const shuffledOptions = shuffle(Object.entries(question.options))
       const options = Object.fromEntries(

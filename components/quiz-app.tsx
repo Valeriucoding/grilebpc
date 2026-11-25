@@ -6,7 +6,11 @@ import type { ActiveQuiz, QuizQuestion } from '@/lib/quiz-types'
 import { ArrowLeft, ArrowRight, Check, Clock3, FileQuestion, Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
-const QUIZ_SECONDS = 15 * 60
+const DEFAULT_TIME_LIMIT_SECONDS = 15 * 60
+const DEFAULT_QUESTION_COUNT = 10
+const MAX_CUSTOM_MINUTES = 180
+
+type TimeLimitMode = 'untimed' | 'preset' | 'custom'
 
 type ReviewItem = {
   questionKey: string
@@ -36,31 +40,36 @@ function formatSource(source: string) {
   return source.replace(/\.pdf$/i, '')
 }
 
-export function QuizApp() {
+export function QuizApp({ maxQuestionCount }: { maxQuestionCount: number }) {
   const [quiz, setQuiz] = useState<ActiveQuiz | null>(null)
   const [questionIndex, setQuestionIndex] = useState(0)
-  const [remaining, setRemaining] = useState(QUIZ_SECONDS)
+  const [remaining, setRemaining] = useState(DEFAULT_TIME_LIMIT_SECONDS)
   const [result, setResult] = useState<QuizResult | null>(null)
   const [showReview, setShowReview] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [timed, setTimed] = useState(false)
+  const [timeMode, setTimeMode] = useState<TimeLimitMode>('untimed')
+  const [customMinutes, setCustomMinutes] = useState(30)
+  const [questionCount, setQuestionCount] = useState(() => Math.min(DEFAULT_QUESTION_COUNT, maxQuestionCount))
   const [feedbackTiming, setFeedbackTiming] = useState<FeedbackTiming>('immediate')
   const [answerFeedback, setAnswerFeedback] = useState<Record<string, AnswerFeedback>>({})
   const [checkingAnswers, setCheckingAnswers] = useState<Record<string, string>>({})
   const answerCheckCounter = useRef(0)
   const answerCheckIds = useRef<Record<string, number>>({})
   const finishing = useRef(false)
+  const timed = timeMode !== 'untimed'
+  const timeLimitMinutes = timeMode === 'custom' ? customMinutes : 15
+  const timeLimitSeconds = timed ? timeLimitMinutes * 60 : DEFAULT_TIME_LIMIT_SECONDS
 
   useEffect(() => {
     if (!quiz || result || !timed) return
     const updateTimer = () => {
-      setRemaining(Math.max(0, QUIZ_SECONDS - Math.floor((Date.now() - new Date(quiz.startedAt).getTime()) / 1000)))
+      setRemaining(Math.max(0, timeLimitSeconds - Math.floor((Date.now() - new Date(quiz.startedAt).getTime()) / 1000)))
     }
     updateTimer()
     const interval = window.setInterval(updateTimer, 1000)
     return () => window.clearInterval(interval)
-  }, [quiz, result, timed])
+  }, [quiz, result, timed, timeLimitSeconds])
 
   useEffect(() => {
     if (quiz && timed && remaining === 0 && !finishing.current) void submitQuiz()
@@ -89,13 +98,22 @@ export function QuizApp() {
   }
 
   async function beginQuiz() {
+    if (!Number.isSafeInteger(questionCount) || questionCount < 1 || questionCount > maxQuestionCount) {
+      setMessage(`Alege între 1 și ${maxQuestionCount} întrebări.`)
+      return
+    }
+    if (timeMode === 'custom' && (!Number.isSafeInteger(customMinutes) || customMinutes < 1 || customMinutes > MAX_CUSTOM_MINUTES)) {
+      setMessage(`Alege o durată între 1 și ${MAX_CUSTOM_MINUTES} de minute.`)
+      return
+    }
+
     setBusy(true)
     setMessage('')
     try {
-      const next = await startQuiz()
+      const next = await startQuiz(questionCount)
       setQuiz(next)
       setQuestionIndex(0)
-      setRemaining(QUIZ_SECONDS)
+      setRemaining(timeLimitSeconds)
       setResult(null)
       setShowReview(false)
       setAnswerFeedback({})
@@ -185,7 +203,19 @@ export function QuizApp() {
               ? <ReviewPanel review={result.review} result={result} onBack={() => setShowReview(false)} />
               : <ResultPanel result={result} onReview={() => setShowReview(true)} onHome={() => setResult(null)} />
           ) : (
-            <Overview onStart={beginQuiz} busy={busy} timed={timed} onTimedChange={setTimed} feedbackTiming={feedbackTiming} onFeedbackTimingChange={setFeedbackTiming} />
+            <Overview
+              onStart={beginQuiz}
+              busy={busy}
+              timeMode={timeMode}
+              onTimeModeChange={setTimeMode}
+              customMinutes={customMinutes}
+              onCustomMinutesChange={setCustomMinutes}
+              questionCount={questionCount}
+              maxQuestionCount={maxQuestionCount}
+              onQuestionCountChange={setQuestionCount}
+              feedbackTiming={feedbackTiming}
+              onFeedbackTimingChange={setFeedbackTiming}
+            />
           )}
         </div>
       </section>
@@ -193,14 +223,33 @@ export function QuizApp() {
   )
 }
 
-function Overview({ onStart, busy, timed, onTimedChange, feedbackTiming, onFeedbackTimingChange }: {
+function Overview({
+  onStart,
+  busy,
+  timeMode,
+  onTimeModeChange,
+  customMinutes,
+  onCustomMinutesChange,
+  questionCount,
+  maxQuestionCount,
+  onQuestionCountChange,
+  feedbackTiming,
+  onFeedbackTimingChange,
+}: {
   onStart: () => void
   busy: boolean
-  timed: boolean
-  onTimedChange: (value: boolean) => void
+  timeMode: TimeLimitMode
+  onTimeModeChange: (value: TimeLimitMode) => void
+  customMinutes: number
+  onCustomMinutesChange: (value: number) => void
+  questionCount: number
+  maxQuestionCount: number
+  onQuestionCountChange: (value: number) => void
   feedbackTiming: FeedbackTiming
   onFeedbackTimingChange: (value: FeedbackTiming) => void
 }) {
+  const displayedMinutes = timeMode === 'custom' ? customMinutes : 15
+
   return (
     <>
       <div className="page-heading">
@@ -214,20 +263,30 @@ function Overview({ onStart, busy, timed, onTimedChange, feedbackTiming, onFeedb
         <div className="start-card-copy">
           <span className="eyebrow">URMĂTOAREA TA SESIUNE</span>
           <h2 id="start-title">Ești gata?</h2>
-          <p>10 întrebări. {timed ? '15 minute.' : 'Fără limită de timp.'}</p>
+          <p>{questionCount} întrebări. {timeMode === 'untimed' ? 'Fără limită de timp.' : `${displayedMinutes} ${displayedMinutes === 1 ? 'minut' : 'minute'}.`}</p>
           <div className="quiz-settings">
             <fieldset className="setting-group">
               <legend>Limită de timp</legend>
-              <div className="setting-choices setting-choices-two">
-                <label className={`setting-choice ${timed ? 'setting-choice-selected' : ''}`}>
-                  <input className="sr-only" type="radio" name="time-limit" checked={timed} onChange={() => onTimedChange(true)} />
-                  <span>Contratimp · 15 min</span>
+              <div className="setting-choices setting-choices-three">
+                <label className={`setting-choice ${timeMode === 'preset' ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="time-limit" checked={timeMode === 'preset'} onChange={() => onTimeModeChange('preset')} />
+                  <span>15 minute</span>
                 </label>
-                <label className={`setting-choice ${!timed ? 'setting-choice-selected' : ''}`}>
-                  <input className="sr-only" type="radio" name="time-limit" checked={!timed} onChange={() => onTimedChange(false)} />
+                <label className={`setting-choice ${timeMode === 'untimed' ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="time-limit" checked={timeMode === 'untimed'} onChange={() => onTimeModeChange('untimed')} />
                   <span>Fără limită</span>
                 </label>
+                <label className={`setting-choice ${timeMode === 'custom' ? 'setting-choice-selected' : ''}`}>
+                  <input className="sr-only" type="radio" name="time-limit" checked={timeMode === 'custom'} onChange={() => onTimeModeChange('custom')} />
+                  <span>Personalizat</span>
+                </label>
               </div>
+              {timeMode === 'custom' && (
+                <label className="setting-number-input">
+                  <span>Durată în minute</span>
+                  <input type="number" inputMode="numeric" min={1} max={MAX_CUSTOM_MINUTES} step={1} value={customMinutes} onChange={(event) => onCustomMinutesChange(Number(event.target.value))} />
+                </label>
+              )}
             </fieldset>
             <fieldset className="setting-group">
               <legend>Arată răspunsurile</legend>
@@ -242,12 +301,19 @@ function Overview({ onStart, busy, timed, onTimedChange, feedbackTiming, onFeedb
                 </label>
               </div>
             </fieldset>
+            <fieldset className="setting-group">
+              <legend>Număr de întrebări</legend>
+              <label className="setting-number-input">
+                <span>Întrebări (1–{maxQuestionCount})</span>
+                <input type="number" inputMode="numeric" min={1} max={maxQuestionCount} step={1} value={questionCount} onChange={(event) => onQuestionCountChange(Number(event.target.value))} />
+              </label>
+            </fieldset>
           </div>
           <div className="start-controls">
             <button className="button button-primary" onClick={onStart} disabled={busy}><FileQuestion aria-hidden="true" /> {busy ? 'Se pregătește…' : 'Începe testul'} <ArrowRight aria-hidden="true" /></button>
           </div>
         </div>
-        <div className="session-mark" aria-hidden="true"><div className="session-stat"><span>10</span><small>ÎNTREBĂRI</small></div><i /><div className="session-stat"><span>{timed ? '15' : '∞'}</span><small>{timed ? 'MINUTE' : 'FĂRĂ TIMP'}</small></div></div>
+        <div className="session-mark" aria-hidden="true"><div className="session-stat"><span>{questionCount}</span><small>ÎNTREBĂRI</small></div><i /><div className="session-stat"><span>{timeMode === 'untimed' ? '∞' : displayedMinutes}</span><small>{timeMode === 'untimed' ? 'FĂRĂ TIMP' : displayedMinutes === 1 ? 'MINUT' : 'MINUTE'}</small></div></div>
       </section>
     </>
   )

@@ -728,3 +728,14 @@ body, .workspace { background: var(--paper); color: var(--ink); }
   .question-card, .question-map, .quiz-aside-note, .result-card, .review-card, .saved-question-card, .auth-card { box-shadow: 4px 4px 0 var(--ink); }
   .session-mark { border-top: 2px solid var(--ink); }
 }
+.setting-number-input { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--ink); font-size: 12px; font-weight: 750; }
+.setting-number-input input { width: min(100%, 120px); min-height: 46px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 4px; color: var(--ink); background: var(--surface); box-shadow: 3px 3px 0 var(--ink); font-size: 15px; font-weight: 750; }
+.setting-number-input input:focus-visible { outline: 3px solid #2855ff; outline-offset: 3px; }
+@media (max-width: 620px) {
+  .setting-number-input { gap: 8px; font-size: 11px; }
+  .setting-number-input input { max-width: 110px; min-width: 72px; }
+}
+@media (max-width: 380px) {
+  .setting-choices-three { gap: 5px; }
+  .setting-choices-three .setting-choice { padding-right: 3px; padding-left: 3px; font-size: 10px; }
+}
