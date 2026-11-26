@@ -383,7 +383,27 @@ function QuizSession({
             {questionIndex < quiz.questions.length - 1 ? <button className="button button-outline" onClick={() => onQuestion(questionIndex + 1)}>Întrebarea următoare <ArrowRight aria-hidden="true" /></button> : <button className="button button-primary" onClick={onSubmit} disabled={busy}>{busy ? 'Se verifică…' : 'Finalizează testul'} <Check aria-hidden="true" /></button>}
           </div>
         </article>
-        <aside className="quiz-aside"><div className="question-map"><span className="eyebrow">ÎNTREBĂRILE TALE</span><div className="question-map-grid">{quiz.questions.map((item, index) => <button aria-label={`Mergi la întrebarea ${index + 1}${quiz.answers[item.key] ? ', cu răspuns' : ''}`} aria-current={questionIndex === index ? 'step' : undefined} className={`question-map-item ${questionIndex === index ? 'map-current' : ''} ${quiz.answers[item.key] ? 'map-answered' : ''}`} key={item.key} onClick={() => onQuestion(index)}>{String(index + 1).padStart(2, '0')}</button>)}</div><div className="map-legend"><span><i className="legend-current" />Curentă</span><span><i className="legend-answered" />Cu răspuns</span></div></div>
+        <aside className="quiz-aside">
+          <div className="question-map">
+            <span className="eyebrow">ÎNTREBĂRILE TALE</span>
+            <div className="question-map-grid">
+              {quiz.questions.map((item, index) => {
+                const isIncorrect = feedbackTiming === 'immediate' && answerFeedback[item.key]?.isCorrect === false
+                return (
+                  <button
+                    aria-label={`Mergi la întrebarea ${index + 1}${quiz.answers[item.key] ? ', cu răspuns' : ''}${isIncorrect ? ', răspuns greșit' : ''}`}
+                    aria-current={questionIndex === index ? 'step' : undefined}
+                    className={`question-map-item ${questionIndex === index ? 'map-current' : ''} ${quiz.answers[item.key] ? 'map-answered' : ''} ${isIncorrect ? 'map-incorrect' : ''}`}
+                    key={item.key}
+                    onClick={() => onQuestion(index)}
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="map-legend"><span><i className="legend-current" />Curentă</span><span><i className="legend-answered" />Cu răspuns</span></div>
+          </div>
           <div className="quiz-aside-note"><Clock3 aria-hidden="true" /><p>Dacă părăsești sau reîncarci pagina, sesiunea se încheie.</p></div>
         </aside>
       </div>
