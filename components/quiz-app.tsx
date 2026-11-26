@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { finishQuiz, revealQuizAnswer, startQuiz } from '@/app/actions'
 import type { ActiveQuiz, QuizQuestion } from '@/lib/quiz-types'
-import { ArrowLeft, ArrowRight, Check, Clock3, FileQuestion, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Clock3, Copy, FileQuestion, Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 const DEFAULT_TIME_LIMIT_SECONDS = 15 * 60
@@ -355,6 +355,38 @@ function QuizSession({
   const selectedAnswer = quiz.answers[question.key]
   const currentFeedback = feedbackTiming === 'end' || answerFeedback[question.key]?.selectedAnswer !== selectedAnswer ? null : answerFeedback[question.key]
   const isCheckingAnswer = Boolean(selectedAnswer && checkingAnswers[question.key] === selectedAnswer)
+  const [copyFeedback, setCopyFeedback] = useState<{ questionKey: string; selectedAnswer: string | undefined; message: string } | null>(null)
+  const currentCopyFeedback = copyFeedback?.questionKey === question.key && copyFeedback.selectedAnswer === selectedAnswer ? copyFeedback.message : ''
+
+  async function copyQuestionContext() {
+    try {
+      const answerToCheck = selectedAnswer ?? Object.keys(question.options)[0]
+      if (!answerToCheck) throw new Error('No answer options are available')
+
+      const feedback = currentFeedback ?? await revealQuizAnswer(question.key, question.options, answerToCheck)
+      const correctAnswerText = question.options[feedback.correctAnswer]
+      if (!correctAnswerText) throw new Error('The correct answer is unavailable')
+
+      const selectedAnswerText = selectedAnswer
+        ? `${selectedAnswer.toUpperCase()}) ${question.options[selectedAnswer]}`
+        : 'Niciun răspuns selectat'
+      const context = [
+        `Întrebare: ${question.question}`,
+        `Sursă: ${formatSource(question.sourceDocument)}`,
+        '',
+        'Variante de răspuns:',
+        ...Object.entries(question.options).map(([key, text]) => `${key.toUpperCase()}) ${text}`),
+        '',
+        `Răspunsul meu: ${selectedAnswerText}`,
+        `Răspunsul corect: ${feedback.correctAnswer.toUpperCase()}) ${correctAnswerText}`,
+      ].join('\n')
+
+      await navigator.clipboard.writeText(context)
+      setCopyFeedback({ questionKey: question.key, selectedAnswer, message: 'Contextul a fost copiat. Îl poți lipi în chat.' })
+    } catch {
+      setCopyFeedback({ questionKey: question.key, selectedAnswer, message: 'Nu am putut copia contextul. Încearcă din nou.' })
+    }
+  }
 
   return (
     <div className="quiz-page">
@@ -364,7 +396,18 @@ function QuizSession({
       <div className="quiz-progress"><div><span>Întrebarea {questionIndex + 1} <span className="of-total">din {quiz.questions.length}</span></span><span>{answered} cu răspuns</span></div><div className="progress-track"><i style={{ width: `${((questionIndex + 1) / quiz.questions.length) * 100}%` }} /></div></div>
       <div className="quiz-layout">
         <article className="question-card">
-          <div className="question-card-top"><span className="question-number">ÎNTREBAREA {String(questionIndex + 1).padStart(2, '0')}</span></div>
+          <div className="question-card-top">
+            <span className="question-number">ÎNTREBAREA {String(questionIndex + 1).padStart(2, '0')}</span>
+            <button
+              type="button"
+              className="button button-outline button-copy"
+              onClick={() => void copyQuestionContext()}
+              aria-label="Copiază enunțul, variantele și răspunsul corect"
+            >
+              <Copy aria-hidden="true" />
+              Copiază pentru chat
+            </button>
+          </div>
           <h2>{question.question}</h2>
           <fieldset className="answer-options"><legend className="sr-only">Alege un răspuns</legend>
             {Object.entries(question.options).map(([key, text]) => {
@@ -382,6 +425,7 @@ function QuizSession({
           <div className="question-controls"><button className="button button-quiet" onClick={() => onQuestion(Math.max(0, questionIndex - 1))} disabled={questionIndex === 0}><ArrowLeft aria-hidden="true" /> Înapoi</button>
             {questionIndex < quiz.questions.length - 1 ? <button className="button button-outline" onClick={() => onQuestion(questionIndex + 1)}>Întrebarea următoare <ArrowRight aria-hidden="true" /></button> : <button className="button button-primary" onClick={onSubmit} disabled={busy}>{busy ? 'Se verifică…' : 'Finalizează testul'} <Check aria-hidden="true" /></button>}
           </div>
+          {currentCopyFeedback && <p className="copy-feedback" role="status">{currentCopyFeedback}</p>}
         </article>
         <aside className="quiz-aside">
           <div className="question-map">
