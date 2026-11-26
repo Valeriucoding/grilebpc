@@ -355,8 +355,22 @@ function QuizSession({
   const selectedAnswer = quiz.answers[question.key]
   const currentFeedback = feedbackTiming === 'end' || answerFeedback[question.key]?.selectedAnswer !== selectedAnswer ? null : answerFeedback[question.key]
   const isCheckingAnswer = Boolean(selectedAnswer && checkingAnswers[question.key] === selectedAnswer)
-  const [copyFeedback, setCopyFeedback] = useState<{ questionKey: string; selectedAnswer: string | undefined; message: string } | null>(null)
-  const currentCopyFeedback = copyFeedback?.questionKey === question.key && copyFeedback.selectedAnswer === selectedAnswer ? copyFeedback.message : ''
+  const [copyNotice, setCopyNotice] = useState<{ questionKey: string; selectedAnswer: string | undefined; status: 'copied' | 'error' } | null>(null)
+  const copyNoticeTimer = useRef<number | null>(null)
+  const isCopyNoticeVisible = copyNotice?.questionKey === question.key && copyNotice.selectedAnswer === selectedAnswer
+
+  useEffect(() => () => {
+    if (copyNoticeTimer.current !== null) window.clearTimeout(copyNoticeTimer.current)
+  }, [])
+
+  function showCopyNotice(status: 'copied' | 'error') {
+    if (copyNoticeTimer.current !== null) window.clearTimeout(copyNoticeTimer.current)
+    setCopyNotice({ questionKey: question.key, selectedAnswer, status })
+    copyNoticeTimer.current = window.setTimeout(() => {
+      setCopyNotice(null)
+      copyNoticeTimer.current = null
+    }, 1500)
+  }
 
   async function copyQuestionContext() {
     try {
@@ -382,9 +396,9 @@ function QuizSession({
       ].join('\n')
 
       await navigator.clipboard.writeText(context)
-      setCopyFeedback({ questionKey: question.key, selectedAnswer, message: 'Contextul a fost copiat. Îl poți lipi în chat.' })
+      showCopyNotice('copied')
     } catch {
-      setCopyFeedback({ questionKey: question.key, selectedAnswer, message: 'Nu am putut copia contextul. Încearcă din nou.' })
+      showCopyNotice('error')
     }
   }
 
@@ -405,8 +419,13 @@ function QuizSession({
               aria-label="Copiază enunțul, variantele și răspunsul corect"
             >
               <Copy aria-hidden="true" />
-              Copiază pentru chat
             </button>
+            {isCopyNoticeVisible && (
+              <span className={`copy-toast ${copyNotice.status === 'error' ? 'copy-toast-error' : ''}`} role="status">
+                {copyNotice.status === 'copied' ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
+                {copyNotice.status === 'copied' ? 'Copiat' : 'Eroare'}
+              </span>
+            )}
           </div>
           <h2>{question.question}</h2>
           <fieldset className="answer-options"><legend className="sr-only">Alege un răspuns</legend>
@@ -425,7 +444,6 @@ function QuizSession({
           <div className="question-controls"><button className="button button-quiet" onClick={() => onQuestion(Math.max(0, questionIndex - 1))} disabled={questionIndex === 0}><ArrowLeft aria-hidden="true" /> Înapoi</button>
             {questionIndex < quiz.questions.length - 1 ? <button className="button button-outline" onClick={() => onQuestion(questionIndex + 1)}>Întrebarea următoare <ArrowRight aria-hidden="true" /></button> : <button className="button button-primary" onClick={onSubmit} disabled={busy}>{busy ? 'Se verifică…' : 'Finalizează testul'} <Check aria-hidden="true" /></button>}
           </div>
-          {currentCopyFeedback && <p className="copy-feedback" role="status">{currentCopyFeedback}</p>}
         </article>
         <aside className="quiz-aside">
           <div className="question-map">
