@@ -228,8 +228,8 @@ button.session-row:hover .session-row-main strong { color: var(--green); }
 .option-text { color: #4d5851; font-size: 11px; line-height: 1.5; white-space: pre-wrap; }
 .question-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 15px; border-top: 1px solid #edf0ec; }
 .question-map, .quiz-aside-note { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: white; }
-.question-map-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 13px; }
-.question-map-item { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #e5e9e4; border-radius: 6px; background: #fff; color: #7a847c; font-size: 9px; }
+.question-map-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 13px; }
+.question-map-item { width: 100%; max-width: 40px; height: auto; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #e5e9e4; border-radius: 6px; background: #fff; color: #7a847c; font-size: 9px; }
 .question-map-item:hover { border-color: #afc3b3; }
 .question-map-item.map-current { border-color: var(--green); color: white; background: var(--green); }
 .question-map-item.map-answered:not(.map-current) { border-color: #d6e4d8; color: #40694e; background: #eef5ee; }
@@ -570,7 +570,7 @@ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", 
 .answer-feedback-wrong-option { border-color: #d9a79a; background: #f8ebe7; }
 .question-controls { margin-top: 24px; }
 .question-controls .button { min-height: 50px; padding: 0 16px; font-size: 13px; }
-.question-map-item { width: 40px; height: 40px; font-size: 12px; }
+.question-map-item { font-size: 12px; }
 .map-legend { font-size: 11px; }
 .quiz-aside-note p { font-size: 12px; line-height: 1.55; }
 .result-card h1 { font-size: 40px; }
