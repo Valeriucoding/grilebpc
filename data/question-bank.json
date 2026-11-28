@@ -452,7 +452,7 @@
             "d": "|(vf-vi)/vr|+1",
             "e": "[|vi-vf|/vr]+1"
           },
-          "marked_answer": "b",
+          "marked_answer": "a",
           "open_answer": null
         },
         {
@@ -1763,7 +1763,7 @@
             "d": "1, 2 si 3",
             "e": "Toate"
           },
-          "marked_answer": "c",
+          "marked_answer": "a",
           "open_answer": null
         },
         {
