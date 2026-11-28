@@ -418,12 +418,15 @@ function QuizSession({
               onClick={() => void copyQuestionContext()}
               aria-label="Copiază enunțul, variantele și răspunsul corect"
             >
-              <Copy aria-hidden="true" />
+              {isCopyNoticeVisible && copyNotice.status === 'copied' ? (
+                <Check className="copy-success-icon" aria-hidden="true" />
+              ) : (
+                <Copy aria-hidden="true" />
+              )}
             </button>
             {isCopyNoticeVisible && (
-              <span className={`copy-toast ${copyNotice.status === 'error' ? 'copy-toast-error' : ''}`} role="status">
-                {copyNotice.status === 'copied' ? <Check aria-hidden="true" /> : <X aria-hidden="true" />}
-                {copyNotice.status === 'copied' ? 'Copiat' : 'Eroare'}
+              <span className="sr-only" role="status">
+                {copyNotice.status === 'copied' ? 'Copiat' : 'Nu s-a putut copia'}
               </span>
             )}
           </div>
