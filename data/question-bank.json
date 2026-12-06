@@ -1168,6 +1168,19 @@
           "open_answer": null
         },
         {
+          "number": 8,
+          "question": "Metoda introducerii unei variabile boolene: 1) se foloseste la structurarea alternativelor sau repetitivelor; 2) consta in dublarea, ori de cate ori este nevoie, a unui cod; 3) se foloseste numai pentru structurarea alternativelor; 4) se introduce o variabila booleana; 5) se foloseste numai pentru structurarea repetitivelor",
+          "options": {
+            "a": "1 si 4",
+            "b": "3 si 4",
+            "c": "2, 4 si 5",
+            "d": "1, 2 si 4",
+            "e": "4 si 5"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
           "number": 9,
           "question": "Un operand poate fi una din urmatoarele constructii: 1) o constanta simbolica; 2) un literal; 3) o variabila simpla; 4) numele unui masiv; 5) numele unui tip de data; 6) numele unei functii; 7) referire a unui element de masiv; 8) referirea unui camp de articol; 9) apelul unei functii; 10) o expresie",
           "options": {
