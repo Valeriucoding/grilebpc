@@ -1470,7 +1470,7 @@
           "number": 32,
           "question": "Deplasarea campului ck, de lungime lk, dintr-un articol este data de relatia:",
           "options": {
-            "a": "D(c_k)=D(c_{k-1})+l_{k-1}",
+            "a": "D(ck)=D(ck-1)+lk-1",
             "b": "ΣD(ck)=D(ck)",
             "c": "D(ck)=D(c1)+(k-1)*lk",
             "d": "D(ck)=(k-1)*lk",
@@ -1611,7 +1611,7 @@
         },
         {
           "number": 43,
-          "question": "Dintre secvențele următoare sunt corecte numai: 1)IF-THEN-ELSE(c,Φ,Φ); 2)IF-THEN(c,Φ); 3)BLOCK(Φ); 4)WHILE-DO(c,Φ); 5)DO-UNTIL(Φ,c); 6)DO-FOR(v,vi,vf,vr,Φ).",
+          "question": "Dintre secvențele următoare sunt corecte numai: 1)IF-THEN-ELSE(c,F,F); 2)IF-THEN(c,F); 3)BLOCK(F); 4)WHILE-DO(c,F); 5)DO-UNTIL(F,c); 6)DO-FOR(v,vi,vf,vr,F).",
           "options": {
             "a": "1,2,3,4 şi 5",
             "b": "1,2 şi 4",
@@ -1967,7 +1967,7 @@
             "b": "BLOCK(s, DO-UNTIL(s,c))",
             "c": "IF-THEN(c, DO-UNTIL(s,c))",
             "d": "BLOCK(s, IF-THEN(c,s))",
-            "e": "DO-UNTIL(IF-THEN(c,s), !c)"
+            "e": "DO-UNTIL(IF-THEN(c,s), c)"
           },
           "marked_answer": "e",
           "open_answer": null
@@ -1976,11 +1976,11 @@
           "number": 72,
           "question": "Structura DO-UNTIL(s,c) este echivalenta cu:",
           "options": {
-            "a": "WHILE-DO(!c,s)",
+            "a": "WHILE-DO(c,s)",
             "b": "BLOCK(s, WHILE-DO(c,s))",
-            "c": "IF-THEN(!c, WHILE-DO(c,s))",
-            "d": "BLOCK(s, IF-THEN(!c, WHILE-DO(!c,s)))",
-            "e": "IF-THEN(c, WHILE-DO(!c,s))"
+            "c": "IF-THEN(c, WHILE-DO(c,s))",
+            "d": "BLOCK(s, IF-THEN(c, WHILE-DO(c,s)))",
+            "e": "IF-THEN(c, WHILE-DO(c,s))"
           },
           "marked_answer": "d",
           "open_answer": null
