@@ -1170,9 +1170,15 @@
         {
           "number": 8,
           "question": "Metoda introducerii unei variabile boolene: 1) se foloseste la structurarea alternativelor sau repetitivelor; 2) consta in dublarea, ori de cate ori este nevoie, a unui cod; 3) se foloseste numai pentru structurarea alternativelor; 4) se introduce o variabila booleana; 5) se foloseste numai pentru structurarea repetitivelor",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "4 si 5"
+          "options": {
+            "a": "1 si 4",
+            "b": "3 si 4",
+            "c": "2, 4 si 5",
+            "d": "1, 2 si 4",
+            "e": "4 si 5"
+          },
+          "marked_answer": "e",
+          "open_answer": null
         },
         {
           "number": 9,
@@ -1669,13 +1675,6 @@
           "open_answer": null
         },
         {
-          "number": 47,
-          "question": "Asociaţi fiecărui punct una dintre caracteristicile principale ale unui algoritm: a) algoritmul trebuie să prevadă modul de soluționare a tuturor situaţiilor care pot apărea în rezolvarea problemei respective, într-o manieră fără ambiguități sau neclarități; b) un algoritm nu trebuie conceput pentru o problemă particulară, ci pentru o clasă generală de probleme; c) operaţiile trebuie astfel concepute încât algoritmul să se termine într-un număr finit de paşi, cunoscut sau necunoscut.",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "a) claritate; b) generalitate; c) finitudine"
-        },
-        {
           "number": 48,
           "question": "Caracteristicile oricărui algoritm sunt: 1. Generalitate; 2. Complementaritate; 3. Claritate; 4. Finitudine; 5. Recursivitate; 6. Iterativitate.",
           "options": {
@@ -2000,25 +1999,17 @@
           "open_answer": null
         },
         {
-          "number": 73,
-          "question": "Intr-o abordare schematica, enumerati etapele de realizare a sistemelor informatice.",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "1) Studiul si analiza sistemului informational actual; 2) Proiectarea de ansamblu; 3) Proiectarea de detaliu; 4) Elaborarea programelor; 5) Implementarea si exploatarea sistemului"
-        },
-        {
           "number": 74,
           "question": "Specificați care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=7, b=9, c; c=(a>b)?a:b;",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "9"
-        },
-        {
-          "number": 75,
-          "question": "Scrieti secventele echivalente pentru urmatoarele exemple: y=x++; y=--x;",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "y=x++ => y=x; x=x+1; | y=--x => x=x-1; y=x;"
+          "options": {
+            "a": "7",
+            "b": "1",
+            "c": "0",
+            "d": "nici una din valorile menţionate",
+            "e": "9"
+          },
+          "marked_answer": "e",
+          "open_answer": null
         },
         {
           "number": 76,
@@ -2045,13 +2036,6 @@
           },
           "marked_answer": "d",
           "open_answer": null
-        },
-        {
-          "number": 78,
-          "question": "Specificati cum va arata secventa de cod urmatoare dupa preprocesare: #define N 10 #define M 10 #define MAX (M+N) #define DIM(a, b) (a)*(b) char v[N], v1[10+DIM(5+M,6)]; char v1[10*MAX]; char m[M][N];",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "char v[10], v1[10+(5+10)*(6)]; char v1[10*(10+10)]; char m[10][10];"
         },
         {
           "number": 79,
@@ -2344,10 +2328,10 @@
           "question": "Care din urmatoarele afirmatii legate de lucrul cu siruri de caractere in limbajul C sunt adevarate: 1) se reprezinta conventional ca masive unidimensionale cu elemente de tipul char; 2) pentru memorarea unui sir de n caractere sunt necesari n+1 octeti; 3) marcatorul de sfarsit al sirului face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 4) marcatorul de sfarsit al sirului nu face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 5) pentru memorarea unui sir de n caractere sunt necesari n octeti; 6) lungimea unui sir de caractere (apelul functiei strlen(sir);) coincide intotdeauna cu dimensiunea sirului (apelul functiei sizeof(sir)).",
           "options": {
             "a": "1,2,4",
-            "b": null,
-            "c": null,
-            "d": null,
-            "e": null
+            "b": "1,2,3",
+            "c": "1,4,5",
+            "d": "1,2,4,6",
+            "e": "1,3,5,6"
           },
           "marked_answer": "a",
           "open_answer": null
@@ -2356,11 +2340,11 @@
           "number": 102,
           "question": "Reprezentarea in octal a nr real 124,25 este urmatoarea:",
           "options": {
-            "a": null,
+            "a": "174,25",
             "b": "174,20",
-            "c": null,
-            "d": null,
-            "e": null
+            "c": "172,20",
+            "d": "164,20",
+            "e": "174,02"
           },
           "marked_answer": "b",
           "open_answer": null
@@ -2369,11 +2353,11 @@
           "number": 103,
           "question": "Numarul care in hexazecimal este BAC,21 are urmatoarea reprezentare in binar:",
           "options": {
-            "a": null,
+            "a": "101010111100,00100001",
             "b": "101110101100,00100001",
-            "c": null,
-            "d": null,
-            "e": null
+            "c": "101110101100,00010010",
+            "d": "101110101011,00100001",
+            "e": "101110101100,100001"
           },
           "marked_answer": "b",
           "open_answer": null
@@ -2382,11 +2366,11 @@
           "number": 104,
           "question": "Secventa in limbajul C urmatoarea: i=1; while((i<n-1)&&(x[i]==(x[i-1]+x[i+1])/2)) i++;",
           "options": {
-            "a": null,
+            "a": "verifica daca elementele vectorului sunt in progresie geometrica",
             "b": "verifica daca elementele vectorului sunt in progresie aritmetica",
-            "c": null,
-            "d": null,
-            "e": null
+            "c": "verifica daca elementele vectorului sunt in ordine strict crescatoare",
+            "d": "verifica daca elementele vectorului sunt constante",
+            "e": "calculeaza media aritmetica a elementelor vectorului"
           },
           "marked_answer": "b",
           "open_answer": null
@@ -2395,11 +2379,11 @@
           "number": 105,
           "question": "Care din urmatoarele afirmatii legate de subprograme in limbajul C sunt adevarate: 1) parametrii unui subprogram sunt separati prin virgula; 2) la limita, lista de parametri a unui subprogram poate fi vida; 3) pentru fiecare parametru trebuie specificat tipul, chiar daca mai multi parametri sunt de acelasi tip; 4) este posibila definirea de liste de parametri cu acelasi tip, listele fiind despartite prin caracterul punct si virgula; 5) este admisa imbricarea, adica definirea unui subprogram in cadrul altui subprogram; 6) prototipul unui subprogram este un antet de subprogram dupa care se scrie caracterul punct si virgula.",
           "options": {
-            "a": null,
-            "b": null,
+            "a": "1,2,4,6",
+            "b": "1,2,3,5,6",
             "c": "1,2,3,6",
-            "d": null,
-            "e": null
+            "d": "1,3,4,6",
+            "e": "toate"
           },
           "marked_answer": "c",
           "open_answer": null
