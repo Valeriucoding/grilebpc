@@ -128,8 +128,11 @@ export function QuizApp({ maxQuestionCount }: { maxQuestionCount: number }) {
   }
 
   function chooseAnswer(question: QuizQuestion, option: string) {
-    if (!quiz || busy || (timed && remaining === 0)) return
-    setQuiz((current) => current ? { ...current, answers: { ...current.answers, [question.key]: option } } : current)
+    if (!quiz || busy || (timed && remaining === 0) || Boolean(quiz.answers[question.key])) return
+    setQuiz((current) => {
+      if (!current || current.answers[question.key]) return current
+      return { ...current, answers: { ...current.answers, [question.key]: option } }
+    })
     setAnswerFeedback((current) => {
       const next = { ...current }
       delete next[question.key]
@@ -353,6 +356,7 @@ function QuizSession({
   onSubmit: () => void
 }) {
   const selectedAnswer = quiz.answers[question.key]
+  const isAnswerLocked = Boolean(selectedAnswer) || busy || (timed && remaining === 0)
   const currentFeedback = feedbackTiming === 'end' || answerFeedback[question.key]?.selectedAnswer !== selectedAnswer ? null : answerFeedback[question.key]
   const isCheckingAnswer = Boolean(selectedAnswer && checkingAnswers[question.key] === selectedAnswer)
   const [copyNotice, setCopyNotice] = useState<{ questionKey: string; selectedAnswer: string | undefined; status: 'copied' | 'error' } | null>(null)
@@ -436,8 +440,8 @@ function QuizSession({
               const feedbackClass = currentFeedback
                 ? key === currentFeedback.correctAnswer ? ' answer-feedback-correct-option' : key === currentFeedback.selectedAnswer ? ' answer-feedback-wrong-option' : ''
                 : ''
-              return <label className={`answer-option ${selectedAnswer === key ? 'answer-selected' : ''}${feedbackClass}`} key={key}>
-                <input type="radio" name={question.key} value={key} checked={selectedAnswer === key} onChange={() => onAnswer(question, key)} disabled={busy || (timed && remaining === 0)} />
+              return <label className={`answer-option ${selectedAnswer === key ? 'answer-selected' : ''}${isAnswerLocked ? ' answer-locked' : ''}${feedbackClass}`} key={key}>
+                <input type="radio" name={question.key} value={key} checked={selectedAnswer === key} onChange={() => onAnswer(question, key)} disabled={isAnswerLocked} />
                 <span className="option-letter">{key.toUpperCase()}</span><span className="option-text">{text}</span>
               </label>
             })}

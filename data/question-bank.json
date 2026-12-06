@@ -1168,13 +1168,6 @@
           "open_answer": null
         },
         {
-          "number": 8,
-          "question": "Metoda introducerii unei variabile boolene: 1) se foloseste la structurarea alternativelor sau repetitivelor; 2) consta in dublarea, ori de cate ori este nevoie, a unui cod; 3) se foloseste numai pentru structurarea alternativelor; 4) se introduce o variabila booleana; 5) se foloseste numai pentru structurarea repetitivelor",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "4 si 5"
-        },
-        {
           "number": 9,
           "question": "Un operand poate fi una din urmatoarele constructii: 1) o constanta simbolica; 2) un literal; 3) o variabila simpla; 4) numele unui masiv; 5) numele unui tip de data; 6) numele unei functii; 7) referire a unui element de masiv; 8) referirea unui camp de articol; 9) apelul unei functii; 10) o expresie",
           "options": {
@@ -1477,7 +1470,7 @@
           "number": 32,
           "question": "Deplasarea campului ck, de lungime lk, dintr-un articol este data de relatia:",
           "options": {
-            "a": "D(ck)=D(ck-1)+lk-1",
+            "a": "D(c_k)=D(c_{k-1})+l_{k-1}",
             "b": "ΣD(ck)=D(ck)",
             "c": "D(ck)=D(c1)+(k-1)*lk",
             "d": "D(ck)=(k-1)*lk",
@@ -1618,7 +1611,7 @@
         },
         {
           "number": 43,
-          "question": "Dintre secvențele următoare sunt corecte numai: 1)IF-THEN-ELSE(c,F,F); 2)IF-THEN(c,F); 3)BLOCK(F); 4)WHILE-DO(c,F); 5)DO-UNTIL(F,c); 6)DO-FOR(v,vi,vf,vr,F).",
+          "question": "Dintre secvențele următoare sunt corecte numai: 1)IF-THEN-ELSE(c,Φ,Φ); 2)IF-THEN(c,Φ); 3)BLOCK(Φ); 4)WHILE-DO(c,Φ); 5)DO-UNTIL(Φ,c); 6)DO-FOR(v,vi,vf,vr,Φ).",
           "options": {
             "a": "1,2,3,4 şi 5",
             "b": "1,2 şi 4",
@@ -1667,13 +1660,6 @@
           },
           "marked_answer": "d",
           "open_answer": null
-        },
-        {
-          "number": 47,
-          "question": "Asociaţi fiecărui punct una dintre caracteristicile principale ale unui algoritm: a) algoritmul trebuie să prevadă modul de soluționare a tuturor situaţiilor care pot apărea în rezolvarea problemei respective, într-o manieră fără ambiguități sau neclarități; b) un algoritm nu trebuie conceput pentru o problemă particulară, ci pentru o clasă generală de probleme; c) operaţiile trebuie astfel concepute încât algoritmul să se termine într-un număr finit de paşi, cunoscut sau necunoscut.",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "a) claritate; b) generalitate; c) finitudine"
         },
         {
           "number": 48,
@@ -1981,7 +1967,7 @@
             "b": "BLOCK(s, DO-UNTIL(s,c))",
             "c": "IF-THEN(c, DO-UNTIL(s,c))",
             "d": "BLOCK(s, IF-THEN(c,s))",
-            "e": "DO-UNTIL(IF-THEN(c,s), c)"
+            "e": "DO-UNTIL(IF-THEN(c,s), !c)"
           },
           "marked_answer": "e",
           "open_answer": null
@@ -1990,35 +1976,14 @@
           "number": 72,
           "question": "Structura DO-UNTIL(s,c) este echivalenta cu:",
           "options": {
-            "a": "WHILE-DO(c,s)",
+            "a": "WHILE-DO(!c,s)",
             "b": "BLOCK(s, WHILE-DO(c,s))",
-            "c": "IF-THEN(c, WHILE-DO(c,s))",
-            "d": "BLOCK(s, IF-THEN(c, WHILE-DO(c,s)))",
-            "e": "IF-THEN(c, WHILE-DO(c,s))"
+            "c": "IF-THEN(!c, WHILE-DO(c,s))",
+            "d": "BLOCK(s, IF-THEN(!c, WHILE-DO(!c,s)))",
+            "e": "IF-THEN(c, WHILE-DO(!c,s))"
           },
           "marked_answer": "d",
           "open_answer": null
-        },
-        {
-          "number": 73,
-          "question": "Intr-o abordare schematica, enumerati etapele de realizare a sistemelor informatice.",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "1) Studiul si analiza sistemului informational actual; 2) Proiectarea de ansamblu; 3) Proiectarea de detaliu; 4) Elaborarea programelor; 5) Implementarea si exploatarea sistemului"
-        },
-        {
-          "number": 74,
-          "question": "Specificați care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=7, b=9, c; c=(a>b)?a:b;",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "9"
-        },
-        {
-          "number": 75,
-          "question": "Scrieti secventele echivalente pentru urmatoarele exemple: y=x++; y=--x;",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "y=x++ => y=x; x=x+1; | y=--x => x=x-1; y=x;"
         },
         {
           "number": 76,
@@ -2045,13 +2010,6 @@
           },
           "marked_answer": "d",
           "open_answer": null
-        },
-        {
-          "number": 78,
-          "question": "Specificati cum va arata secventa de cod urmatoare dupa preprocesare: #define N 10 #define M 10 #define MAX (M+N) #define DIM(a, b) (a)*(b) char v[N], v1[10+DIM(5+M,6)]; char v1[10*MAX]; char m[M][N];",
-          "options": null,
-          "marked_answer": null,
-          "open_answer": "char v[10], v1[10+(5+10)*(6)]; char v1[10*(10+10)]; char m[10][10];"
         },
         {
           "number": 79,
@@ -2337,71 +2295,6 @@
             "e": "143,26"
           },
           "marked_answer": "e",
-          "open_answer": null
-        },
-        {
-          "number": 101,
-          "question": "Care din urmatoarele afirmatii legate de lucrul cu siruri de caractere in limbajul C sunt adevarate: 1) se reprezinta conventional ca masive unidimensionale cu elemente de tipul char; 2) pentru memorarea unui sir de n caractere sunt necesari n+1 octeti; 3) marcatorul de sfarsit al sirului face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 4) marcatorul de sfarsit al sirului nu face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 5) pentru memorarea unui sir de n caractere sunt necesari n octeti; 6) lungimea unui sir de caractere (apelul functiei strlen(sir);) coincide intotdeauna cu dimensiunea sirului (apelul functiei sizeof(sir)).",
-          "options": {
-            "a": "1,2,4",
-            "b": null,
-            "c": null,
-            "d": null,
-            "e": null
-          },
-          "marked_answer": "a",
-          "open_answer": null
-        },
-        {
-          "number": 102,
-          "question": "Reprezentarea in octal a nr real 124,25 este urmatoarea:",
-          "options": {
-            "a": null,
-            "b": "174,20",
-            "c": null,
-            "d": null,
-            "e": null
-          },
-          "marked_answer": "b",
-          "open_answer": null
-        },
-        {
-          "number": 103,
-          "question": "Numarul care in hexazecimal este BAC,21 are urmatoarea reprezentare in binar:",
-          "options": {
-            "a": null,
-            "b": "101110101100,00100001",
-            "c": null,
-            "d": null,
-            "e": null
-          },
-          "marked_answer": "b",
-          "open_answer": null
-        },
-        {
-          "number": 104,
-          "question": "Secventa in limbajul C urmatoarea: i=1; while((i<n-1)&&(x[i]==(x[i-1]+x[i+1])/2)) i++;",
-          "options": {
-            "a": null,
-            "b": "verifica daca elementele vectorului sunt in progresie aritmetica",
-            "c": null,
-            "d": null,
-            "e": null
-          },
-          "marked_answer": "b",
-          "open_answer": null
-        },
-        {
-          "number": 105,
-          "question": "Care din urmatoarele afirmatii legate de subprograme in limbajul C sunt adevarate: 1) parametrii unui subprogram sunt separati prin virgula; 2) la limita, lista de parametri a unui subprogram poate fi vida; 3) pentru fiecare parametru trebuie specificat tipul, chiar daca mai multi parametri sunt de acelasi tip; 4) este posibila definirea de liste de parametri cu acelasi tip, listele fiind despartite prin caracterul punct si virgula; 5) este admisa imbricarea, adica definirea unui subprogram in cadrul altui subprogram; 6) prototipul unui subprogram este un antet de subprogram dupa care se scrie caracterul punct si virgula.",
-          "options": {
-            "a": null,
-            "b": null,
-            "c": "1,2,3,6",
-            "d": null,
-            "e": null
-          },
-          "marked_answer": "c",
           "open_answer": null
         },
         {

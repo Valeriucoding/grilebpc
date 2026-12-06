@@ -221,7 +221,8 @@ button.session-row:hover .session-row-main strong { color: var(--green); }
 .question-card h2 { margin: 17px 0 23px; color: #28312c; font-size: clamp(16px, 2vw, 19px); line-height: 1.55; letter-spacing: -.025em; font-weight: 560; white-space: pre-wrap; }
 .answer-options { min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
 .answer-option { min-height: 49px; display: flex; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid #e7eae6; border-radius: 7px; background: white; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
-.answer-option:hover { border-color: #b7c9bb; background: #fafcf9; }
+.answer-option:not(.answer-locked):hover { border-color: #b7c9bb; background: #fafcf9; }
+.answer-option.answer-locked { cursor: default; }
 .answer-option input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
 .answer-option:has(input:focus-visible) { outline: 3px solid rgba(79,128,100,.25); outline-offset: 2px; }
 .answer-option.answer-selected { border-color: #7b9b83; background: #f1f6f1; }
@@ -437,7 +438,7 @@ body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", 
 .stat-icon, .empty-icon { color: #365f4b; background: #e8ede5; }
 .focus-panel > p, .empty-state p { color: #68746c; }
 .answer-option { min-height: 54px; border-color: #e1e2d8; border-radius: 13px; }
-.answer-option:hover { border-color: #a7b8a7; background: #f8f8f1; }
+.answer-option:not(.answer-locked):hover { border-color: #a7b8a7; background: #f8f8f1; }
 .answer-option.answer-selected { border-color: #78967e; background: #edf2e9; }
 .option-letter { border-color: #deded2; color: #68746c; }
 .answer-selected .option-letter, .question-map-item.map-current { border-color: #365f4b; color: #fffdf8; background: #365f4b; }
@@ -706,7 +707,7 @@ body, .workspace { background: var(--paper); color: var(--ink); }
 .stat-icon, .empty-icon, .result-check { border: 2px solid var(--ink); border-radius: 4px; color: var(--ink); background: #ffd447; }
 .focus-panel > p, .empty-state p, .quiz-aside-note p { color: #424242; }
 .answer-option { border: 2px solid var(--ink); border-radius: 4px; background: var(--surface); box-shadow: 3px 3px 0 var(--ink); }
-.answer-option:hover { border-color: var(--ink); background: #e4eaff; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.answer-option:not(.answer-locked):hover { border-color: var(--ink); background: #e4eaff; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .answer-option.answer-selected { border-color: var(--ink); background: #fff0b3; }
 .option-letter { border: 2px solid var(--ink); border-radius: 3px; color: var(--ink); background: var(--surface); }
 .answer-selected .option-letter, .question-map-item.map-current { border-color: var(--ink); color: #fffdf7; background: #2855ff; }
