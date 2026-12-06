@@ -1999,6 +1999,19 @@
           "open_answer": null
         },
         {
+          "number": 74,
+          "question": "Specificați care va fi valoarea variabilei c, după realizarea următoarei secvenţe: int a=7, b=9, c; c=(a>b)?a:b;",
+          "options": {
+            "a": "7",
+            "b": "1",
+            "c": "0",
+            "d": "nici una din valorile menţionate",
+            "e": "9"
+          },
+          "marked_answer": "e",
+          "open_answer": null
+        },
+        {
           "number": 76,
           "question": "Triunghiul de sub diagonala secundara (inclusiv diagonala) unei matrice patrate se poate parcurge numai cu secventele: 1. for(i=0;i<n;i++) for(j=n-i-1;j<n;j++)...; 2. for(i=0;i<n;i++) for(j=n-1;j>=n-i-1;j--)...; 3. for(i=n-1;i>=0;i--) for(j=n-i-1;j<n;j++)...; 4. for(i=n-1;i>=0;i--) for(j=n-1;j>=n-i-1;j--)...; 5. for(j=0;j<n;j++) for(i=n-j-1;i<n;i++)...; 6. for(j=0;j<n;j++) for(i=n-1;i>=n-j-1;i--)...; 7. for(j=n-1;j>=0;j--) for(i=n-j-1;i<n;i++)...; 8. for(j=n-1;j>=0;j--) for(i=n-1;i>=n-j-1;i--)...",
           "options": {
@@ -2308,6 +2321,71 @@
             "e": "143,26"
           },
           "marked_answer": "e",
+          "open_answer": null
+        },
+        {
+          "number": 101,
+          "question": "Care din urmatoarele afirmatii legate de lucrul cu siruri de caractere in limbajul C sunt adevarate: 1) se reprezinta conventional ca masive unidimensionale cu elemente de tipul char; 2) pentru memorarea unui sir de n caractere sunt necesari n+1 octeti; 3) marcatorul de sfarsit al sirului face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 4) marcatorul de sfarsit al sirului nu face parte din sir si este tratat ca atare de functiile care lucreaza cu siruri de caractere; 5) pentru memorarea unui sir de n caractere sunt necesari n octeti; 6) lungimea unui sir de caractere (apelul functiei strlen(sir);) coincide intotdeauna cu dimensiunea sirului (apelul functiei sizeof(sir)).",
+          "options": {
+            "a": "1,2,4",
+            "b": "1,2,3",
+            "c": "1,4,5",
+            "d": "1,2,4,6",
+            "e": "1,3,5,6"
+          },
+          "marked_answer": "a",
+          "open_answer": null
+        },
+        {
+          "number": 102,
+          "question": "Reprezentarea in octal a nr real 124,25 este urmatoarea:",
+          "options": {
+            "a": "174,25",
+            "b": "174,20",
+            "c": "172,20",
+            "d": "164,20",
+            "e": "174,02"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 103,
+          "question": "Numarul care in hexazecimal este BAC,21 are urmatoarea reprezentare in binar:",
+          "options": {
+            "a": "101010111100,00100001",
+            "b": "101110101100,00100001",
+            "c": "101110101100,00010010",
+            "d": "101110101011,00100001",
+            "e": "101110101100,100001"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 104,
+          "question": "Secventa in limbajul C urmatoarea: i=1; while((i<n-1)&&(x[i]==(x[i-1]+x[i+1])/2)) i++;",
+          "options": {
+            "a": "verifica daca elementele vectorului sunt in progresie geometrica",
+            "b": "verifica daca elementele vectorului sunt in progresie aritmetica",
+            "c": "verifica daca elementele vectorului sunt in ordine strict crescatoare",
+            "d": "verifica daca elementele vectorului sunt constante",
+            "e": "calculeaza media aritmetica a elementelor vectorului"
+          },
+          "marked_answer": "b",
+          "open_answer": null
+        },
+        {
+          "number": 105,
+          "question": "Care din urmatoarele afirmatii legate de subprograme in limbajul C sunt adevarate: 1) parametrii unui subprogram sunt separati prin virgula; 2) la limita, lista de parametri a unui subprogram poate fi vida; 3) pentru fiecare parametru trebuie specificat tipul, chiar daca mai multi parametri sunt de acelasi tip; 4) este posibila definirea de liste de parametri cu acelasi tip, listele fiind despartite prin caracterul punct si virgula; 5) este admisa imbricarea, adica definirea unui subprogram in cadrul altui subprogram; 6) prototipul unui subprogram este un antet de subprogram dupa care se scrie caracterul punct si virgula.",
+          "options": {
+            "a": "1,2,4,6",
+            "b": "1,2,3,5,6",
+            "c": "1,2,3,6",
+            "d": "1,3,4,6",
+            "e": "toate"
+          },
+          "marked_answer": "c",
           "open_answer": null
         },
         {
