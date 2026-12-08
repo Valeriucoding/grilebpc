@@ -34,6 +34,25 @@ function isPlayableQuestion(question: BankQuestion) {
   )
 }
 
+const LETTER_OPTION_REF_PATTERN =
+  /(?:^|[\s,(])\([a-e]\)|\b(?:varianta|variantele|răspunsul|raspunsul|răspunsurile|raspunsurile|regulile|regula)\s+\(?[a-e]\)?(?:\b|$)/i
+
+function normalizeQuestionText(text: string) {
+  return text
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/\b(\d+)\s*[.)]+/g, '$1)')
+    .replace(/[:;.\s]+$/g, '')
+    .replace(/\s*([;,:()[\]{}=+\-*/<>!&|]+)\s*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function hasOptionLetterReference(options: Record<string, string>) {
+  return Object.values(options).some((text) => LETTER_OPTION_REF_PATTERN.test(text))
+}
+
 const allQuestions = sources.flatMap((source) =>
   source.questions.filter(isPlayableQuestion).map((question) => ({
     ...question,
@@ -42,6 +61,15 @@ const allQuestions = sources.flatMap((source) =>
   })),
 )
 const questionByKey = new Map(allQuestions.map((question) => [question.key, question]))
+const uniqueQuestions = Array.from(
+  allQuestions
+    .reduce((map, question) => {
+      const normalized = normalizeQuestionText(question.question)
+      if (!map.has(normalized)) map.set(normalized, question)
+      return map
+    }, new Map<string, (typeof allQuestions)[number]>())
+    .values(),
+)
 
 function shuffle<T>(items: T[]) {
   const shuffled = [...items]
@@ -63,21 +91,25 @@ function publicQuestion(question: (typeof allQuestions)[number], options: Record
 }
 
 export async function getAvailableQuestionCount() {
-  return allQuestions.length
+  return uniqueQuestions.length
 }
 
 export async function startQuiz(questionCount: number = QUIZ_LENGTH) {
-  if (!Number.isSafeInteger(questionCount) || questionCount < 1 || questionCount > allQuestions.length) {
+  if (!Number.isSafeInteger(questionCount) || questionCount < 1 || questionCount > uniqueQuestions.length) {
     throw new Error('Invalid quiz question count')
   }
 
-  const questions = shuffle(allQuestions)
+  const questions = shuffle(uniqueQuestions)
     .slice(0, questionCount)
     .map((question) => {
-      const shuffledOptions = shuffle(Object.entries(question.options))
-      const options = Object.fromEntries(
-        shuffledOptions.map(([, text], index) => [String.fromCharCode(97 + index), text]),
-      )
+      const options = hasOptionLetterReference(question.options)
+        ? { ...question.options }
+        : Object.fromEntries(
+            shuffle(Object.entries(question.options)).map(([, text], index) => [
+              String.fromCharCode(97 + index),
+              text,
+            ]),
+          )
       return { question, options }
     })
 
