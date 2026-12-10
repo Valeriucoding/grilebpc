@@ -9,6 +9,7 @@ type BankQuestion = {
   options: Record<string, string>
   marked_answer: string
   open_answer: string | null
+  explanation: string
 }
 
 type QuizSource = {
@@ -90,6 +91,20 @@ function publicQuestion(question: (typeof allQuestions)[number], options: Record
   }
 }
 
+function prepareQuizQuestions(selectedQuestions: Array<(typeof allQuestions)[number]>) {
+  return selectedQuestions.map((question) => {
+    const options = hasOptionLetterReference(question.options)
+      ? { ...question.options }
+      : Object.fromEntries(
+          shuffle(Object.entries(question.options)).map(([, text], index) => [
+            String.fromCharCode(97 + index),
+            text,
+          ]),
+        )
+    return publicQuestion(question, options)
+  })
+}
+
 export async function getAvailableQuestionCount() {
   return uniqueQuestions.length
 }
@@ -99,23 +114,33 @@ export async function startQuiz(questionCount: number = QUIZ_LENGTH) {
     throw new Error('Invalid quiz question count')
   }
 
-  const questions = shuffle(uniqueQuestions)
-    .slice(0, questionCount)
-    .map((question) => {
-      const options = hasOptionLetterReference(question.options)
-        ? { ...question.options }
-        : Object.fromEntries(
-            shuffle(Object.entries(question.options)).map(([, text], index) => [
-              String.fromCharCode(97 + index),
-              text,
-            ]),
-          )
-      return { question, options }
-    })
+  const questions = prepareQuizQuestions(shuffle(uniqueQuestions).slice(0, questionCount))
 
   return {
     startedAt: new Date().toISOString(),
-    questions: questions.map(({ question, options }) => publicQuestion(question, options)),
+    questions,
+    answers: {} as Record<string, string>,
+  }
+}
+
+export async function startRetryQuiz(questionKeys: string[]) {
+  if (!Array.isArray(questionKeys)) {
+    throw new Error('Invalid retry question keys')
+  }
+
+  const selected = Array.from(new Set(questionKeys))
+    .map((key) => questionByKey.get(key))
+    .filter((question): question is (typeof allQuestions)[number] => Boolean(question))
+
+  if (selected.length === 0) {
+    throw new Error('No valid questions to retry')
+  }
+
+  const questions = prepareQuizQuestions(shuffle(selected))
+
+  return {
+    startedAt: new Date().toISOString(),
+    questions,
     answers: {} as Record<string, string>,
   }
 }
@@ -137,6 +162,7 @@ export async function revealQuizAnswer(
   return {
     correctAnswer,
     isCorrect: options[selectedAnswer] === correctText,
+    explanation: question.explanation ?? '',
   }
 }
 
@@ -158,6 +184,7 @@ export async function finishQuiz(
       selectedAnswer,
       isCorrect: Boolean(selectedAnswer && options[selectedAnswer] === correctText),
       sourceDocument: question.sourceDocument,
+      explanation: question.explanation ?? '',
     }]
   })
   const correctCount = review.filter((item) => item.isCorrect).length

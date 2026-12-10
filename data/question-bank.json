@@ -14,7 +14,8 @@
             "e": "1,2,3 și 4;"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În ciclul clasic de dezvoltare al unui program prezentat la BPC, cele patru faze sunt: editarea fișierului sursă (1), compilarea (3), editarea legăturilor / link-editarea (4) și lansarea în execuție (5). Verificarea sintaxei este inclusă în compilare, iar testarea este o activitate ulterioară rulării."
         },
         {
           "number": 2,
@@ -27,7 +28,8 @@
             "e": "1,2 și 5;"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Toate cele șase structuri sunt sintactic corecte deoarece subschema vidă (Φ) este o subschemă logică validă. Astfel, atât structurile de selecție (IF-THEN-ELSE, IF-THEN), secvența (BLOCK), cât și structurile repetitive (WHILE-DO, DO-UNTIL, DO-FOR) acceptă Φ ca corp al instrucțiunii."
         },
         {
           "number": 3,
@@ -40,7 +42,8 @@
             "e": "-15;"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă algebrică (complement față de 2 pe 8 biți), bitul cel mai semnificativ fiind 1 indică un număr negativ. Complementând biții de magnitudine 0001111 se obține 1110000, iar adunând 1 rezultă 1110001₂ = 64 + 32 + 16 + 1 = 113, deci numărul este -113 (echivalent: -128 + 15 = -113)."
         },
         {
           "number": 4,
@@ -53,7 +56,8 @@
             "e": "oricare;"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Blocurile unei subscheme logice pot fi etichetate cu START (1), STOP (10), operații de citire (2) sau scriere (3), atribuiri (8) și predicate de decizie — adică expresii logice (5) sau relaționale (6). Expresiile aritmetice izolate, șirurile de caractere și salturile necondiționate nu constituie etichete valide de bloc."
         },
         {
           "number": 5,
@@ -66,7 +70,8 @@
             "e": "maximul din triunghiul de deasupra diagonalei principale (exclusiv diagonala);"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare linie i de la 0 la m-1, indicele de coloană j pornește de la i până la m-1, ceea ce parcurge elementele cu j ≥ i: diagonala principală (j = i) și zona de deasupra ei (j > i). Condiția a[i][j] < p actualizează variabila p cu cea mai mică valoare întâlnită, calculând minimul din triunghiul de deasupra diagonalei principale, inclusiv diagonala."
         },
         {
           "number": 6,
@@ -79,7 +84,8 @@
             "e": "k+n(j-1+p(i-1));"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La memorarea lexicografică a unui masiv tridimensional A(m, n, p), primul indice (i) variază cel mai lent, indicele median (j) variază intermediar, iar ultimul indice (k) variază cel mai rapid. Expresia din barem corespunzătoare acestei ordini de parcurgere (cu k termen liber, apoi j-1 și i-1 în paranteze imbricate) este k + n(j - 1 + p(i - 1))."
         },
         {
           "number": 7,
@@ -92,7 +98,8 @@
             "e": "prima apariţie a valorii date a într-un vector;"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Variabila i pornește de la 0 și avansează cât timp nu s-a terminat vectorul (i < n) și elementul curent este diferit de a (x[i] != a). Bucla se oprește exact la primul indice pentru care x[i] == a (sau la n dacă valoarea nu există), determinând prima apariție a valorii a în vector."
         },
         {
           "number": 8,
@@ -105,7 +112,8 @@
             "e": "1,3,4, și 5;"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În teoria programării, o dată este caracterizată complet de trei parametri fundamentali: identificator (1 — numele ei), valoare (3 — conținutul concret) și atribute (4 — tipul, dimensiunea, domeniul de vizibilitate etc.). Consistența, semnificația și paradigma nu fac parte din definiția formală a unei date."
         },
         {
           "number": 9,
@@ -118,7 +126,8 @@
             "e": "omogenă cu acces direct;"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Articolul (struct în C) grupează câmpuri care pot avea tipuri diferite, deci este o structură eterogenă. Fiecare câmp poate fi referit direct prin numele său (prin deplasarea sa fixă față de începutul articolului), ceea ce îi conferă acces direct."
         }
       ]
     },
@@ -136,7 +145,8 @@
             "e": "3 şi 4"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În secvența 3, ++i ia valorile 1, 2, ..., n, iar f pornește de la 0, deci calculează 1 + 2 + ... + n. În secvența 5, f pornește de la 0, iar i++ adună succesiv 1, 2, ..., n. Secvențele 1 și 4 inițializează greșit f=1 (obținând o sumă diferită), iar în 2 condiția buclei for este i++ (0 la start, deci falsă imediat)."
         },
         {
           "number": 2,
@@ -149,7 +159,8 @@
             "e": "5 şi 6"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În limbajul C, masivele (parametrul 1: float a[][20] și parametrul 4: float max[20]) se transmit implicit prin adresă, iar pointerul (parametrul 5: float *maxim) realizează explicit transfer prin adresă. Variabilele scalare simple precum m (2) și n (3) se transmit prin valoare — singura combinație din variante alcătuită exclusiv din parametri transmiși prin valoare fiind 2 și 3."
         },
         {
           "number": 3,
@@ -162,7 +173,8 @@
             "e": "m*(i-1)+j"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Matricea A(n, m) are n linii și m coloane, iar memorarea lexicografică așază elementele linie cu linie (fiecare linie având m elemente). Atenție la ordinea indicilor din enunț: elementul este a(j, i), deci se află pe linia j și coloana i; înaintea liniei j sunt j - 1 linii complete a câte m elemente, la care se adaugă i, rezultând m*(j - 1) + i."
         },
         {
           "number": 4,
@@ -175,7 +187,8 @@
             "e": "2 şi 5"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Bucla while (a==x[i] && i<n) poate executa 0 iterații dacă condiția este falsă de la început, deci echivalarea cu do-while necesită un if prealabil (secvența 2) și aceeași condiție de continuare (nu negată ca în 3 și 4). De asemenea, secvența 5 folosește un for cu inițializarea i=0 și aceeași condiție de continuare, fiind exact echivalentă cu while."
         },
         {
           "number": 5,
@@ -188,7 +201,8 @@
             "e": "1,2 si 6"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Funcția minim(float x[], int m) returnează un float și primește un vector și un întreg. Apelurile 1, 2 și 6 folosesc corect rezultatul într-o inițializare, într-un printf și într-o expresie aritmetică; în schimb, 3 aplică ilegal operatorul & pe o valoare temporară, 4 inversează ordinea argumentelor, iar 5 omite argumentele obligatorii."
         },
         {
           "number": 6,
@@ -201,7 +215,8 @@
             "e": "toate"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În terminologia BPC pentru limbajul C, o procedură este un subprogram care nu returnează o valoare prin nume, motiv pentru care tipul său de retur este obligatoriu void. Cum niciunul dintre tipurile enumerate (int, float, struct, int*, long, signed char, unsigned int, typedef) nu este void, răspunsul corect este niciunul."
         },
         {
           "number": 7,
@@ -214,7 +229,8 @@
             "e": "2,3,4,5,6,8"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Cele patru faze ale dezvoltării programelor sunt: editarea fișierului sursă (1), compilarea (3), editarea de legături (5) și lansarea în execuție (7). Fișierul obiect nu se editează manual, iar proiectarea, testarea și depanarea nu fac parte din această succesiune de 4 faze de traducere-execuție."
         },
         {
           "number": 8,
@@ -227,7 +243,8 @@
             "e": "maximul dintr-un vector şi ultima sa apariţie"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Bucla parcurge vectorul de la 0 la n-1 și actualizează minimul m și poziția p doar când întâlnește o valoare strict mai mică (x[i] < m). Din cauza inegalității stricte (<), aparițiile ulterioare egale cu minimul nu mai modifică p, reținându-se minimul și prima sa apariție."
         },
         {
           "number": 9,
@@ -240,7 +257,8 @@
             "e": "13"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operatorul ternar (a < b) ? a : b evaluează condiția 4 < 17, care este adevărată. Prin urmare, expresia întoarce prima ramură (valoarea lui a), deci c primește valoarea 4."
         },
         {
           "number": 10,
@@ -253,7 +271,8 @@
             "e": "1,2,3,4"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O schemă logică este un graf orientat cu un singur bloc START (4) și un singur bloc STOP (5), în care fiecare arc aparține cel puțin unui drum de la START la STOP (1) și este etichetat cu START/STOP, citire/scriere, atribuire sau un predicat care pleacă dintr-un bloc de ramificație (3). Afirmația cu mai multe blocuri STOP (2) contrazice unicitatea blocului STOP."
         },
         {
           "number": 11,
@@ -266,7 +285,8 @@
             "e": "un proces repetitiv prin care valoarea unei variabile se determină pe baza a cel puţin uneia dintre valorile ei anterioare"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În cursul BPC, noțiunea de algoritm recursiv desemnează un proces repetitiv (recurent) în care valoarea unei variabile la un pas se calculează pe baza a cel puțin uneia dintre valorile ei anterioare (de exemplu, o sumă sau un produs acumulat pas cu pas)."
         },
         {
           "number": 12,
@@ -279,7 +299,8 @@
             "e": "sortarea elementelor unui vector"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare element x[i], bucla interioară caută duplicate x[j] == x[i] la dreapta sa; când găsește unul, deplasează toate elementele următoare cu o poziție spre stânga, scade lungimea n și decrementează j pentru a verifica și elementul adus pe poziția curentă. Astfel se elimină toate dublurile, realizând compactarea vectorului."
         },
         {
           "number": 13,
@@ -292,7 +313,8 @@
             "e": "4,5 și 6"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura while-do(c, s) are test inițial: secvența s se execută cât timp condiția c este adevărată (4), deci de 0, 1 sau mai multe ori (5). Pentru ca bucla să se termine (finitudine), în corpul s trebuie să existe instrucțiuni care să poată face condiția c falsă, adică să o nege (3)."
         },
         {
           "number": 14,
@@ -305,7 +327,8 @@
             "e": "161,3"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru conversia din binar în octal se grupează biții câte 3, pornind de la virgulă spre stânga și spre dreapta (completând cu zerouri la capete): 001 110 001 , 011. Fiecare grupă de 3 biți se traduce direct într-o cifră octală: 001₂ = 1, 110₂ = 6, 001₂ = 1 și 011₂ = 3, rezultând 161,3."
         },
         {
           "number": 15,
@@ -318,7 +341,8 @@
             "e": "sortarea unui vector prin metoda selecţiei"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La fiecare pas i (de la finalul vectorului spre început), bucla interioară caută maximul z și poziția lui p în subvectorul neordonat [0..i], apoi îl interschimbă cu elementul de pe poziția i. Aceasta este metoda selecției directe (selection sort), aplicată prin selectarea maximului."
         },
         {
           "number": 16,
@@ -331,7 +355,8 @@
             "e": "0,0042"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Eroarea relativă a unui produs este cel mult suma erorilor relative ale factorilor: ε(x·y) ≤ Δx / |x| + Δy / |y|. Înlocuind datele: 0,05 / 12,2 + 0,005 / 73,56 ≈ 0,004098 + 0,000068 ≈ 0,004166, adică cel mult 0,0042."
         },
         {
           "number": 17,
@@ -344,7 +369,8 @@
             "e": "1,2,3 şi 5"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În limbajul C, membrul drept E al unei atribuiri v = E poate fi o variabilă simplă (1) sau orice expresie evaluabilă numeric: aritmetică (3), relațională (4) ori logică (5). Un șir de caractere (2) nu poate fi atribuit direct unui masiv char cu operatorul = (pentru copiere se folosește strcpy)."
         }
       ]
     },
@@ -362,7 +388,8 @@
             "e": "0-32"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Tabela ASCII pe 8 biți (256 de coduri) este împărțită în trei zone: 0–31 caractere de control, 32–127 caractere direct afișabile (litere, cifre, semne) și 128–255 caractere grafice / ASCII extins."
         },
         {
           "number": 2,
@@ -375,7 +402,8 @@
             "e": "1,2,3 şi 5"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În atribuirea v = E din C, expresia E poate fi orice expresie care produce o valoare compatibilă: o variabilă simplă (1), un element de masiv (2), o expresie aritmetică (3), o expresie relațională (4 — evaluată la 0 sau 1) sau o expresie logică (5 — evaluată la 0 sau 1). Prin urmare, toate sunt corecte."
         },
         {
           "number": 3,
@@ -388,7 +416,8 @@
             "e": "m*(i - 1) + j"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O matrice A(m, n) memorată lexicografic (pe linii) are n elemente pe fiecare linie. Pentru a ajunge la elementul a(i, j) se sar cele i - 1 linii anterioare (însumând n*(i - 1) elemente) și se adaugă poziția j din linia curentă: n*(i - 1) + j."
         },
         {
           "number": 4,
@@ -401,7 +430,8 @@
             "e": "1,2,3,4"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvențele 1, 2, 3 și 5 parcurg toți indicii de la 0 la n-1 (crescător sau descrescător) și acumulează toate cele n elemente în s. Secvența 4 are condiția while (i > 0), oprindu-se înainte de i = 0 și omițând astfel primul element x[0]."
         },
         {
           "number": 5,
@@ -414,7 +444,8 @@
             "e": "scrierea datelor pe suporţi magnetici"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În arhitectura calculatoarelor și BPC, operația de scriere (ieșire) este definită general ca transferul datelor din memoria principală (internă) către suporți externi (fișiere, monitor, imprimantă etc.). Afișarea pe monitor sau scrierea pe suport magnetic sunt doar cazuri particulare."
         },
         {
           "number": 6,
@@ -427,7 +458,8 @@
             "e": "un proces repetitiv dinamic"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În terminologia cursului BPC, un algoritm iterativ este un proces repetitiv în care valoarea unei variabile la un pas nu depinde de valorile ei anterioare (spre deosebire de algoritmul recursiv/recurent, unde valoarea nouă se bazează pe valori anterioare ale aceleiași variabile)."
         },
         {
           "number": 7,
@@ -440,7 +472,8 @@
             "e": "virgulă fixă algebrică pe 1 octet"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Fiecare cod ASCII este un număr întreg nenegativ între 0 și 255, ceea ce necesită exact 8 biți (1 octet) fără semn. Reprezentarea numerelor întregi fără semn se numește virgulă fixă aritmetică, deci codul ASCII este reprezentat în virgulă fixă aritmetică pe 1 octet."
         },
         {
           "number": 8,
@@ -453,7 +486,8 @@
             "e": "[|vi-vf|/vr]+1"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Într-o buclă DO-FOR(v, vi, vf, vr, s), numărul de pași de lungime vr dintre valoarea inițială vi și cea finală vf este partea întreagă a raportului |vf - vi| / vr, la care se adaugă 1 pentru a include și iterația de pornire: [|vf - vi| / vr] + 1."
         },
         {
           "number": 9,
@@ -466,7 +500,8 @@
             "e": "eterogenă cu acces secvenţial"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O listă stochează elemente de același tip (structură omogenă), iar pentru a ajunge la un element interior trebuie parcurse pe rând elementele precedente începând dintr-un capăt (acces secvențial)."
         },
         {
           "number": 10,
@@ -479,7 +514,8 @@
             "e": "mulţimi finite de elemente omogene"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Constantele simbolice (definite de exemplu prin #define în C) sunt literali cărora li se asociază un identificator; preprocesorul înlocuiește identificatorul direct cu literalul înainte de compilare, fără a aloca memorie în segmentul de date (spre deosebire de constantele obiect declarate cu const)."
         },
         {
           "number": 11,
@@ -492,7 +528,8 @@
             "e": "minimul dintr-un vector cu reţinerea poziţiei ultimei apariţii"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare poziție i de la 0 la n-2, bucla interioară selectează minimul z și poziția lui p din subvectorul [i..n-1], apoi îl interschimbă cu x[i]. Acest mecanism de selecție repetată a minimului reprezintă sortarea prin metoda selecției."
         },
         {
           "number": 12,
@@ -505,7 +542,8 @@
             "e": "32-127"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Cifrele „0”–„9” au codurile ASCII zecimale 48–57, făcând parte din categoria caracterelor direct afișabile, care ocupă intervalul 32–127."
         },
         {
           "number": 13,
@@ -518,7 +556,8 @@
             "e": "1,2,5"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Conform teoremei de structură (Böhm-Jacopini), orice algoritm structurat este echivalent cu unul alcătuit exclusiv din cele trei structuri privilegiate (fundamentale): secvența BLOCK(s1, s2) (1), alternativa IF-THEN-ELSE(c, s1, s2) (2) și repetitiva cu test inițial WHILE-DO(c, s) (5)."
         },
         {
           "number": 14,
@@ -531,7 +570,8 @@
             "e": "-13"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În expresia ternară c = (a > b) ? a : b, condiția 4 > 17 este falsă. Se evaluează a doua ramură (valoarea lui b), deci variabila c primește valoarea 17."
         },
         {
           "number": 15,
@@ -544,7 +584,8 @@
             "e": "inserarea, ştergerea şi citirea se fac la capul listei"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Stiva este o listă cu disciplină LIFO (Last In, First Out): toate operațiile — inserarea (push), ștergerea (pop) și citirea (peek/top) — au loc la același capăt, numit capul (vârful) stivei/listei."
         },
         {
           "number": 16,
@@ -557,7 +598,8 @@
             "e": "-2^15"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pe 2 octeți (16 biți) în virgulă fixă algebrică (complement față de 2, cu semn), 1 bit este rezervat semnului și 15 biți magnitudinii. Intervalul reprezentabil este [-2^15, 2^15 - 1] = [-32768, 32767], deci valoarea minimă este -2^15."
         },
         {
           "number": 17,
@@ -570,7 +612,8 @@
             "e": "orice schemă logică poate fi pusă sub una din formele: BLOCK(s1,s2); IF-THEN-ELSE(c,s1,s2); WHILE-DO(c,s);"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Teorema de structură (Böhm-Jacopini) arată că orice schemă logică poate fi transformată într-una echivalentă construită exclusiv din cele trei structuri fundamentale: secvența BLOCK(s1, s2), alternativa IF-THEN-ELSE(c, s1, s2) și repetitiva WHILE-DO(c, s)."
         },
         {
           "number": 18,
@@ -583,7 +626,8 @@
             "e": "1,2,3,4,5,6,7"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structurile privilegiate (minimale și suficiente pentru a exprima orice algoritm) sunt doar cele trei de bază: BLOCK(s1, s2) (1), IF-THEN-ELSE(c, s1, s2) (2) și WHILE-DO(c, s) (5). Restul structurilor (IF-THEN, CASE-OF, DO-UNTIL, DO-FOR) sunt structuri derivate."
         },
         {
           "number": 19,
@@ -596,7 +640,8 @@
             "e": "113,375"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Partea întreagă 1110001₂ se convertește ca 1·2⁶ + 1·2⁵ + 1·2⁴ + 0·2³ + 0·2² + 0·2¹ + 1·2⁰ = 64 + 32 + 16 + 1 = 113. Partea fracționară ,011₂ este 0·2⁻¹ + 1·2⁻² + 1·2⁻³ = 0,25 + 0,125 = 0,375, deci valoarea zecimală este 113,375."
         },
         {
           "number": 20,
@@ -609,7 +654,8 @@
             "e": "1, 2, 3, 5, 7, 8"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În limbajul C, operatorii pot acționa asupra tuturor celor 10 construcții enumerate: constante simbolice, literali, variabile simple, nume de masive (evaluându-se la adresă), nume de tipuri (ex. în sizeof sau cast), nume de funcții (pointer la funcție), elemente de masiv, câmpuri de articol, apeluri de funcții și expresii compuse."
         },
         {
           "number": 21,
@@ -622,7 +668,8 @@
             "e": "m*(j - 1) + i"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Memorarea invers lexicografică a unei matrice A(n, m) înseamnă stocare pe coloane, fiecare coloană având n elemente (numărul de linii). Pentru elementul a(i, j) se parcurg întâi cele j - 1 coloane anterioare (n*(j - 1) elemente), apoi se adaugă poziția i pe coloana curentă: n*(j - 1) + i."
         },
         {
           "number": 22,
@@ -635,7 +682,8 @@
             "e": "diferenţa dintre mulţimea y şi mulţimea x (anume y-x)"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare element x[q] din vectorul x, bucla while îl caută în vectorul y. Dacă r ajunge la n (r == n), înseamnă că x[q] nu a fost găsit în y și este adăugat în z; deci z colectează elementele care aparțin lui x și nu aparțin lui y, adică diferența x - y."
         },
         {
           "number": 23,
@@ -648,7 +696,8 @@
             "e": "BLOCK(v=vf, WHILE-DO(v>vi,BLOCK(s,v=v-vr)))"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura DO-FOR(v, vi, vf, vr, s) inițializează v = vi și execută corpul s urmat de pasul v = v + vr doar dacă inițial v <= vf (pentru pas pozitiv), oprindu-se când v > vf. Forma echivalentă corectă cu DO-UNTIL este BLOCK(v=vi, IF-THEN(v<=vf, DO-UNTIL(BLOCK(s, v=v+vr), v>vf))), deoarece protejează cazul cu 0 iterații și păstrează ordinea s apoi incrementare."
         },
         {
           "number": 24,
@@ -661,7 +710,8 @@
             "e": "1,2 şi 4"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pseudocodul dispune de construcții standard pentru toate cele șase structuri de control ale programării structurate: secvența BLOCK (1), alternativele IF-THEN-ELSE (2) și CASE-OF (3) și repetitivele WHILE-DO (4), DO-UNTIL (5) și DO-FOR (6)."
         },
         {
           "number": 25,
@@ -674,7 +724,8 @@
             "e": "determină liniile dintr-o matrice care au elementele constante"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare linie i (0..m-1), bucla while compară elementele a[i][j] cu primul element al liniei a[i][0] și se oprește la primul element diferit. Condiția if (j < n) este adevărată exact când bucla s-a oprit înainte de capătul liniei, adică s-a găsit cel puțin un element diferit de a[i][0] — deci linia i nu are elemente constante."
         }
       ]
     },
@@ -692,7 +743,8 @@
             "e": "1, 2 şi 3"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvența inițială copiază x[i] în y[i] pentru i = 0, 1, ..., n-1 (0 iterații dacă n = 0). Secvențele 1, 3 (parcurgere inversă de la n-1 la 0, cu decrementare înainte de atribuire) și 4 realizează exact aceeași copiere; 2 incrementează i înainte de atribuire (accesând greșit y[n]), iar 5 folosește do-while și execută o iterație eronată pentru n = 0."
         },
         {
           "number": 2,
@@ -705,7 +757,8 @@
             "e": "determină toate coloanele care au elemente diferite de primul element"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Indicile exterior j parcurge liniile (0..n-1), iar bucla interioară verifică elementele a[j][i] ale liniei j față de a[j][0]. Condiția i > m - 1 (echivalentă cu i == m) este adevărată doar dacă toate elementele de pe linia j au fost egale cu a[j][0], determinând liniile cu elemente constante."
         },
         {
           "number": 3,
@@ -718,7 +771,8 @@
             "e": "maximul din triunghiul inferior format de cele două diagonale (inclusiv diagonalele)"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Linia i merge de la 0 la m/2 - 1 (jumătatea superioară), iar coloana j variază de la i (diagonala principală) până la m - 1 - i (diagonala secundară), incluzând ambele diagonale. Comparația a[i][j] > p reține maximul, deci secvența calculează maximul din triunghiul superior format de cele două diagonale, inclusiv diagonalele."
         },
         {
           "number": 4,
@@ -731,7 +785,8 @@
             "e": "1,2 şi 4"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În operația de atribuire v = E din C, membrul drept E poate fi o variabilă simplă (1), o expresie aritmetică (3), relațională (4) sau logică (5). Un șir de caractere (2) nu poate fi atribuit direct cu = (în C șirurile se copiază cu funcții precum strcpy)."
         },
         {
           "number": 5,
@@ -744,7 +799,8 @@
             "e": "0"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura WHILE-DO(vi > vf, s) nu specifică pasul de modificare și nici dacă corpul s modifică variabilele vi sau vf. Fără a cunoaște ce execută s, numărul de iterații nu poate fi calculat dinainte, fiind nedeterminat."
         },
         {
           "number": 6,
@@ -757,7 +813,8 @@
             "e": "ultima valoare din vector şi poziţia acestei valori"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvența parcurge vectorul de la 0 la n-1 și actualizează m și poziția p doar la inegalitate strictă (x[i] < m). Astfel, dacă minimul apare de mai multe ori, poziția p rămâne fixată pe prima sa apariție."
         },
         {
           "number": 7,
@@ -770,7 +827,8 @@
             "e": "n*(j-1)+i"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Într-o matrice A(n, m) memorată invers lexicografic (pe coloane), fiecare coloană conține n elemente (numărul de linii). Elementul a(j, i) se află pe linia j și coloana i, deci înaintea coloanei i sunt i - 1 coloane complete a câte n elemente, rezultând rangul n*(i - 1) + j."
         },
         {
           "number": 8,
@@ -783,7 +841,8 @@
             "e": "1,3,4"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvențele 2, 3 și 5 parcurg exact indicii 0..n-1 și adună toate elementele vectorului. Secvența 1 se oprește la i > 0 (ratează x[0]), iar secvența 4 merge până la i <= n (accesează eronat x[n], în afara vectorului)."
         },
         {
           "number": 9,
@@ -796,7 +855,8 @@
             "e": "o colecţie de date pe care este definit un mecanism de selectare a componentelor"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Prin definiție, o structură de date nu este doar un simplu grup de valori, ci o colecție de date împreună cu un mecanism precis de selectare/accesare a componentelor sale (de exemplu, prin indice la masiv, prin nume de câmp la articol sau prin legături la listă)."
         },
         {
           "number": 10,
@@ -809,7 +869,8 @@
             "e": "un proces repetitiv dinamic"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În terminologia cursului BPC, un algoritm iterativ reprezintă un proces repetitiv în care valoarea unei variabile nu depinde de valorile ei anterioare (spre deosebire de un algoritm recursiv/recurent)."
         },
         {
           "number": 11,
@@ -822,7 +883,8 @@
             "e": "1,2,3,4,5,6,7"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Conform teoremei de structură, orice algoritm structurat poate fi redus la o combinație a celor trei structuri privilegiate: BLOCK(s1, s2) (1), IF-THEN-ELSE(c, s1, s2) (2) și WHILE-DO(c, s) (5)."
         },
         {
           "number": 12,
@@ -835,7 +897,8 @@
             "e": "10"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Aplicând formula numărului de iterații [|vf - vi| / |vr|] + 1 pentru vi = 27, vf = -5 și pasul vr = -3: [|-5 - 27| / 3] + 1 = [32 / 3] + 1 = 10 + 1 = 11. Valorile luate de i sunt 27, 24, 21, 18, 15, 12, 9, 6, 3, 0, -3 — exact 11 iterații."
         },
         {
           "number": 13,
@@ -848,7 +911,8 @@
             "e": "{int s=0; v=vf; while(v>vi) {s++; v=v-vr;}}"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Bucla for(v=vi; v<=vf; v=v+vr) testează condiția v <= vf înainte de prima execuție și continuă inclusiv pentru v == vf. Traducerea echivalentă cu do-while trebuie să verifice inițial if(v <= vf) (pentru a permite 0 iterații) și să mențină condiția while(v <= vf)."
         },
         {
           "number": 14,
@@ -861,7 +925,8 @@
             "e": "2,3 şi 4"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structurile 2 (i=0..n-1 cu while), 3 (do-for de la 0 la n-1 cu pas 1), 4 (i crește 1..n până la i==n) și 5 (if i<n urmat de do-until până la i>=n) execută s exact de n ori. În schimb, 1 (de la -n la n cu pas 2) execută [(2n)/2]+1 = n+1 ori, iar 6 se oprește abia la i > n, executând tot n+1 ori."
         },
         {
           "number": 15,
@@ -874,7 +939,8 @@
             "e": "1"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Directiva #define N -1 definește o constantă simbolică (macro de preprocesor): preprocesorul înlocuiește textul N cu -1 în codul sursă înainte de compilare, fără a rezerva absolut nicio zonă de memorie (0 biți) în segmentul de date."
         },
         {
           "number": 16,
@@ -887,7 +953,8 @@
             "e": "toate"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O schemă logică este un graf orientat cu un singur bloc START (4) și un singur bloc STOP (5), în care fiecare arc aparține unui drum START–STOP (1) și este etichetat cu START/STOP, citire/scriere, atribuire sau predicat de ramificație (3). Existența mai multor blocuri STOP (2) nu este admisă."
         },
         {
           "number": 17,
@@ -900,7 +967,8 @@
             "e": "21 octeţi"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Deși literalul \"Bazele programarii\" are 18 caractere (19 octeți cu terminatorul '\\0'), masivul a fost declarat explicit cu dimensiunea fixă char sir[22]. Compilatorul alocă întotdeauna memoria declarată: 22 × sizeof(char) = 22 de octeți (restul fiind completați cu '\\0')."
         },
         {
           "number": 18,
@@ -913,7 +981,8 @@
             "e": "2, 3, 4"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Metoda dublării codurilor se aplică atât pentru structurarea alternativelor, cât și a repetitivelor nestructurate (3), constând în duplicarea unor acțiuni sau condiții ori de câte ori este necesar pentru a obține numai structuri fundamentale (5). Introducerea unei variabile boolene (2) aparține unei alte metode separate."
         },
         {
           "number": 19,
@@ -926,7 +995,8 @@
             "e": "minimul dintr-un vector cu reţinerea poziţiei primei apariţii"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La fiecare pas i (parcurs de la n-1 spre 1), bucla interioară găsește maximul z și poziția lui p dintre elementele 0..i, apoi îl aduce pe poziția finală i prin interschimbare. Aceasta este sortarea unui vector prin metoda selecției."
         },
         {
           "number": 20,
@@ -939,7 +1009,8 @@
             "e": "1, 2, 3 şi 5"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În cursul BPC, un algoritm este recursiv (recurent) dacă valoarea unei variabile la un pas depinde de valorile ei anterioare. În 1 (s += x[i]*y[i]) și 4 (if (x[i] > a) a = x[i]), variabilele s și a își actualizează valoarea pe baza valorii lor de la pasul precedent, pe când 2, 3, 5 și 6 nu acumulează recurent o variabilă de la un pas la altul."
         },
         {
           "number": 21,
@@ -952,7 +1023,8 @@
             "e": "duplicarea elementelor consecvente dintr-un vector"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Ori de câte ori găsește un duplicat x[j] == x[i], secvența șterge elementul de pe poziția j prin deplasarea la stânga a elementelor rămase, scade n și ajustează j. Prin eliminarea tuturor dublurilor se realizează compactarea elementelor vectorului."
         },
         {
           "number": 22,
@@ -965,7 +1037,8 @@
             "e": "0-31"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Caracterele ASCII grafice (extinse) ocupă codurile zecimale 128–255. Convertind capetele în baza 8 (octal): 128₁₀ = 2·64 = 200₈, iar 255₁₀ = 3·64 + 7·8 + 7 = 377₈, rezultând intervalul octal 200–377."
         },
         {
           "number": 23,
@@ -978,7 +1051,8 @@
             "e": "-47,3"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Grupăm biții câte 3 pornind de la virgulă spre stânga și spre dreapta: 001 110 001 , 011. Traducând fiecare grupă în cifra sa octală (001=1, 110=6, 001=1, 011=3), obținem 161,3."
         },
         {
           "number": 24,
@@ -991,7 +1065,8 @@
             "e": "127"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă algebrică (cu semn) pe 2 octeți (16 biți), un bit reprezintă semnul și 15 biți magnitudinea. Valoarea maximă pozitivă este 2^15 - 1 = 32768 - 1 = 32767."
         },
         {
           "number": 25,
@@ -1004,7 +1079,8 @@
             "e": "0-40"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Codurile ASCII de control sunt în zecimal de la 0 la 31. Convertind 31 în baza 8: 31 = 3·8 + 7 = 37₈, deci intervalul în octal este 0–37."
         },
         {
           "number": 26,
@@ -1017,7 +1093,8 @@
             "e": "2 şi 3"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Masivele a[][20] (1) și max[20] (4) se transmit automat prin adresă în C, iar *maxim (5) este un pointer transmis prin adresă. Dintre combinațiile propuse, singura care conține exclusiv parametri transmiși prin valoare este 2 și 3 (int m și int n)."
         },
         {
           "number": 27,
@@ -1030,7 +1107,8 @@
             "e": "1,3,4,5,6 şi 7"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În convenția BPC pentru C, subprogramele de tip void sunt proceduri (nu returnează o valoare), iar funcțiile returnează un tip concret non-void. Dintre antetele listate, singurul antet de funcție care returnează o valoare de tip numeric (non-void) este 2: int aparitii(float x[], int n, int k)."
         },
         {
           "number": 28,
@@ -1043,7 +1121,8 @@
             "e": "184"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operatorul << 3 deplasează biții la stânga cu 3 poziții, echivalent cu înmulțirea cu 2³ = 8: 23 × 8 = 184. Convertind 184 în hexazecimal: 184 = 11 × 16 + 8, iar 11 în baza 16 este B, rezultând B8."
         },
         {
           "number": 29,
@@ -1056,7 +1135,8 @@
             "e": "obligatoriu prin valoare"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru ca modificările efectuate asupra unui parametru de ieșire în interiorul subprogramului să fie vizibile în apelant, în C acesta trebuie transmis obligatoriu prin adresă (prin pointer sau masiv), deoarece transferul prin valoare lucrează doar pe o copie locală."
         },
         {
           "number": 30,
@@ -1069,7 +1149,8 @@
             "e": "-4"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operatorul ~ realizează negația pe biți (complement față de 1). Pentru char a = 5 (00000101₂), ~a devine 11111010₂, care în complement față de 2 reprezintă -(a + 1) = -(5 + 1) = -6."
         }
       ]
     },
@@ -1087,7 +1168,8 @@
             "e": "1,2 si 5"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Reprezentarea prin pseudocod acoperă toate cele șase structuri de control fundamentale și derivate: BLOCK (1), IF-THEN-ELSE (2), CASE-OF (3), WHILE-DO (4), DO-UNTIL (5) și DO-FOR (6)."
         },
         {
           "number": 2,
@@ -1100,7 +1182,8 @@
             "e": "Verifica daca triunghiul superior format de cele doua diagonale sunt elemente diferite de zero"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Bucla parcurge elementele cu j > i, adică triunghiul situat strict deasupra diagonalei principale; dacă oricare dintre acestea este nenul, indicatorul g devine 1. O matrice care are numai zerouri deasupra diagonalei principale este o matrice triunghiulară inferior, deci secvența verifică exact această proprietate."
         },
         {
           "number": 3,
@@ -1113,7 +1196,8 @@
             "e": "n*m(i-1)+j"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La memorarea invers lexicografică (pe coloane) a unei matrice A(m, n), fiecare coloană are m elemente (numărul de linii). Pentru elementul A(i, j) se sar j - 1 coloane complete a câte m elemente și se adaugă linia i: m*(j - 1) + i."
         },
         {
           "number": 4,
@@ -1126,7 +1210,8 @@
             "e": "n*m(i-1)+j"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La memorarea lexicografică (pe linii) a unei matrice A(n, m), fiecare linie are m elemente (numărul de coloane). Pentru elementul A(i, j) se sar i - 1 linii complete a câte m elemente și se adaugă coloana j: m*(i - 1) + j."
         },
         {
           "number": 5,
@@ -1139,7 +1224,8 @@
             "e": "j+p(i-1+m(k-1))"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În memorarea invers lexicografică a masivului A(m, n, p), primul indice i variază cel mai rapid (pas 1), al doilea indice j sare câte m elemente, iar al treilea indice k sare câte m·n elemente. Factorizând expresia i + m(j - 1) + m·n(k - 1), obținem i + m(j - 1 + n(k - 1))."
         },
         {
           "number": 6,
@@ -1152,7 +1238,8 @@
             "e": "j+p(i-1+m(k-1))"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La memorarea lexicografică a unui masiv tridimensional A(m, n, p), ultimul indice (k) variază cel mai rapid, urmat de j și apoi de i. Expresia din barem corespunzătoare acestei structuri imbricate este k + n(j - 1 + p(i - 1))."
         },
         {
           "number": 7,
@@ -1165,7 +1252,8 @@
             "e": "1,2"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Metoda dublării codurilor este folosită atât pentru structurarea alternativelor, cât și a repetitivelor (1) și constă în dublarea unui cod (acțiune sau condiție) ori de câte ori este nevoie pentru a obține numai structuri fundamentale (2). Variabila booleană (4) ține de o metodă diferită."
         },
         {
           "number": 8,
@@ -1178,7 +1266,8 @@
             "e": "4 si 5"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Metoda introducerii unei variabile boolene introduce un indicator logic (4) care memorează condiția de ieșire din cicluri cu ieșiri multiple, fiind utilizată exclusiv pentru structurarea structurilor repetitive (5), fără dublare de cod."
         },
         {
           "number": 9,
@@ -1191,7 +1280,8 @@
             "e": "1,2,3,4,5,7,8,9"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În limbajul C, toate cele 10 construcții pot apărea ca operanzi în expresii: constante simbolice, literali, variabile simple, nume de masive, nume de tipuri (ex. în sizeof sau cast), nume de funcții, elemente de masiv, câmpuri de articol, apeluri de funcții și alte expresii."
         },
         {
           "number": 10,
@@ -1204,7 +1294,8 @@
             "e": "1,2,3 si 5"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În atribuirea v = e, expresia din dreapta poate fi o variabilă simplă (1), un element de masiv (2), o expresie aritmetică (3), o expresie relațională (4) sau o expresie logică (5) — toate evaluează la o valoare ce poate fi atribuită lui v."
         },
         {
           "number": 11,
@@ -1217,7 +1308,8 @@
             "e": "Transferul datelor in buffer"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operația de citire (intrare) desemnează în mod general transferul datelor de pe suporți externi (tastatură, fișiere, discuri etc.) în memoria principală a calculatorului. Preluarea de la tastatură sau de pe suport magnetic sunt doar cazuri particulare."
         },
         {
           "number": 12,
@@ -1230,7 +1322,8 @@
             "e": "transferul datelor in buffer"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operația de scriere (ieșire) desemnează transferul datelor din memoria principală pe suporți externi (monitor, fișiere, imprimantă etc.), noțiune mai generală decât afișarea pe monitor sau scrierea pe suport magnetic."
         },
         {
           "number": 13,
@@ -1243,7 +1336,8 @@
             "e": "Un proces alternativ prin care valoarea unei variabile nu depinde de valorile ei anterioare"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În cursul BPC, un algoritm iterativ este un proces repetitiv în care valoarea unei variabile la pasul curent nu depinde de valorile ei anterioare."
         },
         {
           "number": 14,
@@ -1256,7 +1350,8 @@
             "e": "Un proces alternativ prin care valoarea unei variabile se determina pe baza a cel putin uneia dintre valorile ei anterioare"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În cursul BPC, un algoritm recursiv (recurent) este un proces repetitiv prin care valoarea unei variabile se determină pe baza a cel puțin uneia dintre valorile ei anterioare."
         },
         {
           "number": 15,
@@ -1269,7 +1364,8 @@
             "e": "un proces prin care rezultatul este obținut ca urmare a execuţiei repetate a unui set de operaţii, de fiecare dată cu alte valori de intrare."
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Iterativitatea presupune executarea repetată a aceluiași set de operații asupra unor valori de intrare diferite la fiecare pas (fără a depinde de propriile valori anterioare ale rezultatului, altfel ar fi recursivitate/recurență)."
         },
         {
           "number": 16,
@@ -1282,7 +1378,8 @@
             "e": "un proces alternativ prin care valoarea unei variabile se determină pe baza a cel puţin uneia dintre valorile ei anterioare."
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Recursivitatea (în sensul recurenței din cursul BPC) este procesul iterativ prin care valoarea unei variabile se determină pe baza a cel puțin uneia dintre valorile ei anterioare."
         },
         {
           "number": 17,
@@ -1295,7 +1392,8 @@
             "e": "128-255"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În tabela ASCII extinsă pe 8 biți, intervalul 128–255 este dedicat caracterelor grafice (0–31 sunt de control, iar 32–127 sunt caractere direct afișabile)."
         },
         {
           "number": 18,
@@ -1308,7 +1406,8 @@
             "e": "128-255"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Caracterele direct afișabile (spațiu, cifre, litere mari și mici, semne de punctuație) ocupă intervalul de coduri ASCII 32–127."
         },
         {
           "number": 19,
@@ -1321,7 +1420,8 @@
             "e": "128-255"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Cifrele de la 0 la 9 au codurile ASCII 48–57, deci aparțin intervalului caracterelor direct afișabile 32–127."
         },
         {
           "number": 20,
@@ -1334,7 +1434,8 @@
             "e": "128-255"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Primele 32 de poziții din tabela ASCII (codurile 0–31) sunt rezervate caracterelor de control (ex. NUL, TAB, LF, CR, ESC), neafișabile direct."
         },
         {
           "number": 21,
@@ -1347,7 +1448,8 @@
             "e": "eterogena cu acces direct"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Lista este o structură de date omogenă (elemente de același tip) cu acces secvențial (accesarea unui element presupune parcurgerea elementelor anterioare)."
         },
         {
           "number": 22,
@@ -1360,7 +1462,8 @@
             "e": "Inserarea si stergerea se fac la baza listei si citirea se face in capul listei"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Coada respectă disciplina FIFO (First In, First Out): elementele noi se inserează la un capăt (baza listei), iar citirea și ștergerea se realizează la celălalt capăt (capul listei)."
         },
         {
           "number": 23,
@@ -1373,7 +1476,8 @@
             "e": "Inserarea si stergerea se fac la baza listei si citirea se face in capul listei"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Stiva respectă disciplina LIFO (Last In, First Out): inserarea, ștergerea și citirea au loc toate la același capăt — capul (vârful) listei."
         },
         {
           "number": 24,
@@ -1386,7 +1490,8 @@
             "e": "eterogena cu acces direct"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Masivul (vector, matrice etc.) conține elemente de același tip (structură omogenă) stocate contiguu în memorie, permițând calcularea imediată a adresei oricărui element prin indice (acces direct)."
         },
         {
           "number": 25,
@@ -1399,7 +1504,8 @@
             "e": "eterogena cu acces direct"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Articolul (struct) reunește câmpuri care pot avea tipuri diferite (structură eterogenă), fiecare câmp fiind accesibil imediat prin nume/deplasare fixă (acces direct)."
         },
         {
           "number": 26,
@@ -1412,7 +1518,8 @@
             "e": "1,2,6"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Cele trei structuri privilegiate (fundamentale) ale programării structurate sunt: BLOCK(s1, s2) (1), IF-THEN-ELSE(c, s1, s2) (2) și WHILE-DO(c, s) (5). Celelalte sunt structuri derivate."
         },
         {
           "number": 27,
@@ -1425,7 +1532,8 @@
             "e": "1,3 si 4"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O dată este definită prin trei parametri esențiali: identificator (1), valoare (3) și atribute (4 — tip, dimensiune, clasă de memorie)."
         },
         {
           "number": 28,
@@ -1438,7 +1546,8 @@
             "e": "0"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă algebrică (cu semn, complement față de 2) pe 2 octeți (16 biți), domeniul reprezentabil este [-2^15, 2^15 - 1], deci valoarea minimă este -2^15 (-32768)."
         },
         {
           "number": 29,
@@ -1451,7 +1560,8 @@
             "e": "0"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă aritmetică (fără semn) pe 2 octeți (16 biți), toți cei 16 biți codifică magnitudinea, deci valorile sunt în [0, 2^16 - 1], iar valoarea maximă este 2^16 - 1 (65535)."
         },
         {
           "number": 30,
@@ -1464,7 +1574,8 @@
             "e": "[|vi-vf|/vr]+1"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Într-o structură DO-FOR(v, vi, vf, vr, s), numărul de iterații este partea întreagă a raportului |vf - vi| / vr plus 1 (pentru includerea capătului de pornire): [|vf - vi| / vr] + 1."
         },
         {
           "number": 31,
@@ -1477,7 +1588,8 @@
             "e": "1"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Într-o structură WHILE-DO(vi <= vf, s), nu cunoaștem cum (sau dacă) corpul s modifică valorile vi și vf, deci numărul de iterații este nedeterminat din antet."
         },
         {
           "number": 32,
@@ -1490,7 +1602,8 @@
             "e": "Σlk"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Într-un articol, câmpurile sunt memorate succesiv, dar pot avea lungimi diferite (structură eterogenă). Deplasarea câmpului c_k față de începutul articolului este suma lungimilor câmpurilor precedente, exprimată recurent prin D(c_k) = D(c_{k-1}) + l_{k-1}."
         },
         {
           "number": 33,
@@ -1503,7 +1616,8 @@
             "e": "Literali carora li se asociaza identificatori"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Constantele simbolice (ex. #define PI 3.14) sunt literali cărora li se asociază identificatori, substituiți textual la preprocesare fără alocare de memorie."
         },
         {
           "number": 34,
@@ -1516,7 +1630,8 @@
             "e": "Literali carora li se asociaza identificatori"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Constantele obiect (declarate cu calificatorul const în C) sunt variabile inițializate la declarare pentru care se rezervă memorie, dar a căror valoare nu poate fi modificată pe parcursul execuției programului."
         },
         {
           "number": 35,
@@ -1529,7 +1644,8 @@
             "e": "Cod complementar"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Codurile ASCII sunt numere întregi fără semn între 0 și 255, deci fiecare cod se reprezintă în virgulă fixă aritmetică pe 1 octet (8 biți)."
         },
         {
           "number": 36,
@@ -1542,7 +1658,8 @@
             "e": "1,3,4,5"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Programarea structurată se bazează pe trei concepte fundamentale: proiectarea top-down / descendentă (1), proiectarea modulară (2) și proiectarea structurată (3). Proiectarea distribuită și cea orientată pe obiecte aparțin altor paradigme."
         },
         {
           "number": 37,
@@ -1555,7 +1672,8 @@
             "e": "O colectie recursiva de date"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O structură de date se definește ca o colecție de date pe care este definit un mecanism de selectare a componentelor (indiferent dacă componentele sunt omogene sau eterogene)."
         },
         {
           "number": 38,
@@ -1568,7 +1686,8 @@
             "e": "1,2,3,4"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "O schemă logică este un graf orientat cu un singur bloc START (1) și un singur bloc STOP (4), în care fiecare arc aparține cel puțin unui drum START–STOP (3) și poartă o etichetă validă (START/STOP, citire/scriere, atribuire sau predicat din bloc de ramificație — 2)."
         },
         {
           "number": 39,
@@ -1581,7 +1700,8 @@
             "e": "-113,375"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Partea întreagă 1110001₂ = 64 + 32 + 16 + 1 = 113, iar partea fracționară ,011₂ = 0·0,5 + 1·0,25 + 1·0,125 = 0,375. Însumând cele două părți rezultă 113,375."
         },
         {
           "number": 40,
@@ -1594,7 +1714,8 @@
             "e": "25"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă aritmetică (fără semn), toți cei 8 biți contribuie cu puteri pozitive ale lui 2: 10001111₂ = 2⁷ + 2³ + 2² + 2¹ + 2⁰ = 128 + 8 + 4 + 2 + 1 = 143."
         },
         {
           "number": 41,
@@ -1607,7 +1728,8 @@
             "e": "113"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă algebrică (complement față de 2 pe 8 biți), bitul de semn 1 arată că numărul este negativ. Complementând 0001111 obținem 1110000, iar +1 dă 1110001₂ = 113, deci valoarea este -113."
         },
         {
           "number": 42,
@@ -1620,7 +1742,8 @@
             "e": "oricare"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Blocurile unei subscheme logice au etichete din mulțimea: START (1), citire (2), scriere (3), expresie logică (5), expresie relațională (6), atribuire (8) sau STOP (10). Expresiile aritmetice izolate, șirurile de caractere și salturile necondiționate nu sunt etichete de bloc."
         },
         {
           "number": 43,
@@ -1633,7 +1756,8 @@
             "e": "toate"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Toate cele 6 structuri sunt valide deoarece subschema vidă (notată F/Φ) este o subschemă logică admisă în oricare dintre structurile fundamentale sau derivate."
         },
         {
           "number": 44,
@@ -1646,7 +1770,8 @@
             "e": "toate"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Fazele dezvoltării programelor sunt: editare (1), compilare (3), editare legături (4) și lansare în execuție (5). Verificarea sintaxei face parte din compilare, iar testarea nu intră în aceste 4 faze."
         },
         {
           "number": 45,
@@ -1659,7 +1784,8 @@
             "e": "prima apariţie în vector a unei valori diferite de valoarea dată a"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Indicele i pornește de la 0 și crește cât timp i < n și x[i] != a. Bucla se oprește la primul element egal cu a (sau la n dacă a nu există), determinând prima apariție a valorii a în vector."
         },
         {
           "number": 46,
@@ -1672,7 +1798,8 @@
             "e": "minimul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Indicii satisfac 0 ≤ i < m și i ≤ j < m, deci sunt parcurse diagonala principală (j = i) și toate elementele de deasupra ei (j > i). Condiția a[i][j] < p determină minimul din triunghiul de deasupra diagonalei principale, inclusiv diagonala."
         },
         {
           "number": 48,
@@ -1685,7 +1812,8 @@
             "e": "1,2,5 şi 6"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Caracteristicile definitorii ale oricărui algoritm sunt generalitatea (1 — rezolvă o clasă de probleme), claritatea / precizia (3 — pași neambiguu definiți) și finitudinea (4 — se termină într-un număr finit de pași). Recursivitatea și iterativitatea sunt tipuri de procese, nu proprietăți obligatorii ale oricărui algoritm."
         },
         {
           "number": 49,
@@ -1698,7 +1826,8 @@
             "e": "1,2 si 5"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Reprezentarea prin arbori (arborescențe de structură) este permisă pentru toate cele șase structuri de control: BLOCK, IF-THEN-ELSE, CASE-OF, WHILE-DO, DO-UNTIL și DO-FOR."
         },
         {
           "number": 50,
@@ -1711,7 +1840,8 @@
             "e": "s=0; i=0; do{s+=x[i]; i++;} while (i<n)"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvența s=0; i=n-1; while(i>0) {s+=x[i]; i--;} se oprește atunci când i ajunge la 0, deci elementul x[0] nu este adunat niciodată. Toate celelalte secvențe parcurg corect toți indicii de la 0 la n-1 (pentru n ≥ 1)."
         },
         {
           "number": 51,
@@ -1724,7 +1854,8 @@
             "e": "niciun răspuns din cele prezentate"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvențele 1, 2, 3 și 5 adună toate cele n elemente ale vectorului (indici 0..n-1). Secvența 4 are condiția while(i > 0), omitând elementul x[0]."
         },
         {
           "number": 52,
@@ -1737,7 +1868,8 @@
             "e": "Cautarea unei valori date dintr-un vector"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "La fiecare pas i (0..n-2), secvența găsește cel mai mic element z din subvectorul [i..n-1] și îl aduce pe poziția i prin interschimbare. Aceasta este sortarea prin metoda selecției."
         },
         {
           "number": 53,
@@ -1750,7 +1882,8 @@
             "e": "Orice s.l.s. se obţine plecând de la (a) şi aplicând de un număr finit de ori regulile (c)"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Definiția inductivă a schemei logice structurate (s.l.s.) pornește de la elementele de bază din (a) — blocurile START, STOP, citire/scriere și atribuire — și aplică de un număr finit de ori regulile de compunere din (b): structura secvențială, IF-THEN-ELSE și WHILE-DO (toate cele 3 structuri fundamentale; (c) omite WHILE-DO)."
         },
         {
           "number": 54,
@@ -1763,7 +1896,8 @@
             "e": "Toate"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Elementele de rang impar (pozițiile 1, 3, 5, ...) corespund în C indicilor pari 0, 2, 4, .... Doar secvența 1 (i = 0; i < n; i += 2) îi parcurge corect pentru orice n; 2 greșește când n este par, 3 ratează ultimul element când n este impar (împărțire întreagă n/2), iar 4 depășește vectorul când n este par."
         },
         {
           "number": 55,
@@ -1776,7 +1910,8 @@
             "e": "niciunul"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Un algoritm este recursiv (recurent în cursul BPC) când valoarea unei variabile se calculează din valorile ei anterioare: în 1 (s += x[i]), 3 (nr += 1), 5 (z += x[i]*y[i]) și 6 (s *= i) există acumulare recurentă. Secvențele 2 și 4 sunt iterative (fiecare element rezultat depinde doar de datele de intrare de la pasul curent)."
         },
         {
           "number": 56,
@@ -1789,7 +1924,8 @@
             "e": "Diferenta dintre multimea x si multimea y (anume x-y)"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare element x[i] din x, bucla interioară îl caută în y; dacă j ajunge la n (j == n), elementul nu apare în y și este copiat în z. Rezultatul este mulțimea elementelor din x care nu sunt în y, adică diferența x - y."
         },
         {
           "number": 57,
@@ -1802,7 +1938,8 @@
             "e": "Inversarea elementelor din vector"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Secvența parcurge perechile (i, j) cu j > i; când găsește un duplicat x[i] == x[j], îl elimină prin deplasarea elementelor la stânga, scade n și decrementează j. Astfel vectorul este compactat prin eliminarea dublurilor."
         },
         {
           "number": 58,
@@ -1815,7 +1952,8 @@
             "e": "minimul dintr-un vector si ultima sa aparitie."
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Variabila a reține valoarea maximă, iar comparația este ne-strictă (x[i] >= a). Deoarece condiția rămâne adevărată și la egalitate, poziția p se actualizează de fiecare dată când maximul reapare, determinând maximul și ultima sa apariție."
         },
         {
           "number": 59,
@@ -1827,7 +1965,8 @@
             "d": "o schema logica structurata poate fi descompusa in structurile privilegiate"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Teorema de structură (Böhm-Jacopini) afirmă că orice schemă logică (chiar și una cu salturi nestructurate) este echivalentă cu o schemă logică structurată."
         },
         {
           "number": 60,
@@ -1840,7 +1979,8 @@
             "e": "10"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În c = (a > b) ? a : b, pentru a = 8 și b = 10 condiția 8 > 10 este falsă. Se selectează ramura după „:”, deci c ia valoarea lui b, adică 10."
         },
         {
           "number": 61,
@@ -1853,7 +1993,8 @@
             "e": "BLOCK(v=vi, DO-UNTIL(BLOCK(v=v+vr,s), v>vf))"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura DO-FOR(v, vi, vf, vr, s) execută întâi v = vi, verifică dacă v <= vf (pentru a nu intra în buclă când intervalul e vid), apoi repetă corpul s urmat de pasul v = v + vr până când v > vf: BLOCK(v=vi, IF-THEN(v<=vf, DO-UNTIL(BLOCK(s, v=v+vr), v>vf)))."
         },
         {
           "number": 62,
@@ -1866,7 +2007,8 @@
             "e": "1,2,6"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Orice algoritm structurat poate fi exprimat exclusiv prin cele trei structuri privilegiate: BLOCK(s1, s2) (1), IF-THEN-ELSE(c, s1, s2) (2) și WHILE-DO(c, s) (5)."
         },
         {
           "number": 63,
@@ -1879,7 +2021,8 @@
             "e": "25"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru a = 25 și b = 3, condiția (a < b) este 25 < 3, adică falsă. Operatorul ternar întoarce a doua ramură (valoarea lui b), deci c devine 3."
         },
         {
           "number": 64,
@@ -1892,7 +2035,8 @@
             "e": "10"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operatorul virgulă „,” evaluează expresiile de la stânga la dreapta (b devine 13, apoi c devine 130), însă valoarea întregii expresii dintre paranteze este valoarea ultimei subexpresii: a / 2 = 10 / 2 = 5."
         },
         {
           "number": 65,
@@ -1905,7 +2049,8 @@
             "e": "nici una din valorile menţionate"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operatorul ^ este SAU-exclusiv (XOR) pe biți (rezultatul e 1 unde biții diferă). În binar pe 4 biți: 9 = 1001₂ și 10 = 1010₂; făcând 1001 ^ 1010 obținem 0011₂ = 3."
         },
         {
           "number": 66,
@@ -1918,7 +2063,8 @@
             "e": "afișează întotdeauna un șir de 8 valori de 0"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Expresia a & 1 extrage bitul cel mai puțin semnificativ (cel din dreapta), apoi a = a >> 1 deplasează biții cu o poziție spre dreapta. Repetând de 8 ori (i = 0..7), biții octetului sunt afișați de la bitul 0 spre bitul 7, adică în ordine inversă."
         },
         {
           "number": 67,
@@ -1931,7 +2077,8 @@
             "e": "10"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Șirul \"mama\" are 4 caractere vizibile plus caracterul terminator nul '\\0' adăugat automat la sfârșit. Operatorul sizeof(sir2) returnează dimensiunea totală în octeți a tabloului, adică 4 + 1 = 5."
         },
         {
           "number": 68,
@@ -1944,7 +2091,8 @@
             "e": "determină toate coloanele care au elemente diferite de primul element"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pe fiecare linie i (0..m-1), bucla while înaintează cât timp elementele liniei sunt egale cu primul element a[i][0]. Dacă la ieșire j < n, înseamnă că s-a găsit cel puțin un element diferit de a[i][0], deci linia i nu are elemente constante."
         },
         {
           "number": 69,
@@ -1957,7 +2105,8 @@
             "e": "118"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă aritmetică (fără semn), toți cei 8 biți au ponderi pozitive: 10001010₂ = 2⁷ + 2³ + 2¹ = 128 + 8 + 2 = 138."
         },
         {
           "number": 70,
@@ -1970,7 +2119,8 @@
             "e": "118"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În virgulă fixă algebrică (complement față de 2 pe 8 biți), bitul de semn 1 indică un număr negativ. Valoarea este -2⁷ + 2³ + 2¹ = -128 + 8 + 2 = -118 (sau complementând 0001010 → 1110101, apoi +1 → 1110110₂ = 118, deci -118)."
         },
         {
           "number": 71,
@@ -1983,7 +2133,8 @@
             "e": "DO-UNTIL(IF-THEN(c,s), c)"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "WHILE-DO(c, s) poate executa corpul s de 0 ori dacă c nu este verificată de la început, pe când DO-UNTIL execută corpul cel puțin o dată. Protejând execuția lui s prin IF-THEN(c, s) în interiorul buclei — DO-UNTIL(IF-THEN(c, s), c) — se garantează că s se execută numai atunci când c este îndeplinită (conform notației de echivalență din curs)."
         },
         {
           "number": 72,
@@ -1996,7 +2147,8 @@
             "e": "IF-THEN(c, WHILE-DO(c,s))"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "DO-UNTIL(s, c) execută obligatoriu secvența s cel puțin o dată, iar abia apoi repetă s cât timp condiția o cere. Echivalarea cu structura cu test inițial se scrie executând întâi s, urmat de bucla condiționată: BLOCK(s, IF-THEN(c, WHILE-DO(c, s)))."
         },
         {
           "number": 74,
@@ -2009,7 +2161,8 @@
             "e": "9"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru a = 7 și b = 9, condiția a > b (7 > 9) este falsă. Operatorul ternar (a > b) ? a : b returnează valoarea lui b, deci c = 9."
         },
         {
           "number": 76,
@@ -2022,7 +2175,8 @@
             "e": "toate"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Triunghiul de sub diagonala secundară (inclusiv diagonala) cuprinde toate elementele (i, j) cu i + j ≥ n - 1, adică j ≥ n - i - 1 (sau simetric i ≥ n - j - 1). Toate cele 8 secvențe parcurg exact perechile cu această proprietate, indiferent de ordinea pe linii/coloane sau sensul crescător/descrescător."
         },
         {
           "number": 77,
@@ -2035,7 +2189,8 @@
             "e": "maximul din triunghiul de deasupra diagonala principală (exclusiv diagonala)"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Indicele de linie i merge de la 0 până la (m-1)/2 - 1, iar coloana j parcurge strict interiorul dintre diagonala principală (j > i) și diagonala secundară (j < m - 1 - i), excluzând ambele diagonale. Comparația a[i][j] > p calculează maximul din triunghiul superior format de cele două diagonale, exclusiv diagonalele."
         },
         {
           "number": 79,
@@ -2048,7 +2203,8 @@
             "e": "efort"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Informațiile furnizate din exterior de care un program are nevoie pentru a prelucra și a-și atinge obiectivul poartă numele de date de intrare (spre deosebire de datele de ieșire, care sunt rezultatele produse)."
         },
         {
           "number": 80,
@@ -2061,7 +2217,8 @@
             "e": "1,2,3"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Datele simple (scalare) stochează o singură valoare atomică: enumerația (2), char (3) și int (5). Vectorii (1) și articolele struct (4) sunt tipuri compuse (structurate)."
         },
         {
           "number": 81,
@@ -2074,7 +2231,8 @@
             "e": "Alternativa"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura de control care repetă o secvență de instrucțiuni până la îndeplinirea unei condiții se numește buclă (structură repetitivă)."
         },
         {
           "number": 82,
@@ -2087,7 +2245,8 @@
             "e": "convertor"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Compilatorul traduce integral programul scris de programator într-un limbaj de nivel înalt (procedural) în cod obiect / limbaj mașină executabil de procesor."
         },
         {
           "number": 83,
@@ -2100,7 +2259,8 @@
             "e": "Repetitiva"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura de control în care instrucțiunile se execută strict una după alta, în ordinea în care sunt scrise, se numește structură secvențială (BLOCK)."
         },
         {
           "number": 84,
@@ -2113,7 +2273,8 @@
             "e": "efortul"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Reprezentarea grafică a pașilor unui algoritm prin simboluri standard conectate prin arce/săgeți se numește organigramă (schemă logică)."
         },
         {
           "number": 85,
@@ -2126,7 +2287,8 @@
             "e": "1,4,6,7"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Articolul (struct) este o structură de date eterogenă (2 — câmpuri de tipuri diferite), cu acces direct la câmpuri (3), rezidentă în memoria principală, deci internă (6), și poate fi reprezentată ierarhic printr-un arbore ale cărui noduri corespund componentelor sale (7)."
         },
         {
           "number": 86,
@@ -2139,7 +2301,8 @@
             "e": "reuniunea a două mulțimi"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Bucla exterioară parcurge elementele y[i] ale mulțimii Y (0..m-1), iar bucla while caută y[i] în vectorul X (0..n-1). Dacă j == n, înseamnă că y[i] nu aparține lui X și este pus în z, rezultând diferența Y - X."
         },
         {
           "number": 87,
@@ -2152,7 +2315,8 @@
             "e": "determină coloanele dintr-o matrice care au elementele în ordine aleatoare"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Indicele exterior j fixează coloana (0..n-1), iar bucla while verifică pentru fiecare linie i de la 1 la m-1 dacă a[i][j] > a[i-1][j]. Condiția i == m este adevărată doar când toate elementele de pe coloana j sunt în ordine strict crescătoare."
         },
         {
           "number": 88,
@@ -2165,7 +2329,8 @@
             "e": "1"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Structura DO-UNTIL(s, c) execută obligatoriu s o dată, apoi repetă s cât timp condiția de oprire c este falsă (adică !c este adevărată). Acest comportament este identic atât cu BLOCK(s, WHILE-DO(!c, s)) (6), cât și cu varianta cu verificare explicită BLOCK(s, IF-THEN(!c, WHILE-DO(!c, s))) (4)."
         },
         {
           "number": 89,
@@ -2178,7 +2343,8 @@
             "e": "toate"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În C, toate cele șase afirmații sunt adevărate: nativ transferul este doar prin valoare (1), cu eventuale conversii automate de tip (2), ceea ce servește doar parametrilor de intrare (3); pentru parametrii de ieșire se simulează transferul prin adresă (4) folosind pointeri (6), iar pentru masive acest lucru se face implicit prin transmiterea adresei primului element (5)."
         },
         {
           "number": 90,
@@ -2191,7 +2357,8 @@
             "e": "minimul dintr-un vector şi prima sa apariţie"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Variabila a este inițializată cu x[0], iar în parcurgerea vectorului se folosește inegalitatea strictă x[i] < a. Cum valorile egale cu minimul nu mai suprascriu poz, secvența calculează minimul din vector și prima sa apariție."
         },
         {
           "number": 91,
@@ -2204,7 +2371,8 @@
             "e": "înmulţirea a doi vectori"
           },
           "marked_answer": "d",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare coloană j (0..n-1) a matricei A(m, n), se calculează y[j] = Σ(i=0..m-1) x[i] · a[i][j]. Aceasta este formula produsului x · A (un vector linie x de dimensiune m înmulțit la dreapta cu matricea A), adică înmulțirea la stânga a unei matrice cu un vector."
         },
         {
           "number": 92,
@@ -2217,7 +2385,8 @@
             "e": "o procedură pentru numărarea dublurilor unui vector"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Subprogramul are tipul de retur void, deci în terminologia BPC este o procedură (nu o funcție). În interior, elimină dublurile x[i] == x[j] prin deplasare la stânga și actualizează lungimea prin pointerul *n, realizând compactarea vectorului."
         },
         {
           "number": 93,
@@ -2230,7 +2399,8 @@
             "e": "1,5,6"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În cursul BPC, recursivitatea (recurența) este procesul iterativ în care valoarea unei variabile depinde de una sau mai multe valori anterioare ale sale (5) și necesită definirea uneia sau mai multor formule de start (1 — de ex. Fibonacci are două) împreună cu o formulă recursivă (6)."
         },
         {
           "number": 94,
@@ -2243,7 +2413,8 @@
             "e": "înmulţirea la stânga a unei matrice cu un vector"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare pereche distinctă de linii (i, j) cu 0 ≤ i < j < m, bucla după k calculează componentă cu componentă produsul x[p][k] = a[i][k] * a[j][k] și îl stochează ca o nouă linie p în matricea rezultat x (un vector, nu un scalar). În terminologia grilelor BPC, această operație pe componente este denumită produsul vectorial între fiecare două linii."
         },
         {
           "number": 95,
@@ -2256,7 +2427,8 @@
             "e": "reuniunea a două mulţimi"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Mai întâi sunt copiate în z toate cele m elemente ale mulțimii X. Apoi, pentru fiecare element y[j] din Y care nu există în X (i == m), acesta este adăugat la finalul lui z, formând reuniunea celor două mulțimi X ∪ Y."
         },
         {
           "number": 96,
@@ -2269,7 +2441,8 @@
             "e": "59,2"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Partea întreagă 1111011₂ = 64 + 32 + 16 + 8 + 0 + 2 + 1 = 123, iar partea fracționară ,01₂ = 0·0,5 + 1·0,25 = 0,25. Prin urmare, numărul zecimal este 123,25."
         },
         {
           "number": 97,
@@ -2282,7 +2455,8 @@
             "e": "suma elementelor pe fiecare linie dintr-o matrice"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare linie i (0..m-1) a matricei A(m, n), se calculează y[i] = Σ(j=0..n-1) a[i][j] · x[j]. Aceasta este formula produsului A · x, adică înmulțirea la dreapta a unei matrice cu un vector coloană."
         },
         {
           "number": 98,
@@ -2295,7 +2469,8 @@
             "e": "maximul din triunghiul de deasupra diagonalei principale (exclusiv diagonala)"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Linia i merge până la m - 2, iar coloana j pornește de la i + 1 până la m - 1, parcurgând doar elementele cu j > i (strict deasupra diagonalei principale, fără diagonală). Condiția a[i][j] > p reține maximul din triunghiul de deasupra diagonalei principale, exclusiv diagonala."
         },
         {
           "number": 99,
@@ -2308,7 +2483,8 @@
             "e": "Nici una dintre valorile mentionate"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Operatorul | este SAU (OR) pe biți (rezultatul e 1 dacă cel puțin unul dintre biți este 1). În binar: 11 = 1011₂ și 13 = 1101₂; efectuând 1011 | 1101 rezultă 1111₂ = 8 + 4 + 2 + 1 = 15."
         },
         {
           "number": 100,
@@ -2321,7 +2497,8 @@
             "e": "143,26"
           },
           "marked_answer": "e",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Grupăm biții câte 3 dinspre virgulă (completând cu 0 la stânga și la dreapta): 001 100 011 , 010 110. Traducând fiecare triplet în baza 8 (001=1, 100=4, 011=3, 010=2, 110=6), obținem 143,26."
         },
         {
           "number": 101,
@@ -2334,7 +2511,8 @@
             "e": "1,3,5,6"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În C, șirurile de caractere se reprezintă ca masive unidimensionale de tip char (1), necesită n + 1 octeți pentru n caractere din cauza terminatorului '\\0' (2), iar acest marcator nu face parte din conținutul efectiv al șirului, fiind tratat ca delimitator de funcțiile standard (4). strlen(sir) nu coincide cu sizeof(sir) deoarece sizeof include și '\\0' (sau spațiul nefolosit al vectorului)."
         },
         {
           "number": 102,
@@ -2347,7 +2525,8 @@
             "e": "174,02"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru partea întreagă: 124 = 15·8 + 4 și 15 = 1·8 + 7, deci 124₁₀ = 174₈. Pentru partea fracționară: 0,25 × 8 = 2,0, deci rezultă cifra 2 după virgulă — reprezentarea în octal este 174,20."
         },
         {
           "number": 103,
@@ -2360,7 +2539,8 @@
             "e": "101110101100,100001"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Fiecare cifră hexazecimală se înlocuiește direct cu echivalentul ei pe 4 biți: B(11) = 1011, A(10) = 1010, C(12) = 1100, apoi după virgulă 2 = 0010 și 1 = 0001. Concatenând obținem 101110101100,00100001."
         },
         {
           "number": 104,
@@ -2373,7 +2553,8 @@
             "e": "calculeaza media aritmetica a elementelor vectorului"
           },
           "marked_answer": "b",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Bucla verifică pentru fiecare element interior x[i] (i = 1..n-2) dacă este media aritmetică a vecinilor săi: x[i] == (x[i-1] + x[i+1]) / 2. Aceasta este proprietatea definitorie a unei progresii aritmetice (diferență constantă între termeni consecutivi)."
         },
         {
           "number": 105,
@@ -2386,7 +2567,8 @@
             "e": "toate"
           },
           "marked_answer": "c",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "În C, parametrii formali se separă prin virgulă (1), lista poate fi vidă (2), tipul trebuie specificat individual pentru fiecare parametru (3) — nu grupat cu punct și virgulă ca în Pascal (4 e falsă) —, C standard nu admite definirea de funcții imbricate (5 e falsă), iar prototipul este antetul urmat de „;” (6)."
         },
         {
           "number": 106,
@@ -2399,7 +2581,8 @@
             "e": "diferenta (Y-X) a doua multimi"
           },
           "marked_answer": "a",
-          "open_answer": null
+          "open_answer": null,
+          "explanation": "Pentru fiecare element x[i] din mulțimea X, bucla while îl caută în Y; condiția if (j < n) este adevărată exact atunci când căutarea s-a oprit înainte de capăt, adică x[i] a fost găsit și în Y. Vectorul z colectează astfel elementele comune ambelor mulțimi — intersecția lor."
         }
       ]
     }
